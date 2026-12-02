@@ -1,0 +1,1562 @@
+# Tefekkür Lab yönetim paneli (Sveltia CMS) ayarları.
+# Bu dosya src/content.config.ts içindeki şemalarla uyumlu olmalıdır.
+# Panelde kaydedilen her değişiklik GitHub deposuna bir kayıt (commit) olarak gider
+# ve site 1-2 dakika içinde otomatik olarak yeniden yayımlanır.
+backend:
+  name: github
+  repo: aracieness/hakikatler
+  branch: main
+  commit_messages:
+    create: "Panel: yeni {{collection}} – {{slug}}"
+    update: "Panel: güncellendi {{collection}} – {{slug}}"
+    delete: "Panel: silindi {{collection}} – {{slug}}"
+    uploadMedia: "Panel: dosya yüklendi – {{path}}"
+    deleteMedia: "Panel: dosya silindi – {{path}}"
+site_url: https://tefekkurlab.com
+display_url: https://tefekkurlab.com
+logo_url: /favicon.svg
+media_folder: /public/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+collections:
+  - name: haberler
+    label: "Haberler"
+    label_singular: "Haber"
+    folder: src/content/haberler
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/haberler/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/haberler
+    public_folder: ../../assets/images/haberler
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Haber kaynağı bağlantısı"
+        name: "kaynak_baglanti"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: duyurular
+    label: "Duyurular"
+    label_singular: "Duyuru"
+    folder: src/content/duyurular
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/duyurular/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/duyurular
+    public_folder: ../../assets/images/duyurular
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Geçerlilik bitiş tarihi"
+        name: "gecerlilik_bitis"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: arastirmalar
+    label: "Araştırmalar"
+    label_singular: "Araştırma"
+    folder: src/content/arastirmalar
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/arastirmalar/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/arastirmalar
+    public_folder: ../../assets/images/arastirmalar
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: akademik
+    label: "Akademik"
+    label_singular: "Akademik Çalışma"
+    folder: src/content/akademik
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/akademik/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/akademik
+    public_folder: ../../assets/images/akademik
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Çalışma türü"
+        name: "calisma_turu"
+        widget: "select"
+        options:
+          - label: "Yüksek lisans tezi"
+            value: "yuksek-lisans-tezi"
+          - label: "Doktora tezi"
+            value: "doktora-tezi"
+          - label: "Makale"
+            value: "makale"
+          - label: "Bildiri"
+            value: "bildiri"
+          - label: "Kitap"
+            value: "kitap"
+          - label: "Kitap bölümü"
+            value: "kitap-bolumu"
+          - label: "Diğer"
+            value: "diger"
+      - label: "Çalışmanın yazarı"
+        name: "yazar_adi"
+        widget: "string"
+        required: false
+      - label: "Kurum / yayınevi"
+        name: "kurum"
+        widget: "string"
+        required: false
+      - label: "Yayın yılı"
+        name: "yayin_yili"
+        widget: "number"
+        value_type: "int"
+        required: false
+      - label: "DOI"
+        name: "doi"
+        widget: "string"
+        required: false
+      - label: "Bağlantı"
+        name: "baglanti"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: teknoloji
+    label: "Yapay Zekâ ve Teknoloji"
+    label_singular: "Teknoloji Yazısı"
+    folder: src/content/teknoloji
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/teknoloji/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/teknoloji
+    public_folder: ../../assets/images/teknoloji
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: projeler
+    label: "Dijital Projeler"
+    label_singular: "Proje"
+    folder: src/content/projeler
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/projeler/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/projeler
+    public_folder: ../../assets/images/projeler
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Proje bağlantısı"
+        name: "proje_baglantisi"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."
+      - label: "Proje durumu"
+        name: "proje_durumu"
+        widget: "select"
+        options:
+          - label: "Planlanıyor"
+            value: "planlaniyor"
+          - label: "Geliştiriliyor"
+            value: "gelistiriliyor"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Arşivlendi"
+            value: "arsivlendi"
+        default: "gelistiriliyor"
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: etkinlikler
+    label: "Etkinlikler"
+    label_singular: "Etkinlik"
+    folder: src/content/etkinlikler
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/etkinlikler/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/etkinlikler
+    public_folder: ../../assets/images/etkinlikler
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Etkinlik türü"
+        name: "etkinlik_turu"
+        widget: "select"
+        options:
+          - label: "Konferans"
+            value: "konferans"
+          - label: "Sempozyum"
+            value: "sempozyum"
+          - label: "Panel"
+            value: "panel"
+          - label: "Seminer"
+            value: "seminer"
+          - label: "Çalıştay"
+            value: "calistay"
+          - label: "Diğer"
+            value: "diger"
+      - label: "Başlangıç"
+        name: "baslangic"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Bitiş"
+        name: "bitis"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yer"
+        name: "yer"
+        widget: "string"
+        required: false
+      - label: "Çevrim içi bağlantı"
+        name: "cevrim_ici_baglanti"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."
+      - label: "Düzenleyen"
+        name: "duzenleyen"
+        widget: "string"
+        required: false
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: medya
+    label: "Medya"
+    label_singular: "Medya"
+    folder: src/content/medya
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/medya/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/medya
+    public_folder: ../../assets/images/medya
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Medya türü"
+        name: "medya_turu"
+        widget: "select"
+        options:
+          - label: "Görsel"
+            value: "gorsel"
+          - label: "İnfografik"
+            value: "infografik"
+          - label: "Video"
+            value: "video"
+      - label: "Görsel"
+        name: "gorsel"
+        widget: "image"
+        required: false
+      - label: "Video bağlantısı (YouTube)"
+        name: "video_baglantisi"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: belgeler
+    label: "Belgeler ve Raporlar"
+    label_singular: "Belge"
+    folder: src/content/belgeler
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/belgeler/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/belgeler
+    public_folder: ../../assets/images/belgeler
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Dosya (PDF vb.)"
+        name: "dosya"
+        widget: "file"
+        required: false
+        media_folder: "/public/uploads"
+        public_folder: "/uploads"
+        hint: "En fazla 5 MB. Telifli eserleri izinsiz yüklemeyin."
+      - label: "Dosya türü"
+        name: "dosya_turu"
+        widget: "select"
+        options:
+          - label: "PDF"
+            value: "pdf"
+          - label: "Rapor"
+            value: "rapor"
+          - label: "Diğer"
+            value: "diger"
+        default: "pdf"
+      - label: "Sayfa sayısı"
+        name: "sayfa_sayisi"
+        widget: "number"
+        value_type: "int"
+        required: false
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: arsiv
+    label: "Arşiv"
+    label_singular: "Arşiv Belgesi"
+    folder: src/content/arsiv
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{baslik}}'
+    identifier_field: baslik
+    summary: '{{baslik}} — {{durum}}'
+    preview_path: '/arsiv/{{slug}}/'
+    sortable_fields: [tarih, baslik]
+    media_folder: /src/assets/images/arsiv
+    public_folder: ../../assets/images/arsiv
+    fields:
+      - label: "Başlık"
+        name: "baslik"
+        widget: "string"
+      - label: "Özet"
+        name: "ozet"
+        widget: "text"
+        hint: "10–400 karakter. Listelerde ve arama sonuçlarında görünür."
+      - label: "Yayın tarihi"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Güncelleme tarihi"
+        name: "guncelleme_tarihi"
+        required: false
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Yazarlar"
+        name: "yazarlar"
+        widget: "relation"
+        collection: "yazarlar"
+        search_fields: ["ad"]
+        value_field: "{{slug}}"
+        display_fields: ["ad"]
+        multiple: true
+        required: false
+      - label: "Kapak görseli"
+        name: "kapak_gorseli"
+        widget: "image"
+        required: false
+        hint: "Dosya başına en fazla 5 MB."
+      - label: "Kapak görseli alt metni"
+        name: "kapak_alt_metin"
+        widget: "string"
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: "Belge tarihi"
+        name: "belge_tarihi"
+        widget: "string"
+        required: false
+        hint: "Kesin değilse \"1950'ler\" gibi yazabilirsiniz."
+      - label: "Köken / provenans"
+        name: "koken"
+        widget: "string"
+        hint: "Belgenin nereden geldiği (zorunlu)."
+      - label: "Dosya (PDF vb.)"
+        name: "dosya"
+        widget: "file"
+        required: false
+        media_folder: "/public/uploads"
+        public_folder: "/uploads"
+        hint: "En fazla 5 MB. Telifli eserleri izinsiz yüklemeyin."
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+      - label: "Kaynaklar"
+        name: "kaynaklar"
+        widget: "list"
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - label: "Başlık"
+            name: "baslik"
+            widget: "string"
+          - label: "Yazar"
+            name: "yazar"
+            widget: "string"
+            required: false
+          - label: "Yayınevi / kurum"
+            name: "yayinevi"
+            widget: "string"
+            required: false
+          - label: "Yıl / tarih"
+            name: "yil"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Bağlantı (URL)"
+            name: "url"
+            widget: "string"
+            required: false
+      - label: "Metin"
+        name: "body"
+        widget: "markdown"
+  - name: vecizeler
+    label: Vecizeler
+    label_singular: Vecize
+    folder: src/content/vecizeler
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{kaynak.eser}}'
+    identifier_field: metin
+    summary: '{{metin}}'
+    fields:
+      - label: "Vecize metni"
+        name: "metin"
+        widget: "text"
+        hint: "Kısa alıntı (en fazla 1200 karakter). Kaynak zorunludur."
+      - label: "Kaynak"
+        name: "kaynak"
+        widget: "object"
+        fields:
+          - label: "Eser"
+            name: "eser"
+            widget: "string"
+          - label: "Bölüm"
+            name: "bolum"
+            widget: "string"
+            required: false
+          - label: "Sayfa"
+            name: "sayfa"
+            widget: "string"
+            required: false
+          - label: "Baskı / yayınevi"
+            name: "baski"
+            widget: "string"
+            required: false
+      - label: "Açıklama"
+        name: "aciklama"
+        widget: "text"
+        required: false
+      - label: "Tarih"
+        name: "tarih"
+        widget: "datetime"
+        time_format: false
+        date_format: "DD.MM.YYYY"
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: "Etiketler"
+        name: "etiketler"
+        widget: "list"
+        required: false
+        hint: "Virgülle ayırın."
+      - label: "Yayın durumu"
+        name: "durum"
+        widget: "select"
+        default: "taslak"
+        hint: "Yalnızca \"Yayında\" olan içerik sitede görünür."
+        options:
+          - label: "Taslak (sitede görünmez)"
+            value: "taslak"
+          - label: "Yayında"
+            value: "yayinda"
+          - label: "Kaldırıldı"
+            value: "kaldirildi"
+      - label: "İzin / telif durumu"
+        name: "izin_durumu"
+        widget: "select"
+        hint: "\"Belirsiz\" seçilen içerik yayımlanamaz; site derlemesi durur."
+        options:
+          - label: "Kendi üretimimiz"
+            value: "kendi-uretimimiz"
+          - label: "Hak sahibinden izinli"
+            value: "izinli"
+          - label: "Kamu malı (telif süresi dolmuş)"
+            value: "kamu-mali"
+          - label: "Kaynaklı kısa alıntı"
+            value: "alinti-kisa"
+          - label: "Belirsiz (YAYIMLANAMAZ)"
+            value: "belirsiz"
+        default: "alinti-kisa"
+      - label: "İzin notu"
+        name: "izin_notu"
+        widget: "text"
+        required: false
+        hint: "\"İzinli\" seçtiyseniz iznin kimden ve ne zaman alındığını yazın."
+  - name: yazarlar
+    label: Yazarlar
+    label_singular: Yazar
+    folder: src/content/yazarlar
+    extension: yml
+    format: yaml
+    create: true
+    slug: '{{ad}}'
+    identifier_field: ad
+    media_folder: /src/assets/images/yazarlar
+    public_folder: ../../assets/images/yazarlar
+    fields:
+      - label: "Ad soyad"
+        name: "ad"
+        widget: "string"
+      - label: "Unvan"
+        name: "unvan"
+        widget: "string"
+        required: false
+      - label: "Kısa biyografi"
+        name: "biyografi"
+        widget: "text"
+        required: false
+      - label: "Fotoğraf"
+        name: "foto"
+        widget: "image"
+        required: false
+      - label: "Kişisel bağlantı"
+        name: "baglanti"
+        widget: "string"
+        required: false
+        hint: "https:// ile başlayan tam adres."

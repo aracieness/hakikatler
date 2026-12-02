@@ -248,7 +248,10 @@ hakikatler/
 - [ ] **Aşama 2 — Özellikler (yerel):** sayfalama, etiket sayfaları (`/etiket/[etiket]/`) ve
       yıl/etiket filtreleri, Pagefind arama (`/ara/`), bölüm bazlı RSS, yazar sayfaları,
       medya bölümünde YouTube gömme (youtube-nocookie), erişilebilirlik ve hız (Lighthouse) testleri.
-- [ ] **Aşama 3 — Yönetim paneli (yerel):** Sveltia CMS yapılandırması, Türkçe alan adları,
+- [~] **Aşama 3 — Yönetim paneli:** 2026-12-02 kuruldu: `public/admin/` (Sveltia CMS 5.1.0, unpkg + SRI ile sabit sürüm;
+      `config.yml` şemadan üretildi). Giriş: GitHub fine-grained token (yalnız bu depo, Contents R/W) —
+      OAuth Worker yok. Kılavuz: `docs/editor-kilavuzu.md`. Panelde gerçek giriş testi kullanıcıyla yapılacak.
+      Eski plan: Sveltia CMS yapılandırması, Türkçe alan adları,
       yerel modda deneme, editör kılavuzu.
 - [ ] **Aşama 4 — Depo ve önizleme (ONAY GEREKLİ):** GitHub'da özel depo, Cloudflare hesabı/
       bağlantısı, `*.pages.dev` önizleme adresi (arama motorlarına kapalı).
