@@ -22,7 +22,11 @@ jobs:
   derle:
     runs-on: ubuntu-latest
     steps:
+      # Her zaman main'in EN SON hâlini derle: gecikmeli tetiklenen eski bir çalışma
+      # yeni sürümün üzerine eski siteyi yayımlamasın.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
