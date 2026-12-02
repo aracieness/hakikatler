@@ -236,7 +236,7 @@ hakikatler/
   Engel aşma yöntemleri (VPN vb.) önerilmez.
 
 - 2026-12-02: **Alan adı tefekkurlab.com olarak değişti.** hakikatler.com (Namecheap, öğrenci kampanyası)
-  engel nedeniyle iptal/iade sürecinde. tefekkurlab.com Turhost'tan alındı (NS: cpns1/cpns2.turhost.com).
+  engel nedeniyle iptal/iade sürecinde. tefekkurlab.com Turhost'tan alındı (NS: dns1/dns2.turhost.com — Turhost DNS yönetimi etkin; ilk gelen cpns1/cpns2 hosting içindi).
   Sitede `site` ayarı, altbilgi ve dış bağlantı betiği yeni adrese çevrildi; GitHub Pages özel alan adı
   `tefekkurlab.com`. DNS (Turhost): 4 A kaydı 185.199.108–111.153 + `www` CNAME → `aracieness.github.io`.
 
