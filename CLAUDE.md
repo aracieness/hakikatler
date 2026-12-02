@@ -42,7 +42,7 @@ duyuran ve arşivleyen yaşayan bir **dijital yayın ve araştırma platformudur
 
 ## 4. Marka ve tasarım kararları
 
-- **Domain:** hakikatler.com
+- **Domain:** tefekkurlab.com (2026-12-02'den beri; Turhost'tan alındı). Eski hakikatler.com Türkiye'de engelli olduğu için bırakıldı. Site adı şimdilik "Hakikatler".
 - **Kimlik:** Modern, güven veren, akademik-editoryal dijital dergi görünümü. Sade, kalabalık değil.
 - **Atmosfer:** Ferah, aydınlık, huzurlu, tabii, akademik; "kaliteli kültür ve araştırma dergisi".
   Cami/kubbe/minare veya yoğun geometrik motif **kullanılmaz**; manevî derinlik renk, tipografi
@@ -223,6 +223,22 @@ hakikatler/
   içerik (`durum: taslak` veya `izin_durumu: belirsiz`) `src/content/` içine konmaz; **`taslaklar/`**
   klasöründe tutulur (`.gitignore`'da). "Mal ve Para" taslağı oraya taşındı. Boş bölüm klasörlerinde
   `.gitkeep` var.
+
+- 2026-12-02: **Yayına alındı (GitHub Pages).** Depo: `github.com/aracieness/hakikatler` (açık).
+  Alan adı eski `aracieness.github.io` deposundan kaldırılıp bu depoya bağlandı; HTTPS zorlaması açık,
+  sertifika onaylı (bitiş 2027-03-02, GitHub otomatik yeniler). DNS ve e-posta kayıtlarına dokunulmadı.
+  Git kimliği (depo düzeyi): "Hakikatler" + GitHub noreply e-postası.
+- 2026-12-02: ⚠️ **hakikatler.com Türkiye'de ERİŞİME ENGELLİ.** Türk ISS DNS'i alan adını
+  195.175.254.2 engel sayfasına yönlendiriyor; sayfa metni: 17/09/2008 tarihli, 2008/7-4 z.d. sayılı
+  Genelkurmay Başkanlığı Askeri Savcılığı kararı. Ayrıca SNI/Host tabanlı filtre var (GitHub IP'sine
+  doğrudan istek de düşüyor). Engel alan adının eski sahibi dönemine ait. Bu nedenle site Türkiye'deki
+  ağlardan bu makineden test edilemiyor. Kullanıcı kararı (2026-12-02): **şimdilik böyle kalsın** (hukuki başvuru veya farklı alan adı yok).
+  Engel aşma yöntemleri (VPN vb.) önerilmez.
+
+- 2026-12-02: **Alan adı tefekkurlab.com olarak değişti.** hakikatler.com (Namecheap, öğrenci kampanyası)
+  engel nedeniyle iptal/iade sürecinde. tefekkurlab.com Turhost'tan alındı (NS: cpns1/cpns2.turhost.com).
+  Sitede `site` ayarı, altbilgi ve dış bağlantı betiği yeni adrese çevrildi; GitHub Pages özel alan adı
+  `tefekkurlab.com`. DNS (Turhost): 4 A kaydı 185.199.108–111.153 + `www` CNAME → `aracieness.github.io`.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 

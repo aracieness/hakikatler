@@ -32,7 +32,7 @@ const uretim = import.meta.env.HAKIKATLER_URETIM;
     <script>
       // Yazı gövdesindeki dış bağlantılar yeni sekmede ve güvenli biçimde açılır.
       document.querySelectorAll<HTMLAnchorElement>('.metin a[href^="http"]').forEach((a) => {
-        if (a.hostname !== location.hostname && a.hostname !== 'hakikatler.com') {
+        if (a.hostname !== location.hostname && a.hostname !== 'tefekkurlab.com') {
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
         }

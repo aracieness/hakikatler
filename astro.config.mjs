@@ -21,7 +21,7 @@ const bosBolumler = readdirSync('./src/content', { withFileTypes: true })
   .map((k) => `/${k.name}/`);
 
 export default defineConfig({
-  site: 'https://hakikatler.com',
+  site: 'https://tefekkurlab.com',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'tr',

@@ -3,6 +3,11 @@
 > Hazırlanma: 2 Aralık 2026. Bu rehber, sitenin https://hakikatler.com adresinde yayına
 > alınması için yapılacakları sade bir dille, adım adım anlatır.
 > **Toplam maliyet: 0 TL.** Hiçbir ücretli hizmet gerekmez.
+>
+> ⚠️ **Güncelleme (2 Aralık 2026):** hakikatler.com Türkiye'de erişime engelli çıktığı için site
+> **tefekkurlab.com** adresine taşındı (alan adı Turhost'ta). Aşağıdaki hakikatler.com/Namecheap
+> anlatımı tarihî kayıttır; yeni adres için gereken DNS kayıtları aynıdır: 4 A kaydı
+> (185.199.108.153, .109.153, .110.153, .111.153) ve `www` için CNAME → `aracieness.github.io`.
 
 ---
 

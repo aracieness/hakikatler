@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "hakikatler.com — Risale-i Nur etrafındaki çalışmaları yayımlayan dijital yayın ve araştırma platformu",
+  "description": "tefekkurlab.com — Risale-i Nur etrafındaki çalışmaları yayımlayan dijital yayın ve araştırma platformu",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",

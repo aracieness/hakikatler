@@ -1,4 +1,4 @@
-# hakikatler.com
+# tefekkurlab.com (Hakikatler)
 
 Risale-i Nur etrafında üretilen çalışmaları yayımlayan dijital yayın ve araştırma platformu.
 Proje kararları ve kurallar için önce [CLAUDE.md](CLAUDE.md) dosyasını okuyun.
