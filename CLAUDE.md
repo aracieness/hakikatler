@@ -42,7 +42,7 @@ duyuran ve arşivleyen yaşayan bir **dijital yayın ve araştırma platformudur
 
 ## 4. Marka ve tasarım kararları
 
-- **Domain:** tefekkurlab.com (2026-12-02'den beri; Turhost'tan alındı). Eski hakikatler.com Türkiye'de engelli olduğu için bırakıldı. Site adı şimdilik "Hakikatler".
+- **Domain:** tefekkurlab.com (2026-12-02'den beri; Turhost'tan alındı). Eski hakikatler.com Türkiye'de engelli olduğu için bırakıldı. **Site adı: "Tefekkür Lab"** (kullanıcı kararı, 2026-12-02; eski ad "Hakikatler"). Yazar kimliği: `tefekkurlab-editorlugu`. Favicon "T".
 - **Kimlik:** Modern, güven veren, akademik-editoryal dijital dergi görünümü. Sade, kalabalık değil.
 - **Atmosfer:** Ferah, aydınlık, huzurlu, tabii, akademik; "kaliteli kültür ve araştırma dergisi".
   Cami/kubbe/minare veya yoğun geometrik motif **kullanılmaz**; manevî derinlik renk, tipografi

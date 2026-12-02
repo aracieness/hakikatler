@@ -2,7 +2,7 @@
 baslik: "Risale-i Nur'da Kelime Sıklığı: 13 Kitapta En Sık Geçen 100 Anlamlı Kelime"
 ozet: "Risale-i Nur Külliyatı'nın 13 kitabındaki 1,17 milyon kelime, yapay zekâ destekli biçimbilimsel çözümlemeyle sayıldı. Çalışmanın amacı, yöntemi, sınırları ve en sık geçen kelimeler."
 tarih: 2026-12-02
-yazarlar: [hakikatler-editorlugu]
+yazarlar: [tefekkurlab-editorlugu]
 etiketler: [kelime sıklığı, derlem analizi, dijital beşerî bilimler, yapay zekâ, Zemberek]
 durum: yayinda
 izin_durumu: kendi-uretimimiz
@@ -48,7 +48,7 @@ Bir metin külliyatında hangi kelimelerin ne sıklıkla geçtiği, o metnin ney
   <li><span class="cubuk-grafik__ad">19. büyük</span><span class="cubuk-grafik__iz"><span class="cubuk-grafik__cubuk" style="width:39.4%"></span></span><span class="cubuk-grafik__deger">2.513</span></li>
   <li><span class="cubuk-grafik__ad">20. derece</span><span class="cubuk-grafik__iz"><span class="cubuk-grafik__cubuk" style="width:38.9%"></span></span><span class="cubuk-grafik__deger">2.482</span></li>
 </ol>
-<figcaption>En sık geçen 20 anlamlı kelime (çekimli biçimler birleştirilmiş toplam geçiş). Veri: Hakikatler kelime sıklığı çalışması, 13 kitap, 2018 baskısı dijital metinleri.</figcaption>
+<figcaption>En sık geçen 20 anlamlı kelime (çekimli biçimler birleştirilmiş toplam geçiş). Veri: Tefekkür Lab kelime sıklığı çalışması, 13 kitap, 2018 baskısı dijital metinleri.</figcaption>
 </figure>
 
 ## Amaç

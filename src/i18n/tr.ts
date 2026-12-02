@@ -1,6 +1,6 @@
 // Arayüz metinleri (Türkçe). İngilizce eklenince aynı anahtarlarla en.ts oluşturulacak.
 export const tr = {
-  'site.ad': 'Hakikatler',
+  'site.ad': 'Tefekkür Lab',
   'site.slogan': 'Araştırma · Yayın · Arşiv',
   'site.aciklama':
     'Risale-i Nur etrafında üretilen çalışmaları ve gelişmeleri yayımlayan, duyuran ve arşivleyen dijital yayın ve araştırma platformu.',

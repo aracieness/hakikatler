@@ -2,7 +2,7 @@
 baslik: "Birinci Söz'ü Beş İstemle Okumak: Yapay Zekâ Destekli Bir Metin Analizi Denemesi"
 ozet: "Sözler'in ilk risalesi, beş aşamalı bir yapay zekâ istem dizisiyle çözümlendi: çekirdek tez, yöntem, kavram haritası, eleştirel sorgulama ve mantık akışı. Yöntem ve bulguların özeti."
 tarih: 2026-12-02
-yazarlar: [hakikatler-editorlugu]
+yazarlar: [tefekkurlab-editorlugu]
 etiketler: [Birinci Söz, Besmele, yapay zekâ, istem mühendisliği, metin analizi, Sözler]
 durum: yayinda
 izin_durumu: kendi-uretimimiz

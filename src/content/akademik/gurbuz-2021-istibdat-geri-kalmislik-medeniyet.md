@@ -2,7 +2,7 @@
 baslik: "Said-i Nursi Düşüncesinde İstibdat, Geri Kalmışlık ve Medeniyet Kavramlarına Bakış"
 ozet: "Zafer Gürbüz'ün Muhakemat dergisinde yayımlanan makalesi, Said Nursi'nin istibdat, geri kalmışlık ve medeniyet kavramlarını dönemin İslamcı modernleşme tartışmaları içinde ele alıyor."
 tarih: 2026-12-02
-yazarlar: [hakikatler-editorlugu]
+yazarlar: [tefekkurlab-editorlugu]
 etiketler: [siyasi düşünce, istibdat, medeniyet, meşrutiyet, makale, Muhakemat]
 durum: yayinda
 izin_durumu: kendi-uretimimiz
@@ -40,4 +40,4 @@ Said Nursi'nin siyasi düşüncesi çoğu zaman tek bir dönemin bakışıyla ok
 
 ## Tam metin
 
-Makalenin tam metni, yayımlandığı dergi tarafından DergiPark üzerinde açık erişimle sunulmaktadır: [makale sayfası](https://dergipark.org.tr/tr/pub/muhakemat/article/1123134). Hakikatler, makalenin PDF dosyasını kendi sunucusunda barındırmaz.
+Makalenin tam metni, yayımlandığı dergi tarafından DergiPark üzerinde açık erişimle sunulmaktadır: [makale sayfası](https://dergipark.org.tr/tr/pub/muhakemat/article/1123134). Tefekkür Lab, makalenin PDF dosyasını kendi sunucusunda barındırmaz.

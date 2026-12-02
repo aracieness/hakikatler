@@ -99,7 +99,7 @@ const jsonLd: Record<string, unknown> =
         datePublished: data.tarih.toISOString(),
         dateModified: (data.guncelleme_tarihi ?? data.tarih).toISOString(),
         author: yazarAdlari.map((ad) => ({ '@type': 'Person', name: ad })),
-        publisher: { '@type': 'Organization', name: 'Hakikatler', url: Astro.site?.toString() },
+        publisher: { '@type': 'Organization', name: 'Tefekkür Lab', url: Astro.site?.toString() },
         mainEntityOfPage: adres,
         inLanguage: data.dil,
       };

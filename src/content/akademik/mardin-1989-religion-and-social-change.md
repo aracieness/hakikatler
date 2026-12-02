@@ -2,7 +2,7 @@
 baslik: "Şerif Mardin: Religion and Social Change in Modern Turkey — The Case of Bediüzzaman Said Nursi"
 ozet: "Sosyolog Şerif Mardin'in 1989'da SUNY Press'ten çıkan kitabı, Said Nursi'yi din sosyolojisi açısından inceleyen ve alanın temel kaynakları arasında sayılan bir çalışmadır."
 tarih: 2026-12-02
-yazarlar: [hakikatler-editorlugu]
+yazarlar: [tefekkurlab-editorlugu]
 etiketler: [din sosyolojisi, modern Türkiye, kitap, İngilizce kaynak, Şerif Mardin]
 durum: yayinda
 izin_durumu: kendi-uretimimiz
@@ -38,4 +38,4 @@ Kitap, yayımlanmasından sonra uluslararası akademik dergilerde değerlendiril
 
 ## Not
 
-Kitap telif hakkı kapsamındadır; Hakikatler kitabın metnini veya dosyasını yayımlamaz. Kitaba kütüphaneler ve yayınevi aracılığıyla ulaşılabilir.
+Kitap telif hakkı kapsamındadır; Tefekkür Lab kitabın metnini veya dosyasını yayımlamaz. Kitaba kütüphaneler ve yayınevi aracılığıyla ulaşılabilir.
