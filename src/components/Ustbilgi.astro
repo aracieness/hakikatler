@@ -1,0 +1,140 @@
+---
+// Üst bilgi: marka + altında tüm bölümlerin tıklanabilir başlıkları.
+// Mobil öncelikli: dar ekranda başlıklar yatay kaydırılır, geniş ekranda satırlara sığar.
+import { bolumListesi } from '../lib/bolumler';
+import { t } from '../i18n/tr';
+
+const yol = Astro.url.pathname;
+const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
+---
+
+<header class="ust">
+  <div class="kap ust__marka">
+    <a href="/" class="marka" aria-label="Hakikatler ana sayfa">
+      <span class="marka__ad">{t('site.ad')}</span>
+      <span class="marka__slogan">{t('site.slogan')}</span>
+    </a>
+  </div>
+
+  <nav class="bolum-menu" aria-label={t('menu.bolumler')}>
+    <ul class="kap">
+      {
+        bolumListesi().map((b) => (
+          <li>
+            <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>
+              {b.ad}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Mobilde açık olan bölümün başlığı görünür alana kaydırılır (sayfa dikey kaymaz).
+  const liste = document.querySelector<HTMLElement>('.bolum-menu ul');
+  const aktif = liste?.querySelector<HTMLElement>('a[aria-current="page"]');
+  if (liste && aktif && liste.scrollWidth > liste.clientWidth) {
+    liste.scrollLeft = aktif.offsetLeft - (liste.clientWidth - aktif.offsetWidth) / 2;
+  }
+</script>
+
+<style>
+  .ust {
+    background: var(--renk-zemin);
+    border-top: 2px solid var(--renk-altin); /* sayfanın en üstünde ince altın çizgi */
+    border-bottom: 1px solid var(--renk-cizgi);
+  }
+
+  /* Marka */
+  .ust__marka {
+    padding-block: var(--bosluk-4) var(--bosluk-2);
+  }
+  .marka {
+    display: inline-flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--renk-marka);
+    line-height: 1.1;
+  }
+  .marka:hover {
+    color: var(--renk-marka);
+  }
+  .marka__ad {
+    font-family: var(--yazi-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .marka__slogan {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--renk-soluk);
+    margin-top: 0.2rem;
+  }
+
+  /* Bölüm başlıkları — mobil: tek satır, yatay kaydırma */
+  .bolum-menu ul {
+    list-style: none;
+    margin-block: 0; /* yatay ortalama .kap'tan gelir */
+    display: flex;
+    gap: var(--bosluk-1);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--bosluk-4); /* .kap iç boşluğuyla aynı: ilk başlık kesilmesin */
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* sağ kenarda devamı olduğunu hissettiren hafif solma */
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .bolum-menu ul::-webkit-scrollbar {
+    display: none;
+  }
+  .bolum-menu li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  .bolum-menu a {
+    display: block;
+    padding: 0.7rem 0.6rem; /* parmakla dokunmaya uygun yükseklik (~44px) */
+    font-size: var(--boyut-1);
+    font-weight: 500;
+    color: var(--renk-metin);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color var(--gecis), border-color var(--gecis);
+  }
+  .bolum-menu li:first-child a {
+    padding-left: 0;
+  }
+  .bolum-menu a:hover {
+    color: var(--renk-marka);
+  }
+  .bolum-menu a[aria-current='page'] {
+    color: var(--renk-marka);
+    border-bottom-color: var(--renk-marka);
+    font-weight: 600;
+  }
+
+  /* Geniş ekran: kaydırma yok, başlıklar satırlara sığar */
+  @media (min-width: 64rem) {
+    .ust__marka {
+      padding-block: var(--bosluk-4) var(--bosluk-2);
+    }
+    .marka__ad {
+      font-size: 1.9rem;
+    }
+    .bolum-menu ul {
+      flex-wrap: wrap;
+      overflow: visible;
+      mask-image: none;
+      column-gap: var(--bosluk-3);
+    }
+    .bolum-menu a {
+      padding-inline: 0;
+    }
+  }
+</style>

@@ -1,0 +1,337 @@
+/* =========================================================================
+   Hakikatler — tasarım sistemi
+   Ferah, aydınlık, dingin ve akademik. TÜM renkler yalnızca burada tanımlanır;
+   bileşenler renkleri yalnızca bu değişkenlerle kullanır (sabit renk kodu yazılmaz).
+   ========================================================================= */
+
+:root {
+  /* --- Renk paleti (2026-12-02 onaylı) ------------------------------------
+     Kullanım kuralları:
+     • marka (orman yeşili): menü, aktif bağlantı, bağlantılar, önemli butonlar
+     • altın: YALNIZCA ince çizgi, küçük ikon, dekoratif detay — metinde kullanılmaz
+     • soluk: ikincil metin — yalnızca beyaz / fildişi zeminde (kontrast ≥ 4.5)
+     • adaçayı zeminlerde (.zemin-adacayi) ikincil metin otomatik orman yeşili olur
+     • demo/uyarı: yalnızca DEMO, uyarı ve hata durumları */
+  --renk-zemin: #f7f8f1; /* Warm Ivory — sayfa zemini */
+  --renk-zemin-adacayi: #e8eee5; /* Soft Sage — ikincil bölüm zemini */
+  --renk-yuzey: #ffffff; /* Pure White — kart yüzeyi */
+  --renk-yuzey-yesil: #f0f4ed; /* çok hafif yeşil yüzey — bilgi kutuları, rozetler */
+  --renk-marka: #315747; /* Forest Green */
+  --renk-marka-ikincil: #557765; /* Muted Green — hover, ikincil vurgular */
+  --renk-altin: #d5bd83; /* Soft Antique Gold — yalnızca dekoratif */
+  --renk-metin: #29352f; /* Ink Green — başlık ve gövde metni */
+  --renk-soluk: #66756b; /* Muted Slate — ikincil metin */
+  --renk-cizgi: #dde4d9; /* Soft Border */
+  --renk-marka-uzeri: #f7f8f1; /* marka zemini üzerindeki yazı (buton) */
+  --renk-demo: #9a3412;
+  --renk-demo-zemin: #fff1e7;
+
+  /* Tipografi: başlıklar serif (editoryal), gövde sans-serif (okunaklı) */
+  --yazi-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --yazi-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --boyut-0: 0.8125rem;
+  --boyut-1: 0.9375rem;
+  --boyut-2: 1.0625rem;
+  --boyut-3: 1.3rem;
+  --boyut-4: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --boyut-5: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+
+  /* Boşluk ve ölçüler */
+  --bosluk-1: 0.25rem;
+  --bosluk-2: 0.5rem;
+  --bosluk-3: 1rem;
+  --bosluk-4: 1.5rem;
+  --bosluk-5: 2.5rem;
+  --bosluk-6: 4rem;
+  --bosluk-7: 6rem;
+  --genislik-sayfa: 72rem;
+  --genislik-metin: 42rem;
+  --kose: 6px;
+  --gecis: 160ms ease;
+
+  color-scheme: light dark;
+}
+
+/* Koyu mod: aynı yeşil ailesinden türetilmiş tonlar (sistem koyu moddaysa). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --renk-zemin: #161e1a;
+    --renk-zemin-adacayi: #1d2822;
+    --renk-yuzey: #1b241f;
+    --renk-yuzey-yesil: #22302a;
+    --renk-marka: #9cc3ae;
+    --renk-marka-ikincil: #b7d3c3;
+    --renk-altin: #d5bd83;
+    --renk-metin: #e9eee6;
+    --renk-soluk: #a9b8ad;
+    --renk-cizgi: #2f3d35;
+    --renk-marka-uzeri: #161e1a;
+    --renk-demo: #fdba74;
+    --renk-demo-zemin: #3a2414;
+  }
+}
+
+/* Adaçayı zeminli bölümler: ikincil metin, kontrast için orman yeşiline döner. */
+.zemin-adacayi {
+  background: var(--renk-zemin-adacayi);
+  --renk-soluk: var(--renk-marka);
+}
+
+/* --- Temel ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  font-family: var(--yazi-sans);
+  font-size: var(--boyut-2);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--yazi-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--renk-metin);
+  margin: 0 0 var(--bosluk-3);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--boyut-5); }
+h2 { font-size: var(--boyut-4); }
+h3 { font-size: var(--boyut-3); }
+
+p { margin: 0 0 var(--bosluk-3); }
+
+a {
+  color: var(--renk-marka);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--gecis), text-decoration-color var(--gecis);
+}
+a:hover { color: var(--renk-marka-ikincil); }
+
+:focus-visible {
+  outline: 2px solid var(--renk-marka);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--renk-zemin-adacayi);
+  color: var(--renk-metin);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--renk-cizgi);
+  margin: var(--bosluk-5) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* --- Yardımcı sınıflar ---------------------------------------------------- */
+
+.kap {
+  width: 100%;
+  max-width: var(--genislik-sayfa);
+  margin-inline: auto;
+  padding-inline: var(--bosluk-4);
+}
+
+/* Sayfa genişliğindeki kaptan taşarak tam genişlik bant oluşturur. */
+.tam-genislik {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+.ust-baslik {
+  font-family: var(--yazi-sans);
+  font-size: var(--boyut-0);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--renk-soluk);
+}
+
+/* Bölüm başlığı: küçük büyük harf + altında ince altın çizgi */
+.bolum-etiketi {
+  font-family: var(--yazi-sans);
+  font-size: var(--boyut-0);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--renk-marka);
+  padding-bottom: var(--bosluk-2);
+  border-bottom: 1px solid var(--renk-cizgi);
+  margin-bottom: var(--bosluk-4);
+  position: relative;
+}
+.bolum-etiketi::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--renk-altin);
+}
+
+.soluk { color: var(--renk-soluk); }
+
+.gorunmez {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Kart: beyaz yüzey, çok hafif kenarlık, gölge yok */
+.kart-yuzey {
+  background: var(--renk-yuzey);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--kose);
+  transition: border-color var(--gecis);
+}
+.kart-yuzey:hover,
+.kart-yuzey:focus-within { border-color: var(--renk-marka-ikincil); }
+
+/* Rozet / etiket */
+.rozet {
+  display: inline-block;
+  font-size: var(--boyut-0);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background: var(--renk-yuzey-yesil);
+  color: var(--renk-marka);
+  border: 1px solid var(--renk-cizgi);
+  white-space: nowrap;
+}
+.rozet--demo {
+  background: var(--renk-demo-zemin);
+  color: var(--renk-demo);
+  border-color: currentColor;
+  border-radius: 4px;
+}
+
+/* Butonlar */
+.buton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--kose);
+  border: 1px solid var(--renk-marka);
+  background: var(--renk-marka);
+  color: var(--renk-marka-uzeri);
+  font-family: var(--yazi-sans);
+  font-size: var(--boyut-1);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--gecis), border-color var(--gecis), color var(--gecis);
+}
+.buton:hover {
+  background: var(--renk-marka-ikincil);
+  border-color: var(--renk-marka-ikincil);
+  color: var(--renk-marka-uzeri);
+}
+.buton--ikincil {
+  background: transparent;
+  color: var(--renk-marka);
+}
+.buton--ikincil:hover {
+  background: var(--renk-yuzey-yesil);
+  color: var(--renk-marka);
+  border-color: var(--renk-marka);
+}
+
+/* Form alanları (arama, filtre ve ileride iletişim formları için) */
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--renk-metin);
+  background: var(--renk-yuzey);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--kose);
+  padding: 0.6rem 0.8rem;
+  transition: border-color var(--gecis);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--renk-marka);
+  box-shadow: 0 0 0 3px var(--renk-yuzey-yesil);
+}
+::placeholder { color: var(--renk-soluk); }
+
+/* --- Okuma metni (Markdown gövdesi) -------------------------------------- */
+
+.metin {
+  font-family: var(--yazi-sans);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: var(--genislik-metin);
+}
+.metin h2 { font-size: 1.5rem; margin-top: var(--bosluk-5); }
+.metin h3 { font-size: 1.25rem; margin-top: var(--bosluk-4); }
+.metin blockquote {
+  margin: var(--bosluk-4) 0;
+  padding: var(--bosluk-2) 0 var(--bosluk-2) var(--bosluk-4);
+  border-left: 2px solid var(--renk-altin);
+  font-family: var(--yazi-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--renk-metin);
+}
+.metin ul,
+.metin ol { padding-left: 1.4em; }
+.metin li + li { margin-top: var(--bosluk-1); }
+.metin li::marker { color: var(--renk-marka-ikincil); }
+.metin table { border-collapse: collapse; width: 100%; font-size: var(--boyut-1); display: block; overflow-x: auto; }
+.metin th { color: var(--renk-marka); font-weight: 600; white-space: nowrap; }
+.metin td.sayi, .metin th.sayi { text-align: right; font-variant-numeric: tabular-nums; }
+.metin figure { margin: var(--bosluk-5) 0; }
+.metin figcaption { font-size: var(--boyut-0); color: var(--renk-soluk); margin-top: var(--bosluk-2); }
+.metin th,
+.metin td { border-bottom: 1px solid var(--renk-cizgi); padding: var(--bosluk-2); text-align: left; }
+.metin code {
+  font-size: 0.9em;
+  background: var(--renk-yuzey-yesil);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* Yatay çubuk grafik (makale içi veri görselleştirme) */
+.cubuk-grafik { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 0.35rem; }
+.cubuk-grafik li { display: grid; grid-template-columns: 7.5rem 1fr 3.5rem; align-items: center; gap: var(--bosluk-2); margin: 0 !important; font-size: var(--boyut-1); }
+.cubuk-grafik li::marker { content: none; }
+.cubuk-grafik__ad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cubuk-grafik__iz { height: 0.75rem; background: var(--renk-yuzey-yesil); border-radius: 2px; overflow: hidden; }
+.cubuk-grafik__cubuk { display: block; height: 100%; background: var(--renk-marka); border-radius: 2px; }
+.cubuk-grafik__deger { text-align: right; font-variant-numeric: tabular-nums; color: var(--renk-soluk); }

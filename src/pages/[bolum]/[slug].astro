@@ -1,0 +1,316 @@
+---
+import { Image } from 'astro:assets';
+import { getEntries, render } from 'astro:content';
+import Temel from '../../layouts/Temel.astro';
+import { BOLUMLER } from '../../lib/bolumler';
+import { YAZI_BOLUMLERI, yayindakiYazilar, yaziAdresi, type Yazi } from '../../lib/icerik';
+import { tarihYaz, tarihSaatYaz } from '../../lib/tarih';
+import { t, IZIN_ETIKETLERI } from '../../i18n/tr';
+
+export async function getStaticPaths() {
+  const yollar = [];
+  for (const bolum of YAZI_BOLUMLERI) {
+    for (const yazi of await yayindakiYazilar(bolum)) {
+      yollar.push({ params: { bolum, slug: yazi.id }, props: { yazi } });
+    }
+  }
+  return yollar;
+}
+
+const { yazi } = Astro.props as { yazi: Yazi };
+const { data } = yazi;
+const bolum = BOLUMLER[yazi.collection];
+const { Content } = await render(yazi);
+const yazarlar = data.yazarlar.length ? await getEntries(data.yazarlar) : [];
+const yazarAdlari = yazarlar.map((y) => y.data.ad);
+
+// Bölüme özel bilgi satırları
+const d = data as Record<string, any>;
+const bilgiler: [string, string | undefined, string?][] = [];
+switch (yazi.collection) {
+  case 'etkinlikler':
+    bilgiler.push(['Başlangıç', tarihSaatYaz(d.baslangic)]);
+    if (d.bitis) bilgiler.push(['Bitiş', tarihSaatYaz(d.bitis)]);
+    bilgiler.push(['Yer', d.yer], ['Düzenleyen', d.duzenleyen], ['Çevrim içi', d.cevrim_ici_baglanti, d.cevrim_ici_baglanti]);
+    break;
+  case 'akademik':
+    bilgiler.push(
+      ['Çalışma türü', d.calisma_turu?.replaceAll('-', ' ')],
+      ['Çalışmanın sahibi', d.yazar_adi],
+      ['Kurum', d.kurum],
+      ['Yıl', d.yayin_yili?.toString()],
+      ['DOI', d.doi, d.doi ? `https://doi.org/${d.doi}` : undefined],
+      ['Bağlantı', d.baglanti, d.baglanti],
+    );
+    break;
+  case 'haberler':
+    bilgiler.push(['Haber kaynağı', d.kaynak_baglanti, d.kaynak_baglanti]);
+    break;
+  case 'duyurular':
+    if (d.gecerlilik_bitis) bilgiler.push(['Son geçerlilik', tarihYaz(d.gecerlilik_bitis)]);
+    break;
+  case 'projeler':
+    bilgiler.push(['Proje durumu', d.proje_durumu], ['Proje adresi', d.proje_baglantisi, d.proje_baglantisi]);
+    break;
+  case 'belgeler':
+    bilgiler.push(['Dosya türü', d.dosya_turu?.toUpperCase()], ['Sayfa sayısı', d.sayfa_sayisi?.toString()]);
+    break;
+  case 'arsiv':
+    bilgiler.push(['Belge tarihi', d.belge_tarihi], ['Köken (provenans)', d.koken]);
+    break;
+  case 'medya':
+    bilgiler.push(['Tür', d.medya_turu], ['Video', d.video_baglantisi, d.video_baglantisi]);
+    break;
+}
+// Okuma süresi: dakikada ~200 kelime (en az 1 dk)
+const kelimeSayisi = (yazi.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const okumaSuresi = Math.max(1, Math.round(kelimeSayisi / 200));
+
+const gorunenBilgiler = bilgiler.filter(([, deger]) => deger);
+const dosya: string | undefined = d.dosya;
+
+// Arama motorları için yapılandırılmış veri
+const ldTuru =
+  yazi.collection === 'haberler'
+    ? 'NewsArticle'
+    : yazi.collection === 'akademik'
+      ? 'ScholarlyArticle'
+      : yazi.collection === 'etkinlikler'
+        ? 'Event'
+        : 'Article';
+const adres = new URL(yaziAdresi(yazi), Astro.site).toString();
+const jsonLd: Record<string, unknown> =
+  ldTuru === 'Event'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: data.baslik,
+        description: data.ozet,
+        startDate: d.baslangic?.toISOString(),
+        endDate: d.bitis?.toISOString(),
+        location: d.yer ? { '@type': 'Place', name: d.yer } : undefined,
+        url: adres,
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': ldTuru,
+        headline: data.baslik,
+        description: data.ozet,
+        datePublished: data.tarih.toISOString(),
+        dateModified: (data.guncelleme_tarihi ?? data.tarih).toISOString(),
+        author: yazarAdlari.map((ad) => ({ '@type': 'Person', name: ad })),
+        publisher: { '@type': 'Organization', name: 'Hakikatler', url: Astro.site?.toString() },
+        mainEntityOfPage: adres,
+        inLanguage: data.dil,
+      };
+---
+
+<Temel
+  baslik={data.baslik}
+  aciklama={data.ozet}
+  tur="article"
+  yayinTarihi={data.tarih}
+  guncellemeTarihi={data.guncelleme_tarihi}
+  gorsel={data.kapak_gorseli?.src}
+  jsonLd={jsonLd}
+>
+  <article class="yazi">
+    <header class="yazi__bas">
+      <p class="yazi__ust">
+        <a href={`/${bolum.anahtar}/`} class="ust-baslik">{bolum.ad}</a>
+        {data.demo && <span class="rozet rozet--demo">{t('demo.rozet')}</span>}
+      </p>
+      <h1>{data.baslik}</h1>
+      <p class="yazi__ozet">{data.ozet}</p>
+      <p class="yazi__kunye soluk">
+        {yazarAdlari.length > 0 && <span>{yazarAdlari.join(', ')} · </span>}
+        <time datetime={data.tarih.toISOString()}>{tarihYaz(data.tarih)}</time>
+        <span> · {okumaSuresi} dk okuma</span>
+        {
+          data.guncelleme_tarihi && (
+            <span>
+              {' '}
+              · {t('yazi.guncellendi')}: <time datetime={data.guncelleme_tarihi.toISOString()}>{tarihYaz(data.guncelleme_tarihi)}</time>
+            </span>
+          )
+        }
+      </p>
+    </header>
+
+    {
+      data.kapak_gorseli && (
+        <figure class="yazi__kapak">
+          <Image src={data.kapak_gorseli} alt={data.kapak_alt_metin ?? ''} widths={[640, 1024, 1440]} sizes="(max-width: 72rem) 100vw, 72rem" loading="eager" />
+        </figure>
+      )
+    }
+
+    {
+      gorunenBilgiler.length > 0 && (
+        <dl class="yazi__bilgiler">
+          {gorunenBilgiler.map(([ad, deger, link]) => (
+            <div>
+              <dt>{ad}</dt>
+              <dd>{link ? <a href={link} rel="noopener noreferrer" target="_blank">{deger}</a> : deger}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <div class="metin">
+      <Content />
+    </div>
+
+    {
+      dosya && (
+        <p class="yazi__dosya">
+          <a href={dosya} download class="buton">Dosyayı indir ({dosya.split('.').pop()?.toUpperCase()})</a>
+        </p>
+      )
+    }
+
+    <footer class="yazi__son">
+      {
+        data.kaynaklar.length > 0 && (
+          <section>
+            <h2 class="bolum-etiketi">{t('yazi.kaynaklar')}</h2>
+            <ol class="kaynaklar">
+              {data.kaynaklar.map((k) => (
+                <li>
+                  {k.yazar && <>{k.yazar}, </>}
+                  {k.url ? <a href={k.url} rel="noopener noreferrer" target="_blank"><cite>{k.baslik}</cite></a> : <cite>{k.baslik}</cite>}
+                  {k.yayinevi && <>, {k.yayinevi}</>}
+                  {k.yil && <>, {k.yil}</>}
+                  {k.sayfa && <>, s. {k.sayfa}</>}.
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        data.etiketler.length > 0 && (
+          <section>
+            <h2 class="bolum-etiketi">{t('yazi.etiketler')}</h2>
+            <ul class="etiketler">
+              {data.etiketler.map((e) => (
+                <li class="rozet">{e}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <p class="soluk izin">
+        {t('yazi.izin')}: {IZIN_ETIKETLERI[data.izin_durumu]}{data.izin_notu && <> — {data.izin_notu}</>}
+      </p>
+    </footer>
+  </article>
+</Temel>
+
+<style>
+  .yazi {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  .yazi__ust {
+    display: flex;
+    gap: var(--bosluk-2);
+    align-items: center;
+    margin-bottom: var(--bosluk-3);
+  }
+  .yazi__ust a {
+    color: var(--renk-marka);
+    text-decoration: none;
+  }
+  .yazi__ust a:hover {
+    text-decoration: underline;
+  }
+  .yazi__ozet {
+    font-family: var(--yazi-serif);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--renk-soluk);
+  }
+  .yazi__kunye {
+    font-size: var(--boyut-1);
+    color: var(--renk-soluk);
+    padding-bottom: var(--bosluk-4);
+    border-bottom: 1px solid var(--renk-cizgi);
+    margin-bottom: var(--bosluk-5);
+    position: relative;
+  }
+  .yazi__kunye::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .yazi__kapak {
+    margin: 0 0 var(--bosluk-5);
+  }
+  .yazi__kapak :global(img) {
+    border-radius: var(--kose);
+  }
+  .yazi__bilgiler {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--bosluk-3) var(--bosluk-4);
+    padding: var(--bosluk-4);
+    background: var(--renk-yuzey-yesil);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+    margin: 0 0 var(--bosluk-5);
+    font-size: var(--boyut-1);
+  }
+  .yazi__bilgiler dt {
+    font-size: var(--boyut-0);
+    font-weight: 600;
+    color: var(--renk-marka);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .yazi__bilgiler dd {
+    margin: 0;
+    color: var(--renk-metin);
+    overflow-wrap: anywhere;
+  }
+  .yazi__dosya {
+    margin-top: var(--bosluk-5);
+  }
+  .yazi__son {
+    margin-top: var(--bosluk-6);
+    font-size: var(--boyut-1);
+  }
+  .yazi__son section {
+    margin-bottom: var(--bosluk-5);
+  }
+  .kaynaklar {
+    padding-left: 1.3em;
+    margin: 0;
+  }
+  .kaynaklar li + li {
+    margin-top: var(--bosluk-2);
+  }
+  .kaynaklar li::marker {
+    color: var(--renk-marka-ikincil);
+  }
+  .etiketler {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+  }
+  .izin {
+    font-size: var(--boyut-0);
+    padding-top: var(--bosluk-3);
+    border-top: 1px solid var(--renk-cizgi);
+  }
+</style>

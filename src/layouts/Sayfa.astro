@@ -1,0 +1,44 @@
+---
+// Hakkımızda, Yayın İlkeleri gibi sabit sayfalar için sade düzen.
+import Temel from './Temel.astro';
+
+interface Props {
+  baslik: string;
+  aciklama?: string;
+}
+const { baslik, aciklama } = Astro.props;
+---
+
+<Temel baslik={baslik} aciklama={aciklama}>
+  <article class="sayfa">
+    <h1 class="sayfa__baslik">{baslik}</h1>
+    <div class="metin">
+      <slot />
+    </div>
+  </article>
+</Temel>
+
+<style>
+  .sayfa {
+    max-width: var(--genislik-metin);
+    margin-inline: auto;
+  }
+  .sayfa__baslik {
+    padding-bottom: var(--bosluk-4);
+    margin-bottom: var(--bosluk-5);
+    border-bottom: 1px solid var(--renk-cizgi);
+    position: relative;
+  }
+  .sayfa__baslik::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .sayfa :global(.metin h2) {
+    color: var(--renk-marka);
+  }
+</style>

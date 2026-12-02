@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Temel from '../../layouts/Temel.astro';
+import VecizeKart from '../../components/VecizeKart.astro';
+import { yayindakiVecizeler, type Vecize } from '../../lib/icerik';
+import { IZIN_ETIKETLERI, t } from '../../i18n/tr';
+
+export async function getStaticPaths() {
+  return (await yayindakiVecizeler()).map((vecize) => ({ params: { slug: vecize.id }, props: { vecize } }));
+}
+
+const { vecize } = Astro.props as { vecize: Vecize };
+const { data } = vecize;
+const { Content } = await render(vecize);
+const kisa = data.metin.length > 60 ? `${data.metin.slice(0, 60).trimEnd()}…` : data.metin;
+---
+
+<Temel baslik={`Vecize: ${kisa}`} aciklama={`${data.metin} — ${data.kaynak.eser}`}>
+  <div class="tek-vecize">
+    <p><a href="/vecizeler/" class="ust-baslik">Vecizeler</a></p>
+    <VecizeKart vecize={vecize} baglantili={false} />
+    {data.aciklama && <p class="metin aciklama">{data.aciklama}</p>}
+    <div class="metin"><Content /></div>
+    {
+      data.etiketler.length > 0 && (
+        <p class="etiketler">
+          {data.etiketler.map((e) => (
+            <span class="rozet">{e}</span>
+          ))}
+        </p>
+      )
+    }
+    <p class="soluk izin">{t('yazi.izin')}: {IZIN_ETIKETLERI[data.izin_durumu]}</p>
+  </div>
+</Temel>
+
+<style>
+  .tek-vecize {
+    max-width: var(--genislik-metin);
+    margin-inline: auto;
+  }
+  .aciklama {
+    margin-top: var(--bosluk-4);
+  }
+  .etiketler {
+    display: flex;
+    gap: var(--bosluk-2);
+    flex-wrap: wrap;
+  }
+  .izin {
+    font-size: var(--boyut-0);
+  }
+</style>

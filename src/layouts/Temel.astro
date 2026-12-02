@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Seo, { type Props as SeoProps } from '../components/Seo.astro';
+import Ustbilgi from '../components/Ustbilgi.astro';
+import Altbilgi from '../components/Altbilgi.astro';
+import { t } from '../i18n/tr';
+
+type Props = SeoProps;
+const uretim = import.meta.env.HAKIKATLER_URETIM;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo {...Astro.props} />
+  </head>
+  <body>
+    <a class="gorunmez atla" href="#icerik">{t('menu.atla')}</a>
+    {!uretim && <div class="gelistirme-bandi" role="note">{t('demo.uyari')}</div>}
+    <Ustbilgi />
+    <main id="icerik" class="kap">
+      <slot />
+    </main>
+    <Altbilgi />
+    <script>
+      // Yazı gövdesindeki dış bağlantılar yeni sekmede ve güvenli biçimde açılır.
+      document.querySelectorAll<HTMLAnchorElement>('.metin a[href^="http"]').forEach((a) => {
+        if (a.hostname !== location.hostname && a.hostname !== 'hakikatler.com') {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .gelistirme-bandi {
+    background: var(--renk-demo-zemin);
+    color: var(--renk-demo);
+    font-size: var(--boyut-0);
+    text-align: center;
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border-bottom: 1px solid var(--renk-cizgi);
+  }
+  .atla:focus {
+    position: fixed !important;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.5rem 1rem;
+    background: var(--renk-yuzey);
+    z-index: 100;
+  }
+  main {
+    padding-top: var(--bosluk-5);
+    min-height: 60vh;
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Kart from '../components/Kart.astro';
+import VecizeKart from '../components/VecizeKart.astro';
+import { bolumListesi } from '../lib/bolumler';
+import { tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
+import { t } from '../i18n/tr';
+
+const yazilar = (await tumYazilar()).filter((y) => y.collection !== 'etkinlikler');
+const [manset, ...digerleri] = yazilar;
+const sonYazilar = digerleri.slice(0, 6);
+
+const simdi = new Date();
+const yaklasanEtkinlikler = (await yayindakiYazilar('etkinlikler'))
+  .filter((e) => e.data.baslangic >= simdi)
+  .sort((a, b) => a.data.baslangic.valueOf() - b.data.baslangic.valueOf())
+  .slice(0, 3);
+
+const [gununVecizesi] = await yayindakiVecizeler();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t('site.ad'),
+  url: Astro.site?.toString(),
+  inLanguage: 'tr',
+  description: t('site.aciklama'),
+};
+---
+
+<Temel jsonLd={jsonLd}>
+  <section class="giris">
+    <h1 class="gorunmez">{t('site.ad')}</h1>
+    <p class="giris__metin">{t('site.aciklama')}</p>
+    <span class="giris__cizgi" aria-hidden="true"></span>
+  </section>
+
+  
+
+  <div class="vitrin">
+    <div class="vitrin__ana">
+      <h2 class="bolum-etiketi">Son yayınlar</h2>
+      {manset && <Kart yazi={manset} buyuk />}
+      <div class="son-yazilar">
+        {sonYazilar.map((y) => <Kart yazi={y} />)}
+      </div>
+    </div>
+
+    <aside class="vitrin__yan" aria-label="Öne çıkanlar">
+      {
+        gununVecizesi && (
+          <section>
+            <h2 class="bolum-etiketi">Vecize</h2>
+            <VecizeKart vecize={gununVecizesi} />
+          </section>
+        )
+      }
+
+      <section>
+        <h2 class="bolum-etiketi">Yaklaşan etkinlikler</h2>
+        <div class="etkinlik-listesi">
+          {
+            yaklasanEtkinlikler.length === 0 ? (
+              <p class="soluk">Yaklaşan etkinlik yok.</p>
+            ) : (
+              yaklasanEtkinlikler.map((e) => <Kart yazi={e} bolumuGoster={false} />)
+            )
+          }
+        </div>
+        <p class="tumu"><a href="/etkinlikler/">{t('liste.tumu')} →</a></p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="bolumler tam-genislik zemin-adacayi" aria-labelledby="bolumler-baslik">
+    <h2 id="bolumler-baslik" class="bolum-etiketi">{t('menu.bolumler')}</h2>
+    <ul>
+      {
+        bolumListesi().map((b) => (
+          <li>
+            <a href={`/${b.anahtar}/`} class="kart-yuzey">
+              <strong>{b.ad}</strong>
+              <span>{b.aciklama}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Temel>
+
+<style>
+  /* Mobil öncelikli: tek sütun; genişledikçe sütunlar açılır. */
+  .giris {
+    max-width: 46rem;
+    padding-block: var(--bosluk-3) var(--bosluk-5);
+  }
+  .giris__metin {
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-4);
+    line-height: 1.4;
+    color: var(--renk-metin);
+    margin: 0;
+    text-wrap: balance;
+  }
+  .giris__cizgi {
+    display: block;
+    width: 4rem;
+    height: 2px;
+    margin-top: var(--bosluk-4);
+    background: var(--renk-altin);
+  }
+  .vitrin {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-6);
+  }
+  .vitrin__ana {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-4);
+  }
+  .vitrin__ana > .bolum-etiketi {
+    margin-bottom: 0;
+  }
+  .son-yazilar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-4);
+  }
+  .vitrin__yan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-5);
+  }
+  .etkinlik-listesi {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-3);
+  }
+  .tumu {
+    margin-top: var(--bosluk-3);
+    font-size: var(--boyut-1);
+    font-weight: 600;
+  }
+  .tumu a {
+    text-decoration: none;
+  }
+  .bolumler {
+    margin-top: var(--bosluk-7);
+    margin-bottom: calc(-1 * var(--bosluk-7)); /* bant, altbilgiyle birleşir */
+    padding-block: var(--bosluk-6);
+    border-top: 1px solid var(--renk-cizgi);
+  }
+  .bolumler ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-3);
+  }
+  .bolumler a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-1);
+    height: 100%;
+    padding: var(--bosluk-4);
+    text-decoration: none;
+    color: var(--renk-metin);
+  }
+  .bolumler strong {
+    font-family: var(--yazi-serif);
+    font-size: 1.15rem;
+    color: var(--renk-marka);
+  }
+  .bolumler span {
+    font-size: var(--boyut-1);
+    color: var(--renk-metin);
+  }
+  @media (min-width: 36rem) {
+    .son-yazilar,
+    .bolumler ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 56rem) {
+    .vitrin {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--bosluk-6);
+    }
+    .bolumler ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

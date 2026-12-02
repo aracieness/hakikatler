@@ -1,0 +1,20 @@
+---
+// NOT: İlk taslak metin. Proje sahibi tarafından gözden geçirilecek.
+import Sayfa from '../layouts/Sayfa.astro';
+import { bolumListesi } from '../lib/bolumler';
+---
+
+<Sayfa baslik="Hakkımızda" aciklama="Hakikatler.com'un amacı ve kapsamı.">
+  <p>
+    Hakikatler.com, Risale-i Nur etrafında üretilen çalışmaları ve gelişmeleri yayımlayan, duyuran ve arşivleyen
+    yaşayan bir dijital yayın ve araştırma platformudur.
+  </p>
+  <p>Platformda şu türde içerikler yer alır:</p>
+  <ul>
+    {bolumListesi().map((b) => <li><a href={`/${b.anahtar}/`}>{b.ad}</a> — {b.aciklama}</li>)}
+  </ul>
+  <p>
+    Tüm içerikler <a href="/yayin-ilkeleri/">yayın ilkelerimize</a> uygun olarak, kaynağı gösterilerek ve yayın hakkı
+    gözetilerek yayımlanır.
+  </p>
+</Sayfa>

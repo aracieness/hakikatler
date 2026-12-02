@@ -1,0 +1,42 @@
+---
+// Henüz yayımlanmış içeriği olmayan bölümler için zarif "hazırlanıyor" mesajı.
+// Uydurma içerikle doldurmak yerine bölümün hazırlık aşamasında olduğunu dürüstçe söyler.
+import { t } from '../i18n/tr';
+---
+
+<section class="yakinda" aria-labelledby="yakinda-baslik">
+  <span class="yakinda__cizgi" aria-hidden="true"></span>
+  <p id="yakinda-baslik" class="yakinda__baslik">{t('yakinda.baslik')}</p>
+  <p class="yakinda__metin">{t('yakinda.metin')}</p>
+  <a class="buton buton--ikincil" href="/">{t('yakinda.anasayfa')}</a>
+</section>
+
+<style>
+  .yakinda {
+    max-width: 36rem;
+    margin: var(--bosluk-6) auto var(--bosluk-7);
+    padding: var(--bosluk-6) var(--bosluk-5);
+    text-align: center;
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+  }
+  .yakinda__cizgi {
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 0 auto var(--bosluk-4);
+    background: var(--renk-altin);
+  }
+  .yakinda__baslik {
+    margin: 0 0 var(--bosluk-3);
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-3);
+    line-height: 1.35;
+    color: var(--renk-marka);
+  }
+  .yakinda__metin {
+    margin: 0 0 var(--bosluk-5);
+    color: var(--renk-soluk);
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import type { Vecize } from '../lib/icerik';
+import { t } from '../i18n/tr';
+
+interface Props {
+  vecize: Vecize;
+  baglantili?: boolean;
+}
+const { vecize, baglantili = true } = Astro.props;
+const { metin, kaynak, demo } = vecize.data;
+const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.sayfa}`, kaynak.baski]
+  .filter(Boolean)
+  .join(', ');
+---
+
+<figure class="vecize kart-yuzey">
+  <span class="vecize__isaret" aria-hidden="true">“</span>
+  {demo && <span class="rozet rozet--demo">{t('demo.rozet')}</span>}
+  <blockquote>
+    <p>{metin}</p>
+  </blockquote>
+  <figcaption>
+    {baglantili ? <a href={`/vecizeler/${vecize.id}/`}>{kaynakMetni}</a> : kaynakMetni}
+  </figcaption>
+</figure>
+
+<style>
+  .vecize {
+    margin: 0;
+    padding: var(--bosluk-4) var(--bosluk-4) var(--bosluk-4) var(--bosluk-5);
+    position: relative;
+    border-left: 2px solid var(--renk-altin);
+    border-radius: 0 var(--kose) var(--kose) 0;
+  }
+  .vecize:hover {
+    border-left-color: var(--renk-altin);
+  }
+  .vecize__isaret {
+    position: absolute;
+    top: 0.2rem;
+    left: 0.7rem;
+    font-family: var(--yazi-serif);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--renk-altin);
+  }
+  .vecize .rozet {
+    margin-bottom: var(--bosluk-2);
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--yazi-serif);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--renk-metin);
+  }
+  blockquote p {
+    margin: 0 0 var(--bosluk-3);
+  }
+  figcaption {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    padding-top: var(--bosluk-2);
+    border-top: 1px solid var(--renk-cizgi);
+  }
+  figcaption a {
+    color: var(--renk-marka);
+    text-decoration: none;
+  }
+  figcaption a:hover {
+    text-decoration: underline;
+  }
+</style>

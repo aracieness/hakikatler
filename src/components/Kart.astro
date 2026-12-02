@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import type { Yazi } from '../lib/icerik';
+import { yaziAdresi, bolumAdi } from '../lib/icerik';
+import { tarihYaz } from '../lib/tarih';
+import { t } from '../i18n/tr';
+
+interface Props {
+  yazi: Yazi;
+  bolumuGoster?: boolean;
+  buyuk?: boolean;
+}
+const { yazi, bolumuGoster = true, buyuk = false } = Astro.props;
+const { data } = yazi;
+const etkinlikTarihi = 'baslangic' in data ? (data.baslangic as Date) : undefined;
+---
+
+<article class:list={['kart', 'kart-yuzey', { 'kart--buyuk': buyuk }]}>
+  {
+    data.kapak_gorseli && (
+      <Image
+        src={data.kapak_gorseli}
+        alt={data.kapak_alt_metin ?? ''}
+        widths={[400, 800]}
+        sizes="(max-width: 48rem) 100vw, 400px"
+        class="kart__gorsel"
+      />
+    )
+  }
+  <div class="kart__govde">
+    <div class="kart__ust">
+      {bolumuGoster && <span class="kart__bolum">{bolumAdi(yazi.collection)}</span>}
+      {data.demo && <span class="rozet rozet--demo">{t('demo.rozet')}</span>}
+    </div>
+    <h3 class="kart__baslik">
+      <a href={yaziAdresi(yazi)}>{data.baslik}</a>
+    </h3>
+    <p class="kart__ozet">{data.ozet}</p>
+    <p class="kart__tarih">
+      {
+        etkinlikTarihi ? (
+          <>
+            Etkinlik: <time datetime={etkinlikTarihi.toISOString()}>{tarihYaz(etkinlikTarihi)}</time>
+          </>
+        ) : (
+          <time datetime={data.tarih.toISOString()}>{tarihYaz(data.tarih)}</time>
+        )
+      }
+    </p>
+  </div>
+</article>
+
+<style>
+  .kart {
+    position: relative; /* tüm kart tıklanabilir */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+  .kart__gorsel {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .kart__govde {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-2);
+    padding: var(--bosluk-4);
+    flex: 1;
+  }
+  .kart--buyuk .kart__govde {
+    padding: var(--bosluk-5) var(--bosluk-5) var(--bosluk-4);
+  }
+  .kart__ust {
+    display: flex;
+    gap: var(--bosluk-2);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .kart__bolum {
+    font-size: var(--boyut-0);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--renk-marka);
+  }
+  .kart__baslik {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .kart--buyuk .kart__baslik {
+    font-size: var(--boyut-4);
+  }
+  .kart__baslik a {
+    color: var(--renk-metin);
+    text-decoration: none;
+    transition: color var(--gecis);
+  }
+  .kart__baslik a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .kart:hover .kart__baslik a {
+    color: var(--renk-marka);
+  }
+  .kart__ozet {
+    margin: 0;
+    color: var(--renk-soluk);
+    font-size: var(--boyut-1);
+  }
+  .kart--buyuk .kart__ozet {
+    font-size: 1.1rem;
+  }
+  .kart__tarih {
+    margin: auto 0 0;
+    padding-top: var(--bosluk-2);
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+</style>

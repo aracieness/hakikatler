@@ -1,0 +1,28 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+.astro/
+
+# Gizli bilgiler — ASLA depoya girmez
+.env
+.env.*
+!.env.example
+.dev.vars
+.claude/settings.local.json
+*.pem
+
+# Telifli / izinsiz kaynaklar — yalnızca yerel referans
+kaynak-referans/
+
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+
+# Taslaklar — açık depoda herkese görünmemesi için YEREL kalır
+taslaklar/

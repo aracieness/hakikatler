@@ -1,0 +1,55 @@
+---
+import Temel from '../../layouts/Temel.astro';
+import VecizeKart from '../../components/VecizeKart.astro';
+import { BOLUMLER } from '../../lib/bolumler';
+import { yayindakiVecizeler } from '../../lib/icerik';
+import Yakinda from '../../components/Yakinda.astro';
+
+const bilgi = BOLUMLER.vecizeler;
+const vecizeler = await yayindakiVecizeler();
+---
+
+<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={vecizeler.length === 0}>
+  <header class="bolum-basi">
+    <h1>{bilgi.ad}</h1>
+    <p class="soluk">{bilgi.aciklama} Her vecize; eser, bölüm, sayfa ve baskı bilgisiyle verilir.</p>
+  </header>
+  {
+    vecizeler.length === 0 ? (
+      <Yakinda />
+    ) : (
+      <div class="vecize-izgara">
+        {vecizeler.map((v) => (
+          <VecizeKart vecize={v} />
+        ))}
+      </div>
+    )
+  }
+</Temel>
+
+<style>
+  .bolum-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-5);
+    padding-bottom: var(--bosluk-4);
+    border-bottom: 1px solid var(--renk-cizgi);
+    position: relative;
+  }
+  .bolum-basi::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .bolum-basi p {
+    margin: 0;
+  }
+  .vecize-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--bosluk-4);
+  }
+</style>

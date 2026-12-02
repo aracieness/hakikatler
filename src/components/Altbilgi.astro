@@ -1,0 +1,106 @@
+---
+import { bolumListesi } from '../lib/bolumler';
+import { t } from '../i18n/tr';
+const yil = new Date().getFullYear();
+---
+
+<footer class="alt zemin-adacayi">
+  <div class="kap alt__ic">
+    <div>
+      <p class="alt__ad">{t('site.ad')}</p>
+      <p class="alt__aciklama">{t('site.aciklama')}</p>
+    </div>
+    <nav aria-label="Bölümler">
+      <p class="alt__baslik">Bölümler</p>
+      <ul class="iki-sutun">
+        {
+          bolumListesi().map((b) => (
+            <li>
+              <a href={`/${b.anahtar}/`}>{b.ad}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav aria-label="Platform">
+      <p class="alt__baslik">Platform</p>
+      <ul>
+        <li><a href="/hakkimizda/">{t('altbilgi.hakkimizda')}</a></li>
+        <li><a href="/yayin-ilkeleri/">{t('altbilgi.ilkeler')}</a></li>
+        <li><a href="/rss.xml">{t('altbilgi.rss')}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="kap">
+    <p class="alt__son">© {yil} hakikatler.com</p>
+  </div>
+</footer>
+
+<style>
+  .alt {
+    margin-top: var(--bosluk-7);
+    border-top: 1px solid var(--renk-cizgi);
+    font-size: var(--boyut-1);
+  }
+  .alt__ic {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-5);
+    padding-block: var(--bosluk-6) var(--bosluk-5);
+  }
+  .alt__ad {
+    font-family: var(--yazi-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--renk-marka);
+    margin-bottom: var(--bosluk-2);
+  }
+  .alt__aciklama {
+    color: var(--renk-metin);
+    max-width: 28rem;
+  }
+  .alt__baslik {
+    font-size: var(--boyut-0);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--renk-marka);
+    padding-bottom: var(--bosluk-2);
+    margin-bottom: var(--bosluk-3);
+    border-bottom: 1px solid var(--renk-altin);
+    display: inline-block;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .iki-sutun {
+    columns: 2;
+    column-gap: var(--bosluk-4);
+  }
+  li {
+    margin-bottom: var(--bosluk-2);
+    break-inside: avoid;
+  }
+  a {
+    color: var(--renk-metin);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--renk-marka);
+    text-decoration: underline;
+  }
+  .alt__son {
+    margin: 0;
+    padding-block: var(--bosluk-4);
+    border-top: 1px solid var(--renk-cizgi);
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk); /* adaçayı zeminde orman yeşili */
+  }
+  @media (min-width: 48rem) {
+    .alt__ic {
+      grid-template-columns: 2fr 2fr 1fr;
+    }
+  }
+</style>
