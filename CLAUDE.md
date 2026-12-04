@@ -254,6 +254,11 @@ hakikatler/
   verisi olmayanlar sonda alfabetik. Her site curl ile açık olduğu doğrulandı (2026-12-04); tanıtımlar
   sitelerin kendi tanımlarından bizim cümlelerimizle. Küçük görsel: telif kuralı nedeniyle logo/ekran
   görüntüsü YOK; baş harfli rozet (`rozet` alanı). Erişilemeyen, boş veya park sayfası olan alan adları alınmadı.
+  Kullanıcı kararı: Yeni Asya ile ilgili siteler (Yeni Asya, Yeni Asya Kitap, Köprü Dergisi) çıkarıldı; `konum`
+  alanıyla Risale Oku en başta, Risale Haber en sonda sabit.
+- 2026-12-04: **Hutbeler listesi Diyanet hutbe sayfası gibi tablo** (Tarih · Başlık · PDF · Word · Ses);
+  dosyalar `public/uploads/hutbeler/` (`word_dosyasi`, `pdf_dosyasi` alanları). Birlikte hazırlanan Word hutbeler
+  bu bilgisayarda ve Claude belgelerinde bulunamadı → kullanıcıdan dosyalar bekleniyor.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
