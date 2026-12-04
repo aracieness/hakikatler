@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Vecize } from '../lib/icerik';
 import { t } from '../i18n/tr';
 
@@ -7,14 +8,21 @@ interface Props {
   baglantili?: boolean;
 }
 const { vecize, baglantili = true } = Astro.props;
-const { metin, kaynak, demo } = vecize.data;
+const { metin, kaynak, demo, kart_gorseli, kart_alt_metin, pdf_dosyasi } = vecize.data;
 const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.sayfa}`, kaynak.baski]
   .filter(Boolean)
   .join(', ');
 ---
 
-<figure class="vecize kart-yuzey">
-  <span class="vecize__isaret" aria-hidden="true">“</span>
+<figure class:list={['vecize kart-yuzey', { 'vecize--kartli': kart_gorseli }]}>
+  {
+    kart_gorseli && (
+      <a class="vecize__gorsel" href={pdf_dosyasi ?? kart_gorseli.src} aria-label={`Kartı büyük aç: ${kart_alt_metin}`}>
+        <Image src={kart_gorseli} alt={kart_alt_metin ?? ''} widths={[400, 700, 1000]} sizes="(min-width: 64rem) 30rem, 100vw" />
+      </a>
+    )
+  }
+  {!kart_gorseli && <span class="vecize__isaret" aria-hidden="true">“</span>}
   {demo && <span class="rozet rozet--demo">{t('demo.rozet')}</span>}
   <blockquote>
     <p>{metin}</p>
@@ -22,6 +30,15 @@ const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.say
   <figcaption>
     {baglantili ? <a href={`/vecizeler/${vecize.id}/`}>{kaynakMetni}</a> : kaynakMetni}
   </figcaption>
+  {
+    pdf_dosyasi && (
+      <p class="vecize__indir">
+        <a class="buton buton--ikincil" href={pdf_dosyasi} download>
+          PDF indir<span class="gorsel-gizli"> (kart, baskıya hazır)</span>
+        </a>
+      </p>
+    )
+  }
 </figure>
 
 <style>
@@ -31,6 +48,42 @@ const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.say
     position: relative;
     border-left: 2px solid var(--renk-altin);
     border-radius: 0 var(--kose) var(--kose) 0;
+  }
+  .vecize--kartli {
+    border-left: 0;
+    border-top: 2px solid var(--renk-altin);
+    border-radius: var(--kose);
+    padding: 0 0 var(--bosluk-3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .vecize--kartli > :not(.vecize__gorsel) {
+    margin-inline: var(--bosluk-4);
+  }
+  .vecize__gorsel {
+    display: block;
+    margin-bottom: var(--bosluk-3);
+    line-height: 0;
+  }
+  .vecize__gorsel img {
+    width: 100%;
+    height: auto;
+  }
+  .vecize--kartli blockquote {
+    font-size: 1.05rem;
+    flex: 1;
+  }
+  .vecize__indir {
+    margin: var(--bosluk-3) 0 0;
+  }
+  .gorsel-gizli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .vecize:hover {
     border-left-color: var(--renk-altin);

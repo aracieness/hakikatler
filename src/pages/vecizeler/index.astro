@@ -12,7 +12,9 @@ const vecizeler = await yayindakiVecizeler();
 <Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={vecizeler.length === 0}>
   <header class="bolum-basi">
     <h1>{bilgi.ad}</h1>
-    <p class="soluk">{bilgi.aciklama} Her vecize; eser, bölüm, sayfa ve baskı bilgisiyle verilir.</p>
+    <p class="soluk">
+      {bilgi.aciklama} Kartları görüntüleyebilir, baskıya hazır PDF olarak indirebilirsiniz.
+    </p>
   </header>
   {
     vecizeler.length === 0 ? (

@@ -216,6 +216,25 @@ collections:
         name: aciklama
         widget: text
         required: false
+      - label: Kart görseli (ön yüz)
+        name: kart_gorseli
+        widget: image
+        required: false
+        media_folder: /src/assets/images/vecizeler
+        public_folder: ../../assets/images/vecizeler
+        hint: Kartın ön yüzü (PNG/JPG, en fazla 5 MB). Sitede vecizenin üstünde görünür.
+      - label: Kart görseli alt metni
+        name: kart_alt_metin
+        widget: string
+        required: false
+        hint: "Görsel eklediyseniz zorunlu: görselde ne olduğunu kısaca anlatın."
+      - label: PDF dosyası (indirilebilir kart)
+        name: pdf_dosyasi
+        widget: file
+        required: false
+        media_folder: /public/uploads/vecizeler
+        public_folder: /uploads/vecizeler
+        hint: Baskıya hazır kart PDF'i, en fazla 5 MB.
       - label: Tarih
         name: tarih
         widget: datetime

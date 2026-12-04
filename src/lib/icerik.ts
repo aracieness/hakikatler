@@ -29,7 +29,11 @@ export async function yayindakiYazilar<B extends YaziBolumu>(bolum: B): Promise<
 
 export async function yayindakiVecizeler(): Promise<Vecize[]> {
   const liste = await getCollection('vecizeler', yayinda);
-  return liste.sort((a, b) => b.data.tarih.valueOf() - a.data.tarih.valueOf());
+  // Önce elle verilen sıra (kart numarası), sonra en yeni.
+  return liste.sort(
+    (a, b) =>
+      (a.data.sira ?? Infinity) - (b.data.sira ?? Infinity) || b.data.tarih.valueOf() - a.data.tarih.valueOf(),
+  );
 }
 
 /** Tüm bölümlerdeki yayındaki yazılar (vecizeler hariç), en yeniden eskiye. */

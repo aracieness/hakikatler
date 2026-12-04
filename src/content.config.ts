@@ -246,7 +246,7 @@ const siteler = defineCollection({
 // Vecizeler farklı bir yapıdadır: metin + zorunlu ve eksiksiz kaynak.
 const vecizeler = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/vecizeler' }),
-  schema: z
+  schema: ({ image }) => z
     .object({
       metin: z.string().min(3).max(1200, 'Vecize kısa bir alıntı olmalı (en fazla 1200 karakter)'),
       kaynak: z.object({
@@ -256,6 +256,11 @@ const vecizeler = defineCollection({
         baski: z.string().optional(), // yayınevi / baskı yılı
       }),
       aciklama: z.string().optional(),
+      // Vecize kartı: ön yüz görseli (sitede gösterilir) + indirilebilir PDF
+      kart_gorseli: image().optional(),
+      kart_alt_metin: z.string().optional(),
+      pdf_dosyasi: z.string().startsWith('/uploads/', 'Dosya /uploads/ klasöründe olmalı').optional(),
+      sira: z.number().int().positive().optional(), // listede gösterim sırası (küçük önce)
       tarih: z.coerce.date(),
       etiketler: z.array(z.string()).default([]),
       durum: z.enum(DURUMLAR).default('taslak'),
@@ -266,6 +271,9 @@ const vecizeler = defineCollection({
     })
     .superRefine((veri, ctx) => {
       yayinKurallari(veri, ctx);
+      if (veri.kart_gorseli && !veri.kart_alt_metin) {
+        ctx.addIssue({ code: 'custom', message: 'Kart görseli için alt metin zorunlu.', path: ['kart_alt_metin'] });
+      }
       if (veri.demo && !veri.metin.startsWith('[DEMO]')) {
         ctx.addIssue({ code: 'custom', message: 'DEMO vecize metni "[DEMO]" ile başlamalı.', path: ['metin'] });
       }
