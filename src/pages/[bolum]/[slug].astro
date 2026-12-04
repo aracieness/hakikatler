@@ -31,6 +31,8 @@ switch (yazi.collection) {
   case 'hutbeler':
     if (d.hutbe_tarihi) bilgiler.push(['Hutbe tarihi', tarihYaz(d.hutbe_tarihi)]);
     bilgiler.push(['Ses / video kaydı', d.medya_baglantisi, d.medya_baglantisi]);
+    bilgiler.push(['Word dosyası', d.word_dosyasi && 'İndir (.docx)', d.word_dosyasi]);
+    bilgiler.push(['PDF dosyası', d.pdf_dosyasi && 'İndir (.pdf)', d.pdf_dosyasi]);
     break;
   case 'etkinlikler':
     bilgiler.push(['Başlangıç', tarihSaatYaz(d.baslangic)]);

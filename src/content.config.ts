@@ -128,6 +128,9 @@ const hutbeler = yaziKoleksiyonu('hutbeler', (ctx) =>
     .extend({
       hutbe_tarihi: z.coerce.date().optional(), // hutbenin okunduğu / yayımlandığı tarih
       medya_baglantisi: z.url().optional(), // ses veya video kaydı
+      // İndirilebilir dosyalar (Diyanet hutbe listesindeki gibi Word / PDF)
+      word_dosyasi: z.string().startsWith('/uploads/', 'Dosya /uploads/ klasöründe olmalı').optional(),
+      pdf_dosyasi: z.string().startsWith('/uploads/', 'Dosya /uploads/ klasöründe olmalı').optional(),
     })
     .superRefine(yayinKurallari),
 );
@@ -233,6 +236,8 @@ const siteler = defineCollection({
     diller: z.array(z.string()).default(['tr']),
     // Tranco popülerlik sırası (küçük sayı = daha çok ziyaret). Veri yoksa boş bırakılır.
     tranco_sirasi: z.number().int().positive().optional(),
+    // Editör tercihiyle elle yerleştirme: listenin başına veya sonuna sabitler.
+    konum: z.enum(['basta', 'sonda']).optional(),
     kontrol_tarihi: z.coerce.date(), // sitenin açık olduğunun son kontrol edildiği gün
     durum: z.enum(DURUMLAR).default('yayinda'),
   }),

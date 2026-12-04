@@ -95,6 +95,20 @@ collections:
         widget: string
         required: false
         hint: https:// ile başlayan tam adres.
+      - label: Word dosyası
+        name: word_dosyasi
+        widget: file
+        required: false
+        media_folder: /public/uploads/hutbeler
+        public_folder: /uploads/hutbeler
+        hint: .docx dosyası, en fazla 5 MB. Hutbe listesinde "Word" sütununda indirilebilir.
+      - label: PDF dosyası
+        name: pdf_dosyasi
+        widget: file
+        required: false
+        media_folder: /public/uploads/hutbeler
+        public_folder: /uploads/hutbeler
+        hint: .pdf dosyası, en fazla 5 MB. Hutbe listesinde "PDF" sütununda indirilebilir.
       - label: Etiketler
         name: etiketler
         widget: list
@@ -918,6 +932,16 @@ collections:
         value_type: int
         required: false
         hint: tranco-list.eu üzerindeki sıra (küçük = daha çok ziyaret). Bilmiyorsanız boş bırakın; site listenin sonuna alfabetik eklenir.
+      - label: Elle yerleştirme
+        name: konum
+        widget: select
+        required: false
+        options:
+          - label: Listenin başına
+            value: basta
+          - label: Listenin sonuna
+            value: sonda
+        hint: Boş bırakılırsa site popülerlik sırasına göre yerleşir.
       - label: Son kontrol tarihi
         name: kontrol_tarihi
         widget: datetime

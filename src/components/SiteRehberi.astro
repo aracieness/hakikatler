@@ -1,7 +1,7 @@
 ---
 // Medya bölümündeki "Risale-i Nur ile ilgili internet siteleri" rehberi.
 // Sıralama: Tranco popülerlik listesindeki sıraya göre (en çok ziyaret edilen önce);
-// listede verisi olmayan siteler sonra, alfabetik.
+// listede verisi olmayan siteler sonra, alfabetik. `konum: basta/sonda` bu sırayı ezer.
 // Küçük görsel: sitelerin logosu/ekran görüntüsü izinsiz yüklenmediği için (yayın ilkeleri)
 // sitenin adından üretilen baş harfli bir rozet kullanılır.
 import { getCollection } from 'astro:content';
@@ -10,7 +10,11 @@ import { tarihYaz } from '../lib/tarih';
 
 const DILLER: Record<string, string> = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', ar: 'Arapça', ota: 'Osmanlıca' };
 
+const KONUM = { basta: 0, undefined: 1, sonda: 2 } as Record<string, number>;
 const siteler = (await getCollection('siteler', (s) => s.data.durum === 'yayinda')).sort((a, b) => {
+  const ka = KONUM[String(a.data.konum)];
+  const kb = KONUM[String(b.data.konum)];
+  if (ka !== kb) return ka - kb;
   const ra = a.data.tranco_sirasi ?? Infinity;
   const rb = b.data.tranco_sirasi ?? Infinity;
   return ra !== rb ? ra - rb : a.data.ad.localeCompare(b.data.ad, 'tr');
@@ -67,7 +71,8 @@ const sonKontrol = siteler.reduce((s, x) => (x.data.kontrol_tarihi > s ? x.data.
       <p class="rehber__not">
         <strong>Sıralama nasıl yapıldı?</strong> Siteler, bağımsız bir site popülerlik listesi olan
         <a href="https://tranco-list.eu/" target="_blank" rel="noopener noreferrer">Tranco</a>'daki sıralarına göre
-        dizilmiştir. Bu listede verisi bulunmayan siteler sona, alfabetik olarak eklenmiştir. Sıralama yaklaşık bir
+        dizilmiştir. Bu listede verisi bulunmayan siteler sona, alfabetik olarak eklenmiştir. Bazı siteler
+        editörlüğümüzün tercihiyle listenin başına veya sonuna yerleştirilmiştir. Sıralama yaklaşık bir
         göstergedir. Sitelerin açık olduğu en son {tarihYaz(sonKontrol)} tarihinde kontrol edildi. Tanıtım metinleri
         sitelerin kendi tanımlarına dayanılarak platformumuzca yazılmıştır; listede yer almak, içeriklerin tamamının
         onaylandığı anlamına gelmez. Eklenmesini önerdiğiniz bir site varsa bize bildirebilirsiniz.

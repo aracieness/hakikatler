@@ -1,0 +1,180 @@
+---
+// Hutbeler bölümünün listesi: Diyanet hutbe sayfasındaki gibi tablo düzeni
+// (Tarih · Başlık · PDF · Word · Ses). Dar ekranda her satır bir kart olur.
+import type { CollectionEntry } from 'astro:content';
+import { yaziAdresi } from '../lib/icerik';
+
+interface Props {
+  hutbeler: CollectionEntry<'hutbeler'>[];
+}
+const kisaTarih = new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+const tarihOf = (h: CollectionEntry<'hutbeler'>) => h.data.hutbe_tarihi ?? h.data.tarih;
+const hutbeler = [...Astro.props.hutbeler].sort((a, b) => tarihOf(b).getTime() - tarihOf(a).getTime());
+---
+
+<div class="hutbe-tablo">
+  <table>
+    <caption class="gorsel-gizli">Hutbe listesi: tarih, başlık ve indirilebilir dosyalar</caption>
+    <thead>
+      <tr>
+        <th scope="col">Tarih</th>
+        <th scope="col">Başlık</th>
+        <th scope="col">PDF</th>
+        <th scope="col">Word</th>
+        <th scope="col">Ses</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        hutbeler.map((h) => (
+          <tr>
+            <td data-etiket="Tarih">
+              <time datetime={tarihOf(h).toISOString().slice(0, 10)}>{kisaTarih.format(tarihOf(h))}</time>
+            </td>
+            <th scope="row" data-etiket="Başlık">
+              <a href={yaziAdresi(h)}>{h.data.baslik}</a>
+            </th>
+            <td data-etiket="PDF">
+              {h.data.pdf_dosyasi ? (
+                <a class="indir" href={h.data.pdf_dosyasi} download>
+                  PDF<span class="gorsel-gizli"> indir: {h.data.baslik}</span>
+                </a>
+              ) : (
+                <span class="yok" aria-label="Yok">—</span>
+              )}
+            </td>
+            <td data-etiket="Word">
+              {h.data.word_dosyasi ? (
+                <a class="indir" href={h.data.word_dosyasi} download>
+                  Word<span class="gorsel-gizli"> indir: {h.data.baslik}</span>
+                </a>
+              ) : (
+                <span class="yok" aria-label="Yok">—</span>
+              )}
+            </td>
+            <td data-etiket="Ses">
+              {h.data.medya_baglantisi ? (
+                <a class="indir" href={h.data.medya_baglantisi} target="_blank" rel="noopener noreferrer">
+                  Dinle<span class="gorsel-gizli">: {h.data.baslik} (yeni sekmede)</span>
+                </a>
+              ) : (
+                <span class="yok" aria-label="Yok">—</span>
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .gorsel-gizli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .hutbe-tablo {
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-top: 2px solid var(--renk-altin);
+    border-radius: var(--kose);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    text-align: left;
+    font-size: var(--boyut-0);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--renk-marka);
+    background: var(--renk-zemin-adacayi);
+    padding: var(--bosluk-2) var(--bosluk-3);
+  }
+  td,
+  tbody th {
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border-top: 1px solid var(--renk-cizgi);
+    text-align: left;
+    vertical-align: middle;
+  }
+  tbody th {
+    font-weight: 600;
+    font-family: var(--yazi-serif);
+  }
+  tbody th a {
+    color: var(--renk-metin);
+    text-decoration: none;
+  }
+  tbody th a:hover {
+    color: var(--renk-marka);
+    text-decoration: underline;
+  }
+  tbody tr:hover {
+    background: var(--renk-zemin);
+  }
+  td:first-child {
+    white-space: nowrap;
+    color: var(--renk-soluk);
+    font-variant-numeric: tabular-nums;
+  }
+  .indir {
+    display: inline-block;
+    font-size: var(--boyut-0);
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+    color: var(--renk-marka);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .indir:hover {
+    border-color: var(--renk-marka);
+    background: var(--renk-yuzey-yesil);
+  }
+  .yok {
+    color: var(--renk-soluk);
+  }
+
+  /* Dar ekran: her hutbe bir kart, sütun adları satır başında */
+  @media (max-width: 40rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    tr {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: var(--bosluk-2);
+      padding: var(--bosluk-3);
+      border-top: 1px solid var(--renk-cizgi);
+    }
+    tbody tr:first-child {
+      border-top: 0;
+    }
+    td,
+    tbody th {
+      padding: 0;
+      border: 0;
+    }
+    td:first-child,
+    tbody th {
+      grid-column: 1 / -1;
+    }
+    td:has(.yok) {
+      display: none;
+    }
+  }
+</style>
