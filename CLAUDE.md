@@ -276,7 +276,8 @@ hakikatler/
       medya bölümünde YouTube gömme (youtube-nocookie), erişilebilirlik ve hız (Lighthouse) testleri.
 - [~] **Aşama 3 — Yönetim paneli:** 2026-12-02 kuruldu: `public/admin/` (Sveltia CMS 5.1.0, unpkg + SRI ile sabit sürüm;
       `config.yml` şemadan üretildi). Giriş: GitHub fine-grained token (yalnız bu depo, Contents R/W) —
-      OAuth Worker yok. Kılavuz: `docs/editor-kilavuzu.md`. Panelde gerçek giriş testi kullanıcıyla yapılacak.
+      OAuth Worker yok. Kılavuz: `docs/editor-kilavuzu.md`. 2026-12-04: kullanıcı token ile panele giriş yaptı
+      (giriş çalışıyor; panelden ilk içerik kaydı henüz denenmedi).
       Eski plan: Sveltia CMS yapılandırması, Türkçe alan adları,
       yerel modda deneme, editör kılavuzu.
 - [ ] **Aşama 4 — Depo ve önizleme (ONAY GEREKLİ):** GitHub'da özel depo, Cloudflare hesabı/
