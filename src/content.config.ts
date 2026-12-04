@@ -214,6 +214,35 @@ const arsiv = yaziKoleksiyonu('arsiv', (ctx) =>
 
 // Medya bölümündeki "Risale-i Nur siteleri" rehberi. Açıklamalar platformun kendi özetidir;
 // sitelerin logo veya ekran görüntüsü izinsiz yüklenmez (yayın ilkeleri).
+export const TEKNOLOJI_TURLERI = {
+  'yz-asistan': 'Yapay zekâ asistanları',
+  'yz-eklenti-model': 'Yapay zekâ eklentileri, modeller ve veri setleri',
+  'arama-arastirma': 'Arama ve araştırma araçları',
+  'okuma-uygulamasi': 'Okuma uygulamaları',
+  'takip-egitim': 'Okuma takibi, ders ve eğitim',
+  'acik-veri': 'Açık metin ve veri depoları',
+  oyun: 'Oyunlar',
+  platform: 'Proje platformları',
+} as const;
+
+// "Yapay Zekâ ve Teknoloji" bölümündeki proje rehberi (dış bağlantılar).
+const teknolojiRehberi = defineCollection({
+  loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/teknoloji-rehberi' }),
+  schema: z.object({
+    ad: z.string().min(2),
+    adres: z.url('Projenin tam adresini https:// ile yazın'),
+    aciklama: z.string().min(20, 'Kısa tanıtım en az 20 karakter olmalı').max(400),
+    tur: z.enum(Object.keys(TEKNOLOJI_TURLERI) as [keyof typeof TEKNOLOJI_TURLERI, ...(keyof typeof TEKNOLOJI_TURLERI)[]]),
+    kaynak_kod: z.url().optional(), // açık kaynaksa GitHub vb. adresi
+    lisans: z.string().optional(), // ör. MIT, CC0-1.0
+    platform: z.string().optional(), // ör. "Web", "Android", "Claude / ChatGPT eklentisi"
+    diller: z.array(z.string()).default(['tr']),
+    one_cikan: z.boolean().default(false), // grubunun başında gösterilir
+    kontrol_tarihi: z.coerce.date(), // bağlantının açık olduğunun son kontrol edildiği gün
+    durum: z.enum(DURUMLAR).default('yayinda'),
+  }),
+});
+
 export const SITE_KATEGORILERI = {
   'okuma-dinleme': 'Okuma ve dinleme',
   'soru-cevap': 'Soru-cevap',
@@ -283,6 +312,7 @@ const vecizeler = defineCollection({
 export const collections = {
   yazarlar,
   siteler,
+  'teknoloji-rehberi': teknolojiRehberi,
   hutbeler,
   haberler,
   duyurular,

@@ -1,0 +1,10 @@
+ad: "Hugin Risale (Gemma 3 · 1B)"
+adres: "https://huggingface.co/zinderud/hugin-risale-gemma-3-1b"
+tur: yz-eklenti-model
+aciklama: "Gemma 3 tabanlı, 1 milyar parametreli küçük bir dil modeli. Eğitim notlarından Risale-i Nur sohbet dökümleriyle ince ayar yapıldığı anlaşılıyor; deneysel bir çalışma."
+kaynak_kod: "https://github.com/zinderud/HuginRisale"
+lisans: "MIT"
+platform: "Hugging Face modeli"
+diller: [tr]
+kontrol_tarihi: 2026-12-04
+durum: yayinda

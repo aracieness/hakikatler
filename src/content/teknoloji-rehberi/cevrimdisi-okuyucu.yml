@@ -1,0 +1,9 @@
+ad: "Risale-i Nur Okuyucu (çevrimdışı)"
+adres: "https://github.com/burakkulaksiz/risale-i-nur-derleyicisi"
+tur: okuma-uygulamasi
+aciklama: "İnternet bağlantısı gerektirmeden çalışan kişisel okuma uygulaması. Metni, Diyanet asıl nüsha metinlerinden hiçbir değişiklik yapmadan üretiyor."
+lisans: "MIT"
+platform: "Web (çevrimdışı)"
+diller: [tr]
+kontrol_tarihi: 2026-12-04
+durum: yayinda

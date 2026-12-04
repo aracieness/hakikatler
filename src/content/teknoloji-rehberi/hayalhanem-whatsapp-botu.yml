@@ -1,0 +1,9 @@
+ad: "WhatsApp Okuma Botu"
+adres: "https://github.com/erkanpulat/hayalhanem-whatsapp-bot"
+tur: okuma-uygulamasi
+aciklama: "WhatsApp üzerinden Risale-i Nur'u sayfa sayfa okuma ve kelime çalışma imkânı sunan, ayrıca Hayalhanem videolarını öneren deneysel bir hobi projesi."
+lisans: "MIT"
+platform: "WhatsApp"
+diller: [tr]
+kontrol_tarihi: 2026-12-04
+durum: yayinda

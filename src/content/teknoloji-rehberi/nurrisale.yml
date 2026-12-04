@@ -1,0 +1,9 @@
+ad: "NurRisale"
+adres: "https://karslio.github.io/nurrisale/"
+tur: okuma-uygulamasi
+aciklama: "Lügat, en sık geçen kelimeler ve konu dizini içeren, tek sayfalık açık kaynak Risale-i Nur okuma sitesi. Geliştiricisi bir öğrenme projesi olarak tanıtıyor."
+kaynak_kod: "https://github.com/karslio/nurrisale"
+platform: "Web"
+diller: [tr]
+kontrol_tarihi: 2026-12-04
+durum: yayinda

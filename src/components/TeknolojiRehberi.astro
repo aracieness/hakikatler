@@ -1,0 +1,220 @@
+---
+// "Yapay Zekâ ve Teknoloji" bölümünün başındaki rehber: Risale-i Nur üzerine yapılmış
+// yapay zekâ, yazılım ve açık kaynak çalışmalar. Türlerine göre gruplanır; her grupta
+// öne çıkanlar önce, sonra alfabetik. Bağlantılar yeni sekmede açılır.
+import { getCollection } from 'astro:content';
+import { TEKNOLOJI_TURLERI } from '../content.config';
+import { tarihYaz } from '../lib/tarih';
+
+const DILLER: Record<string, string> = { tr: 'Türkçe', en: 'İngilizce', es: 'İspanyolca', ar: 'Arapça', de: 'Almanca', fr: 'Fransızca' };
+
+const projeler = await getCollection('teknoloji-rehberi', (p) => p.data.durum === 'yayinda');
+const gruplar = (Object.keys(TEKNOLOJI_TURLERI) as (keyof typeof TEKNOLOJI_TURLERI)[])
+  .map((tur) => ({
+    tur,
+    ad: TEKNOLOJI_TURLERI[tur],
+    liste: projeler
+      .filter((p) => p.data.tur === tur)
+      .sort((a, b) => Number(b.data.one_cikan) - Number(a.data.one_cikan) || a.data.ad.localeCompare(b.data.ad, 'tr')),
+  }))
+  .filter((g) => g.liste.length > 0);
+
+const alanAdi = (url: string) => {
+  const u = new URL(url);
+  return u.hostname === 'github.com' || u.hostname === 'huggingface.co'
+    ? `${u.hostname.replace(/^www\./, '')}${u.pathname.replace(/\/$/, '')}`
+    : u.hostname.replace(/^www\./, '');
+};
+const sonKontrol = projeler.reduce((s, x) => (x.data.kontrol_tarihi > s ? x.data.kontrol_tarihi : s), new Date(0));
+const acikKaynakSayisi = projeler.filter((p) => p.data.kaynak_kod || p.data.adres.startsWith('https://github.com/')).length;
+---
+
+{
+  projeler.length > 0 && (
+    <section class="trehber" aria-labelledby="trehber-baslik">
+      <h2 id="trehber-baslik" class="bolum-etiketi">Risale-i Nur üzerine yapay zekâ ve yazılım çalışmaları</h2>
+      <p class="trehber__giris">
+        Risale-i Nur için geliştirilmiş yapay zekâ asistanları, araştırma araçları, uygulamalar ve açık kaynak
+        projeler. {projeler.length} çalışmanın {acikKaynakSayisi} tanesinin kaynak kodu herkese açık. Bağlantılar yeni
+        sekmede açılır.
+      </p>
+
+      <nav class="trehber__icindekiler" aria-label="Rehber bölümleri">
+        {
+          gruplar.map((g) => (
+            <a href={`#tur-${g.tur}`}>
+              {g.ad} <span>({g.liste.length})</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      {
+        gruplar.map((g) => (
+          <section class="tgrup" aria-labelledby={`tur-${g.tur}`}>
+            <h3 id={`tur-${g.tur}`} class="tgrup__baslik">
+              {g.ad}
+            </h3>
+            <ul class="tgrup__liste">
+              {g.liste.map((p) => {
+                const kod = p.data.kaynak_kod ?? (p.data.adres.startsWith('https://github.com/') ? p.data.adres : undefined);
+                return (
+                  <li class="proje kart-yuzey">
+                    <h4 class="proje__ad">
+                      <a href={p.data.adres} target="_blank" rel="noopener noreferrer">
+                        {p.data.ad}
+                      </a>
+                    </h4>
+                    <p class="proje__alan">{alanAdi(p.data.adres)}</p>
+                    <p class="proje__aciklama">{p.data.aciklama}</p>
+                    <p class="proje__etiketler">
+                      {kod && <span class="rozet">Açık kaynak{p.data.lisans ? ` · ${p.data.lisans}` : ''}</span>}
+                      {p.data.platform && <span class="proje__soluk">{p.data.platform}</span>}
+                      <span class="proje__soluk">{p.data.diller.map((d) => DILLER[d] ?? d).join(' · ')}</span>
+                    </p>
+                    {kod && kod !== p.data.adres && (
+                      <p class="proje__kod">
+                        <a href={kod} target="_blank" rel="noopener noreferrer">
+                          Kaynak kodu<span class="gorsel-gizli">: {p.data.ad}</span> →
+                        </a>
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+
+      <p class="trehber__not">
+        <strong>Bu liste nasıl hazırlandı?</strong> Çalışmalar GitHub, Hugging Face ve internet aramalarıyla bulundu;
+        bağlantıların açık olduğu en son {tarihYaz(sonKontrol)} tarihinde kontrol edildi. Tanıtımlar, projelerin kendi
+        açıklamalarına dayanılarak platformumuzca yazılmıştır. Listede yer almak, bir çalışmanın içeriğinin, yapay zekâ
+        cevaplarının veya kullandığı metinlerin telif durumunun onaylandığı anlamına gelmez. Yapay zekâ cevaplarını her
+        zaman asıl metinden kontrol edin. Eklenmesini önerdiğiniz bir çalışma varsa bize bildirebilirsiniz.
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .trehber {
+    margin-bottom: var(--bosluk-6);
+  }
+  .trehber__giris {
+    max-width: var(--genislik-metin);
+    color: var(--renk-soluk);
+    margin-bottom: var(--bosluk-3);
+  }
+  .trehber__icindekiler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+    margin-bottom: var(--bosluk-4);
+  }
+  .trehber__icindekiler a {
+    font-size: var(--boyut-0);
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--renk-cizgi);
+    border-radius: 999px;
+    color: var(--renk-marka);
+    text-decoration: none;
+    background: var(--renk-yuzey);
+  }
+  .trehber__icindekiler a:hover {
+    border-color: var(--renk-marka);
+  }
+  .trehber__icindekiler span {
+    color: var(--renk-soluk);
+  }
+  .tgrup {
+    margin-bottom: var(--bosluk-5);
+    scroll-margin-top: var(--bosluk-4);
+  }
+  .tgrup__baslik {
+    font-size: var(--boyut-3, 1.3rem);
+    margin: 0 0 var(--bosluk-3);
+    padding-left: var(--bosluk-2);
+    border-left: 3px solid var(--renk-altin);
+  }
+  .tgrup__liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--bosluk-3);
+  }
+  @media (min-width: 48rem) {
+    .tgrup__liste {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .tgrup__liste {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .proje {
+    padding: var(--bosluk-3);
+    display: flex;
+    flex-direction: column;
+  }
+  .proje__ad {
+    font-size: var(--boyut-2);
+    margin: 0;
+    line-height: 1.3;
+  }
+  .proje__ad a {
+    color: var(--renk-metin);
+    text-decoration: none;
+  }
+  .proje__ad a:hover {
+    color: var(--renk-marka);
+    text-decoration: underline;
+  }
+  .proje__alan {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    margin: 0.15rem 0 var(--bosluk-1);
+    overflow-wrap: anywhere;
+  }
+  .proje__aciklama {
+    font-size: var(--boyut-1);
+    margin: 0 0 var(--bosluk-2);
+    flex: 1;
+  }
+  .proje__etiketler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bosluk-2);
+    margin: 0;
+    font-size: var(--boyut-0);
+  }
+  .proje__soluk {
+    color: var(--renk-soluk);
+  }
+  .proje__kod {
+    margin: var(--bosluk-2) 0 0;
+    font-size: var(--boyut-0);
+    font-weight: 600;
+  }
+  .proje__kod a {
+    color: var(--renk-marka);
+  }
+  .gorsel-gizli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .trehber__not {
+    max-width: var(--genislik-metin);
+    margin-top: var(--bosluk-4);
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+</style>

@@ -1,0 +1,11 @@
+ad: "Risale-i Nur MCP"
+adres: "https://connect.ayinedar.org/"
+tur: yz-eklenti-model
+aciklama: "Kullandığınız yapay zekâ asistanına (Claude, ChatGPT vb.) eklenen dört bağlayıcı. Asistanın Risale-i Nur, hadis, tefsir ve klasik eserlerden cümle düzeyinde adres göstererek alıntı yapmasını sağlar."
+kaynak_kod: "https://github.com/fatihebrarinan/risale-library-plugin"
+lisans: "MIT"
+platform: "Yapay zekâ asistanı eklentisi"
+diller: [tr, en]
+one_cikan: true
+kontrol_tarihi: 2026-12-04
+durum: yayinda

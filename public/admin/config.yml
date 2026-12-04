@@ -979,6 +979,89 @@ collections:
             value: taslak
           - label: Kaldırıldı
             value: kaldirildi
+  - name: teknoloji-rehberi
+    label: Teknoloji Rehberi (Yapay Zekâ ve Teknoloji)
+    label_singular: Proje
+    folder: src/content/teknoloji-rehberi
+    extension: yml
+    format: yaml
+    create: true
+    slug: "{{ad}}"
+    identifier_field: ad
+    summary: "{{ad}} — {{tur}}"
+    sortable_fields:
+      - ad
+    fields:
+      - label: Proje adı
+        name: ad
+        widget: string
+      - label: Adres (bağlantı)
+        name: adres
+        widget: string
+        hint: https:// ile başlayan tam adres. Ziyaretçi karta tıklayınca buraya gider.
+      - label: Tür
+        name: tur
+        widget: select
+        options:
+          - { label: Yapay zekâ asistanı, value: yz-asistan }
+          - { label: Yapay zekâ eklentisi / model / veri seti, value: yz-eklenti-model }
+          - { label: Arama ve araştırma aracı, value: arama-arastirma }
+          - { label: Okuma uygulaması, value: okuma-uygulamasi }
+          - { label: Okuma takibi / ders / eğitim, value: takip-egitim }
+          - { label: Açık metin ve veri deposu, value: acik-veri }
+          - { label: Oyun, value: oyun }
+          - { label: Proje platformu, value: platform }
+      - label: Kısa tanıtım
+        name: aciklama
+        widget: text
+        hint: 20–400 karakter. Projenin ne yaptığını kendi cümlelerimizle yazın.
+      - label: Kaynak kodu adresi
+        name: kaynak_kod
+        widget: string
+        required: false
+        hint: Açık kaynaksa GitHub vb. adresi. Adres zaten GitHub sayfasıysa boş bırakın.
+      - label: Lisans
+        name: lisans
+        widget: string
+        required: false
+        hint: Ör. MIT, GPL-3.0, CC0-1.0. Bilmiyorsanız boş bırakın.
+      - label: Platform
+        name: platform
+        widget: string
+        required: false
+        hint: Ör. Web, Android, iOS · Android, Yapay zekâ asistanı eklentisi
+      - label: Diller
+        name: diller
+        widget: select
+        multiple: true
+        default: [tr]
+        options:
+          - { label: Türkçe, value: tr }
+          - { label: İngilizce, value: en }
+          - { label: İspanyolca, value: es }
+          - { label: Arapça, value: ar }
+          - { label: Almanca, value: de }
+          - { label: Fransızca, value: fr }
+      - label: Öne çıkan (grubunun başında göster)
+        name: one_cikan
+        widget: boolean
+        default: false
+      - label: Son kontrol tarihi
+        name: kontrol_tarihi
+        widget: datetime
+        time_format: false
+        date_format: DD.MM.YYYY
+        format: YYYY-MM-DD
+        picker_utc: true
+        hint: Bağlantının açık olduğunu son kontrol ettiğiniz gün.
+      - label: Yayın durumu
+        name: durum
+        widget: select
+        default: yayinda
+        options:
+          - { label: Taslak (sitede görünmez), value: taslak }
+          - { label: Yayında, value: yayinda }
+          - { label: Kaldırıldı, value: kaldirildi }
   - name: belgeler
     label: Belgeler ve Raporlar
     label_singular: Belge

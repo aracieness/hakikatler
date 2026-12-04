@@ -265,6 +265,10 @@ hakikatler/
   `public/uploads/vecizeler/vecize-karti-NN.pdf` (tek sayfa, ~200–400 KB), sıra `sira` alanı. Kaynak şimdilik
   yalnızca "Risale-i Nur Külliyatı" (kartta eser/sayfa yok) → eser/sayfa araştırması açık iş. Kartlardaki
   hatalar kullanıcıya bildirildi: 01 "Külliaytı", 30 "okunuyor" (doğrusu dokunuyor), 57 metin iki kez basılmış.
+- 2026-12-04: **Yapay Zekâ ve Teknoloji → proje rehberi** (kullanıcı isteği): `src/content/teknoloji-rehberi/*.yml`
+  (panelde "Teknoloji Rehberi"), türlerine göre gruplu, 22 proje (GitHub, Hugging Face, web araması; her bağlantı
+  2026-12-04'te açık doğrulandı). Alınmayanlar: çalışmayan/404 projeler; YouTube'dan toplanmış ses veri setleri
+  (telif belirsiz); "Hizmet" (Gülen) eserlerini tarayan projeler (hukuki risk); yazarı belirsiz GPT mağazası botları.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
