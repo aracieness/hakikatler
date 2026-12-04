@@ -28,6 +28,8 @@ export default defineConfig({
   // "Dijital Projeler" bölümü "Tüm Dijital Projeler"e (teknoloji) katıldı (2026-12-05).
   redirects: {
     '/projeler/': '/teknoloji/',
+    // Arşiv bölümü kaldırıldı (2026-12-05).
+    '/arsiv/': '/',
     '/projeler/uskudar-rinap-arastirma-platformu/': '/teknoloji/uskudar-rinap-arastirma-platformu/',
   },
   i18n: {

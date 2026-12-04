@@ -56,7 +56,7 @@ kendi bilgisayarınızda tutun.
 
 - **Kapak görseli:** her içerikte "Kapak görseli" alanından yüklenir. Görsel eklediyseniz
   **alt metin** yazmak zorunludur (görme engelli okurlar için görselin kısa açıklaması).
-- **PDF / dosya:** *Belgeler* ve *Arşiv* bölümlerindeki "Dosya" alanından yüklenir.
+- **PDF / dosya:** *Belgeler* bölümündeki "Dosya" alanından yüklenir.
 - **Dosya başına en fazla 5 MB.** Daha büyük dosyalar için önce bana danışın.
 - Görseller site tarafından otomatik küçültülür ve hızlandırılır.
 

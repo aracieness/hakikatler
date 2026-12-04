@@ -58,9 +58,6 @@ switch (yazi.collection) {
   case 'belgeler':
     bilgiler.push(['Dosya türü', d.dosya_turu?.toUpperCase()], ['Sayfa sayısı', d.sayfa_sayisi?.toString()]);
     break;
-  case 'arsiv':
-    bilgiler.push(['Belge tarihi', d.belge_tarihi], ['Köken (provenans)', d.koken]);
-    break;
   case 'medya':
     bilgiler.push(['Tür', d.medya_turu], ['Video', d.video_baglantisi, d.video_baglantisi]);
     break;

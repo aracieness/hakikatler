@@ -1,0 +1,39 @@
+---
+// Bize Ulaşın: sağ üstteki düğmenin açtığı sayfa. Medrese Bul'daki formun aynısı (haritasız).
+import Temel from '../layouts/Temel.astro';
+import BasvuruFormu from '../components/BasvuruFormu.astro';
+---
+
+<Temel baslik="Bize Ulaşın" aciklama="Tefekkür Lab ile iletişime geçin; size en kısa sürede dönüş yapılacaktır.">
+  <header class="bolum-basi">
+    <h1>Bize Ulaşın</h1>
+    <p class="soluk">
+      Bize ulaşmak, Risale-i Nur derslerine katılmak veya size yakın bir medrese bulmak için aşağıdaki formu doldurun.
+      Size en kısa sürede dönüş yapılacaktır.
+    </p>
+  </header>
+
+  <BasvuruFormu baslik="İletişim formu" kaynak="Bize Ulaşın" />
+</Temel>
+
+<style>
+  .bolum-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-5);
+    padding-bottom: var(--bosluk-4);
+    border-bottom: 1px solid var(--renk-cizgi);
+    position: relative;
+  }
+  .bolum-basi::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .bolum-basi p {
+    margin: 0;
+  }
+</style>

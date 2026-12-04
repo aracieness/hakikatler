@@ -9,7 +9,6 @@ export const BOLUM_ANAHTARLARI = [
   'teknoloji',
   // (Tüm Dijital Projeler'den sonra üst menüde "Medrese Bul" sayfası durur — bkz. MEDRESE_BUL.)
   'medya',
-  'arsiv',
   // Aşağıdakiler üst menüde tek bir açılır düğmede toplanır (bkz. MENU_GRUBU).
   'haberler',
   'duyurular',
@@ -116,13 +115,6 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     tekil: 'Belge',
     aciklama: 'PDF, rapor ve diğer dosyalar.',
     anaMenude: false,
-  },
-  arsiv: {
-    anahtar: 'arsiv',
-    ad: 'Arşiv',
-    tekil: 'Arşiv Belgesi',
-    aciklama: 'Kökeni ve yayın izni belgelenmiş tarihî belgeler ve arşiv içerikleri.',
-    anaMenude: true,
   },
 };
 

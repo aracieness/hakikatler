@@ -286,6 +286,10 @@ hakikatler/
   eklenir; metin sayfaya yazılmaz, PDF üretilmez.** Dosyadaki Risale-i Nur iktibasları (Sözler 4. ve 9. Söz,
   Şuâlar 7. Şuâ) `kaynaklar` alanında gösterilir.
 
+- 2026-12-05: **Arşiv bölümü kaldırıldı** (boştu; `/arsiv/` ana sayfaya yönlenir). **Sağ üstte "Bize Ulaşın" düğmesi**
+  (mobilde de görünür) → `/bize-ulasin/`: Medrese Bul'daki formun aynısı, haritasız. Form ortak bileşen:
+  `src/components/BasvuruFormu.astro` (Google Form ayarları burada; hangi sayfadan geldiği "KVKK onayı" cevabına eklenir).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

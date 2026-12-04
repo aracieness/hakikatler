@@ -193,16 +193,6 @@ const belgeler = yaziKoleksiyonu('belgeler', (ctx) =>
     .superRefine(yayinKurallari),
 );
 
-const arsiv = yaziKoleksiyonu('arsiv', (ctx) =>
-  ortakAlanlar(ctx)
-    .extend({
-  belge_tarihi: z.string().optional(), // kesin değilse "1950'ler" gibi yazılabilir
-  koken: z.string().min(3, 'Arşiv belgesinin kökeni (provenans) zorunludur'),
-  dosya: z.string().startsWith('/uploads/').optional(),
-})
-    .superRefine(yayinKurallari),
-);
-
 // Medya bölümündeki "Risale-i Nur siteleri" rehberi. Açıklamalar platformun kendi özetidir;
 // sitelerin logo veya ekran görüntüsü izinsiz yüklenmez (yayın ilkeleri).
 export const TEKNOLOJI_TURLERI = {
@@ -314,5 +304,4 @@ export const collections = {
   vecizeler,
   medya,
   belgeler,
-  arsiv,
 };
