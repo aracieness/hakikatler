@@ -55,9 +55,6 @@ switch (yazi.collection) {
   case 'duyurular':
     if (d.gecerlilik_bitis) bilgiler.push(['Son geçerlilik', tarihYaz(d.gecerlilik_bitis)]);
     break;
-  case 'projeler':
-    bilgiler.push(['Proje durumu', d.proje_durumu], ['Proje adresi', d.proje_baglantisi, d.proje_baglantisi]);
-    break;
   case 'belgeler':
     bilgiler.push(['Dosya türü', d.dosya_turu?.toUpperCase()], ['Sayfa sayısı', d.sayfa_sayisi?.toString()]);
     break;
@@ -68,7 +65,7 @@ switch (yazi.collection) {
     bilgiler.push(['Tür', d.medya_turu], ['Video', d.video_baglantisi, d.video_baglantisi]);
     break;
 }
-// Okuma süresi: dakikada ~200 kelime (en az 1 dk)
+// Okuma süresi: dakikada ~200 kelime (en az 1 dk). Metni olmayan içerikte (ör. yalnız Word dosyalı hutbe) gösterilmez.
 const kelimeSayisi = (yazi.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const okumaSuresi = Math.max(1, Math.round(kelimeSayisi / 200));
 
@@ -131,7 +128,7 @@ const jsonLd: Record<string, unknown> =
       <p class="yazi__kunye soluk">
         {yazarAdlari.length > 0 && <span>{yazarAdlari.join(', ')} · </span>}
         <time datetime={data.tarih.toISOString()}>{tarihYaz(data.tarih)}</time>
-        <span> · {okumaSuresi} dk okuma</span>
+        {kelimeSayisi > 0 && <span> · {okumaSuresi} dk okuma</span>}
         {
           data.guncelleme_tarihi && (
             <span>

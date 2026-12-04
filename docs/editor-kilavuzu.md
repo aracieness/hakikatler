@@ -39,7 +39,7 @@ bir **erişim anahtarı** (token) alınır. Şifreniz panele hiç girilmez.
 
 ## 3. Yeni içerik ekleme
 
-1. Sol menüden bölümü seçin (ör. *Yapay Zekâ ve Teknoloji*).
+1. Sol menüden bölümü seçin (ör. *Tüm Dijital Projeler*).
 2. **New** (Yeni) düğmesine basın.
 3. Alanları doldurun. Kırmızı yıldızlı alanlar zorunludur.
 4. **Yayın durumu:**

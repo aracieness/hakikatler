@@ -25,6 +25,11 @@ const bosBolumler = readdirSync('./src/content', { withFileTypes: true })
 export default defineConfig({
   site: 'https://tefekkurlab.com',
   trailingSlash: 'always',
+  // "Dijital Projeler" bölümü "Tüm Dijital Projeler"e (teknoloji) katıldı (2026-12-05).
+  redirects: {
+    '/projeler/': '/teknoloji/',
+    '/projeler/uskudar-rinap-arastirma-platformu/': '/teknoloji/uskudar-rinap-arastirma-platformu/',
+  },
   i18n: {
     defaultLocale: 'tr',
     locales: ['tr'], // ileride: ['tr', 'en']

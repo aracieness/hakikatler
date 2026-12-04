@@ -7,8 +7,6 @@ etiketler: [araştırma platformu, üniversite, bibliyografya, arşiv, RİNAP]
 durum: yayinda
 izin_durumu: kendi-uretimimiz
 izin_notu: "Tanıtım yazısı platform tarafından, kurumun kendi sayfasındaki bilgilere dayanılarak hazırlandı."
-proje_baglantisi: https://uskudar.edu.tr/en/risale-i-nur-research-platform-research-group
-proje_durumu: yayinda
 kaynaklar:
   - baslik: "Risale-i Nur Research Platform Research Group"
     yayinevi: Üsküdar Üniversitesi

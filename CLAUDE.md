@@ -278,6 +278,14 @@ hakikatler/
   merkezidir, medrese yeri değildir (uydurma konum yok). 7 alıntı Diyanet asıl nüsha metninden birebir
   (`kaynak-referans/diyanet/`, git dışı).
 
+- 2026-12-05: **Menü düzeni güncellendi (kullanıcı kararı):** Hutbeler → Belgeler ve Raporlar → Vecizeler →
+  **Tüm Dijital Projeler** (eski "Yapay Zekâ ve Teknoloji", anahtar `teknoloji` aynı) → Medrese Bul → Medya → Arşiv →
+  "Haber ve Araştırma" (Haberler, Duyurular, Araştırmalar, Akademik, Etkinlikler). **Dijital Projeler (`projeler`)
+  bölümü kaldırıldı**; RİNAP yazısı `teknoloji/` altına taşındı, eski `/projeler/` adresleri yönlendirilir (astro.config).
+- 2026-12-05: İlk hutbe yayında: `hutbeler/ibadet.md`. **Kullanıcı kararı: hutbelerin yalnızca Word dosyası
+  eklenir; metin sayfaya yazılmaz, PDF üretilmez.** Dosyadaki Risale-i Nur iktibasları (Sözler 4. ve 9. Söz,
+  Şuâlar 7. Şuâ) `kaynaklar` alanında gösterilir.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

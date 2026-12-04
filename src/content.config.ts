@@ -160,15 +160,6 @@ const akademik = yaziKoleksiyonu('akademik', (ctx) =>
 
 const teknoloji = yaziKoleksiyonu('teknoloji', (ctx) => ortakAlanlar(ctx).superRefine(yayinKurallari));
 
-const projeler = yaziKoleksiyonu('projeler', (ctx) =>
-  ortakAlanlar(ctx)
-    .extend({
-  proje_baglantisi: z.url().optional(),
-  proje_durumu: z.enum(['planlaniyor', 'gelistiriliyor', 'yayinda', 'arsivlendi']).default('gelistiriliyor'),
-})
-    .superRefine(yayinKurallari),
-);
-
 const etkinlikler = yaziKoleksiyonu('etkinlikler', (ctx) =>
   ortakAlanlar(ctx)
     .extend({
@@ -225,7 +216,7 @@ export const TEKNOLOJI_TURLERI = {
   platform: 'Proje platformları',
 } as const;
 
-// "Yapay Zekâ ve Teknoloji" bölümündeki proje rehberi (dış bağlantılar).
+// "Tüm Dijital Projeler" (teknoloji) bölümündeki proje rehberi (dış bağlantılar).
 const teknolojiRehberi = defineCollection({
   loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/teknoloji-rehberi' }),
   schema: z.object({
@@ -319,7 +310,6 @@ export const collections = {
   arastirmalar,
   akademik,
   teknoloji,
-  projeler,
   etkinlikler,
   vecizeler,
   medya,

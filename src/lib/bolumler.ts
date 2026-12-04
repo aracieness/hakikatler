@@ -4,12 +4,11 @@
 // Sıra = menü, ana sayfa ve altbilgideki sıra.
 export const BOLUM_ANAHTARLARI = [
   'hutbeler',
+  'belgeler',
   'vecizeler',
   'teknoloji',
-  'projeler',
-  // (Dijital Projeler'den sonra üst menüde "Medrese Bul" sayfası durur — bkz. MEDRESE_BUL.)
+  // (Tüm Dijital Projeler'den sonra üst menüde "Medrese Bul" sayfası durur — bkz. MEDRESE_BUL.)
   'medya',
-  'belgeler',
   'arsiv',
   // Aşağıdakiler üst menüde tek bir açılır düğmede toplanır (bkz. MENU_GRUBU).
   'haberler',
@@ -36,7 +35,7 @@ export const MEDRESE_BUL = {
   yol: '/medrese-bul/',
   ad: 'Medrese Bul',
   aciklama: 'Adresinize yakın Risale-i Nur medresesi ve ders halkalarıyla iletişim kurmak için başvuru formu.',
-  sonra: 'projeler',
+  sonra: 'teknoloji',
 } as const;
 
 /** Üst menünün sonundaki açılır düğme. */
@@ -84,17 +83,10 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   },
   teknoloji: {
     anahtar: 'teknoloji',
-    ad: 'Yapay Zekâ ve Teknoloji',
-    tekil: 'Teknoloji',
-    aciklama: 'Yapay zekâ ve teknoloji alanındaki çalışmalar ve deneyimler.',
+    ad: 'Tüm Dijital Projeler',
+    tekil: 'Dijital Proje',
+    aciklama: 'Risale-i Nur üzerine yapay zekâ, yazılım ve dijital projeler; uygulamalar, araçlar ve çalışmalar.',
     anaMenude: true,
-  },
-  projeler: {
-    anahtar: 'projeler',
-    ad: 'Dijital Projeler',
-    tekil: 'Proje',
-    aciklama: 'Dijital projeler, uygulamalar ve araçlar.',
-    anaMenude: false,
   },
   etkinlikler: {
     anahtar: 'etkinlikler',
