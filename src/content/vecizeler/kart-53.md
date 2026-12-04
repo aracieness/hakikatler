@@ -1,0 +1,13 @@
+---
+metin: "Dost istersen Allah yeter. Yârân istersen Kur'an yeter. Mal istersen kanaat yeter. Düşman istersen nefis yeter. Nasihat istersen ölüm yeter."
+kaynak:
+  eser: "Risale-i Nur Külliyatı"
+kart_gorseli: ../../assets/images/vecizeler/kart-53.jpg
+kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Dost istersen Allah yeter. Yârân istersen Kur'an yeter. Mal istersen kanaat yeter. Düşman…” yazısı"
+pdf_dosyasi: /uploads/vecizeler/vecize-karti-53.pdf
+sira: 53
+tarih: 2026-12-04
+durum: yayinda
+izin_durumu: alinti-kisa
+izin_notu: "Kart tasarımının (ön yüz) sitede yayımlanmasına site sahibi 04.12.2026 tarihinde izin verdi; arka yüz alınmadı."
+---

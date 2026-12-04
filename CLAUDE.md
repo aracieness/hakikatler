@@ -259,6 +259,12 @@ hakikatler/
 - 2026-12-04: **Hutbeler listesi Diyanet hutbe sayfası gibi tablo** (Tarih · Başlık · PDF · Word · Ses);
   dosyalar `public/uploads/hutbeler/` (`word_dosyasi`, `pdf_dosyasi` alanları). Birlikte hazırlanan Word hutbeler
   bu bilgisayarda ve Claude belgelerinde bulunamadı → kullanıcıdan dosyalar bekleniyor.
+- 2026-12-04: **Vecizeler = kullanıcının Drive'daki "kartvizit rnk" kartları** (55 benzersiz vecize; 25/34/43/56
+  yineleme olduğu için atlandı). Kullanıcı izni: kartların yalnızca **ön yüzü** yayımlanır (RNK logolu tasarım
+  dahil); arka yüz (RNK Kitap / karekodlar) alınmaz. Görsel `src/assets/images/vecizeler/kart-NN.jpg`, PDF
+  `public/uploads/vecizeler/vecize-karti-NN.pdf` (tek sayfa, ~200–400 KB), sıra `sira` alanı. Kaynak şimdilik
+  yalnızca "Risale-i Nur Külliyatı" (kartta eser/sayfa yok) → eser/sayfa araştırması açık iş. Kartlardaki
+  hatalar kullanıcıya bildirildi: 01 "Külliaytı", 30 "okunuyor" (doğrusu dokunuyor), 57 metin iki kez basılmış.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 

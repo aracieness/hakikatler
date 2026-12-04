@@ -1,0 +1,13 @@
+---
+metin: "Dünya öyle bir meta değil ki bir nizâya değsin. Çünkü fâni ve geçici olduğundan kıymetsizdir."
+kaynak:
+  eser: "Risale-i Nur Külliyatı"
+kart_gorseli: ../../assets/images/vecizeler/kart-28.jpg
+kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Dünya öyle bir meta değil ki bir nizâya değsin. Çünkü fâni ve geçici olduğundan…” yazısı"
+pdf_dosyasi: /uploads/vecizeler/vecize-karti-28.pdf
+sira: 28
+tarih: 2026-12-04
+durum: yayinda
+izin_durumu: alinti-kisa
+izin_notu: "Kart tasarımının (ön yüz) sitede yayımlanmasına site sahibi 04.12.2026 tarihinde izin verdi; arka yüz alınmadı."
+---

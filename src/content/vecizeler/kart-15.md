@@ -1,0 +1,13 @@
+---
+metin: "Beni yaratabilen ancak arzı yaratandır. Ömür sermayesi pek azdır. Lüzumlu işler pek çoktur."
+kaynak:
+  eser: "Risale-i Nur Külliyatı"
+kart_gorseli: ../../assets/images/vecizeler/kart-15.jpg
+kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Beni yaratabilen ancak arzı yaratandır. Ömür sermayesi pek azdır. Lüzumlu işler pek…” yazısı"
+pdf_dosyasi: /uploads/vecizeler/vecize-karti-15.pdf
+sira: 15
+tarih: 2026-12-04
+durum: yayinda
+izin_durumu: alinti-kisa
+izin_notu: "Kart tasarımının (ön yüz) sitede yayımlanmasına site sahibi 04.12.2026 tarihinde izin verdi; arka yüz alınmadı."
+---
