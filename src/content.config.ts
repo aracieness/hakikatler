@@ -123,6 +123,15 @@ const duyurular = yaziKoleksiyonu('duyurular', (ctx) =>
     .superRefine(yayinKurallari),
 );
 
+const hutbeler = yaziKoleksiyonu('hutbeler', (ctx) =>
+  ortakAlanlar(ctx)
+    .extend({
+      hutbe_tarihi: z.coerce.date().optional(), // hutbenin okunduğu / yayımlandığı tarih
+      medya_baglantisi: z.url().optional(), // ses veya video kaydı
+    })
+    .superRefine(yayinKurallari),
+);
+
 const arastirmalar = yaziKoleksiyonu('arastirmalar', (ctx) => ortakAlanlar(ctx).superRefine(yayinKurallari));
 
 const akademik = yaziKoleksiyonu('akademik', (ctx) =>
@@ -231,6 +240,7 @@ const vecizeler = defineCollection({
 
 export const collections = {
   yazarlar,
+  hutbeler,
   haberler,
   duyurular,
   arastirmalar,

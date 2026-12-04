@@ -28,6 +28,10 @@ const yazarAdlari = yazarlar.map((y) => y.data.ad);
 const d = data as Record<string, any>;
 const bilgiler: [string, string | undefined, string?][] = [];
 switch (yazi.collection) {
+  case 'hutbeler':
+    if (d.hutbe_tarihi) bilgiler.push(['Hutbe tarihi', tarihYaz(d.hutbe_tarihi)]);
+    bilgiler.push(['Ses / video kaydı', d.medya_baglantisi, d.medya_baglantisi]);
+    break;
   case 'etkinlikler':
     bilgiler.push(['Başlangıç', tarihSaatYaz(d.baslangic)]);
     if (d.bitis) bilgiler.push(['Bitiş', tarihSaatYaz(d.bitis)]);

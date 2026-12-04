@@ -1,18 +1,21 @@
 // Sitenin içerik bölümleri. Yeni bir bölüm eklemek için:
 // 1) buraya ekleyin, 2) src/content.config.ts içinde koleksiyonunu tanımlayın.
 
+// Sıra = menü, ana sayfa ve altbilgideki sıra.
 export const BOLUM_ANAHTARLARI = [
+  'hutbeler',
+  'vecizeler',
+  'teknoloji',
+  'projeler',
+  'etkinlikler',
+  'medya',
+  'belgeler',
+  'arsiv',
+  // Aşağıdakiler üst menüde tek bir açılır düğmede toplanır (bkz. MENU_GRUBU).
   'haberler',
   'duyurular',
   'arastirmalar',
   'akademik',
-  'teknoloji',
-  'projeler',
-  'etkinlikler',
-  'vecizeler',
-  'medya',
-  'belgeler',
-  'arsiv',
 ] as const;
 
 export type BolumAnahtari = (typeof BOLUM_ANAHTARLARI)[number];
@@ -23,15 +26,28 @@ export interface Bolum {
   tekil: string; // rozetlerde ("Haber", "Duyuru"…)
   aciklama: string;
   anaMenude: boolean;
+  /** Doluysa üst menüde ayrı başlık olarak değil, bu gruptaki açılır düğmenin içinde görünür. */
+  grup?: 'haber-arastirma';
 }
 
+/** Üst menünün sonundaki açılır düğme. */
+export const MENU_GRUBU = { anahtar: 'haber-arastirma', ad: 'Haber ve Araştırma' } as const;
+
 export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
+  hutbeler: {
+    anahtar: 'hutbeler',
+    ad: 'Hutbeler',
+    tekil: 'Hutbe',
+    aciklama: 'Hutbe metinleri ve hutbeler üzerine çalışmalar.',
+    anaMenude: true,
+  },
   haberler: {
     anahtar: 'haberler',
     ad: 'Haberler',
     tekil: 'Haber',
     aciklama: 'Risale-i Nur etrafındaki çalışmalara dair kaynağı belirtilmiş güncel haberler.',
     anaMenude: true,
+    grup: 'haber-arastirma',
   },
   duyurular: {
     anahtar: 'duyurular',
@@ -39,6 +55,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     tekil: 'Duyuru',
     aciklama: 'Yayın, proje ve etkinliklerle ilgili duyurular.',
     anaMenude: false,
+    grup: 'haber-arastirma',
   },
   arastirmalar: {
     anahtar: 'arastirmalar',
@@ -46,6 +63,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     tekil: 'Araştırma',
     aciklama: 'Araştırmalar, incelemeler ve değerlendirme yazıları.',
     anaMenude: true,
+    grup: 'haber-arastirma',
   },
   akademik: {
     anahtar: 'akademik',
@@ -53,6 +71,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     tekil: 'Akademik Çalışma',
     aciklama: 'Tezler, makaleler, bildiriler ve diğer akademik çalışmalar.',
     anaMenude: true,
+    grup: 'haber-arastirma',
   },
   teknoloji: {
     anahtar: 'teknoloji',
@@ -106,3 +125,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
 };
 
 export const bolumListesi = (): Bolum[] => BOLUM_ANAHTARLARI.map((a) => BOLUMLER[a]);
+/** Üst menüde doğrudan görünen bölümler. */
+export const anaMenuBolumleri = (): Bolum[] => bolumListesi().filter((b) => !b.grup);
+/** Üst menünün sonundaki açılır düğmede toplanan bölümler. */
+export const grupBolumleri = (): Bolum[] => bolumListesi().filter((b) => b.grup === MENU_GRUBU.anahtar);

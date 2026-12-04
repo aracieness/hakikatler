@@ -102,6 +102,7 @@ Yalnızca `yayinda` olanlar siteye çıkar.
 
 | Klasör | Bölüm | Özel alanlar |
 |---|---|---|
+| `hutbeler` | Hutbeler (2026-12-04 eklendi) | hutbe tarihi, ses/video bağlantısı |
 | `haberler` | Haberler | kaynak bağlantısı |
 | `duyurular` | Duyurular | geçerlilik tarihi |
 | `arastirmalar` | Araştırmalar ve İncelemeler | kaynakça |
@@ -239,6 +240,14 @@ hakikatler/
   engel nedeniyle iptal/iade sürecinde. tefekkurlab.com Turhost'tan alındı (NS: dns1/dns2.turhost.com — Turhost DNS yönetimi etkin; ilk gelen cpns1/cpns2 hosting içindi).
   Sitede `site` ayarı, altbilgi ve dış bağlantı betiği yeni adrese çevrildi; GitHub Pages özel alan adı
   `tefekkurlab.com`. DNS (Turhost): 4 A kaydı 185.199.108–111.153 + `www` CNAME → `aracieness.github.io`.
+
+- 2026-12-04: **Menü düzeni (kullanıcı kararı):** sıra Hutbeler → Vecizeler → Yapay Zekâ ve Teknoloji →
+  Dijital Projeler → Etkinlikler → Medya → Belgeler ve Raporlar → Arşiv → sonda tek açılır düğme
+  **"Haber ve Araştırma"** (Haberler, Duyurular, Araştırmalar, Akademik). Sıra `src/lib/bolumler.ts`
+  içindeki `BOLUM_ANAHTARLARI`, gruplama `grup` alanı / `MENU_GRUBU` ile yönetilir. Renk ve tasarım
+  sistemi aynen korunur (bölüm 4).
+- 2026-12-04: tefekkurlab.com için GitHub sertifikası onaylandı, **HTTPS zorlaması açık**. Panel:
+  https://tefekkurlab.com/admin/ (Sveltia yalnızca HTTPS/localhost'ta çalışır).
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 

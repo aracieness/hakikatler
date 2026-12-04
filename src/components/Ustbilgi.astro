@@ -1,11 +1,15 @@
 ---
-// Üst bilgi: marka + altında tüm bölümlerin tıklanabilir başlıkları.
+// Üst bilgi: marka + altında bölüm başlıkları; sonda tek bir açılır düğme
+// (Haber ve Araştırma) dört bölümü toplar.
 // Mobil öncelikli: dar ekranda başlıklar yatay kaydırılır, geniş ekranda satırlara sığar.
-import { bolumListesi } from '../lib/bolumler';
+// Açılır panel, kaydırılan listenin DIŞINDA durur (kesilmesin diye) ve düğmenin altına hizalanır.
+import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU } from '../lib/bolumler';
 import { t } from '../i18n/tr';
 
 const yol = Astro.url.pathname;
 const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
+const grup = grupBolumleri();
+const grupAktif = grup.some((b) => aktif(b.anahtar));
 ---
 
 <header class="ust">
@@ -19,7 +23,7 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
   <nav class="bolum-menu" aria-label={t('menu.bolumler')}>
     <ul class="kap">
       {
-        bolumListesi().map((b) => (
+        anaMenuBolumleri().map((b) => (
           <li>
             <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>
               {b.ad}
@@ -27,16 +31,86 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
           </li>
         ))
       }
+      <li>
+        <button
+          type="button"
+          class="menu-grup__dugme"
+          aria-expanded="false"
+          aria-controls="menu-grup"
+          data-aktif={grupAktif ? '' : undefined}
+        >
+          {MENU_GRUBU.ad}
+          <svg class="menu-grup__ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </li>
     </ul>
+    <div class="menu-grup__panel" id="menu-grup" hidden>
+      <ul>
+        {
+          grup.map((b) => (
+            <li>
+              <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>
+                {b.ad}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </nav>
 </header>
 
 <script>
   // Mobilde açık olan bölümün başlığı görünür alana kaydırılır (sayfa dikey kaymaz).
-  const liste = document.querySelector<HTMLElement>('.bolum-menu ul');
-  const aktif = liste?.querySelector<HTMLElement>('a[aria-current="page"]');
+  const menu = document.querySelector<HTMLElement>('.bolum-menu');
+  const liste = menu?.querySelector<HTMLElement>(':scope > ul');
+  const dugme = menu?.querySelector<HTMLButtonElement>('.menu-grup__dugme');
+  const panel = document.getElementById('menu-grup');
+  const aktif = liste?.querySelector<HTMLElement>('a[aria-current="page"], .menu-grup__dugme[data-aktif]');
   if (liste && aktif && liste.scrollWidth > liste.clientWidth) {
     liste.scrollLeft = aktif.offsetLeft - (liste.clientWidth - aktif.offsetWidth) / 2;
+  }
+
+  // Açılır düğme: tıkla / Enter / Boşluk ile aç-kapa; Esc, dışarı tıklama veya kaydırma ile kapanır.
+  if (menu && liste && dugme && panel) {
+    const hizala = () => {
+      const m = menu.getBoundingClientRect();
+      const d = dugme.getBoundingClientRect();
+      const genislik = panel.offsetWidth;
+      const sol = Math.min(Math.max(d.left - m.left, 8), m.width - genislik - 8);
+      panel.style.left = `${Math.max(sol, 8)}px`;
+    };
+    const ac = (acik: boolean, odakla = false) => {
+      dugme.setAttribute('aria-expanded', String(acik));
+      panel.hidden = !acik;
+      if (acik) {
+        hizala();
+        if (odakla) panel.querySelector<HTMLElement>('a')?.focus();
+      }
+    };
+    dugme.addEventListener('click', () => ac(dugme.getAttribute('aria-expanded') !== 'true'));
+    dugme.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        ac(true, true);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        ac(false);
+        dugme.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !menu.contains(e.target as Node)) ac(false);
+    });
+    panel.addEventListener('focusout', (e) => {
+      if (!menu.contains(e.relatedTarget as Node)) ac(false);
+    });
+    liste.addEventListener('scroll', () => !panel.hidden && hizala(), { passive: true });
+    window.addEventListener('resize', () => !panel.hidden && hizala());
   }
 </script>
 
@@ -76,7 +150,7 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
   }
 
   /* Bölüm başlıkları — mobil: tek satır, yatay kaydırma */
-  .bolum-menu ul {
+  .bolum-menu > ul {
     list-style: none;
     margin-block: 0; /* yatay ortalama .kap'tan gelir */
     display: flex;
@@ -89,14 +163,18 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
     /* sağ kenarda devamı olduğunu hissettiren hafif solma */
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
-  .bolum-menu ul::-webkit-scrollbar {
+  .bolum-menu > ul::-webkit-scrollbar {
     display: none;
   }
-  .bolum-menu li {
+  .bolum-menu > ul > li {
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
-  .bolum-menu a {
+  .bolum-menu {
+    position: relative; /* açılır panel buna göre konumlanır */
+  }
+  .bolum-menu a,
+  .menu-grup__dugme {
     display: block;
     padding: 0.7rem 0.6rem; /* parmakla dokunmaya uygun yükseklik (~44px) */
     font-size: var(--boyut-1);
@@ -107,16 +185,69 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
     border-bottom: 2px solid transparent;
     transition: color var(--gecis), border-color var(--gecis);
   }
-  .bolum-menu li:first-child a {
+  .bolum-menu > ul > li:first-child a {
     padding-left: 0;
   }
-  .bolum-menu a:hover {
+  .bolum-menu a:hover,
+  .menu-grup__dugme:hover {
     color: var(--renk-marka);
   }
-  .bolum-menu a[aria-current='page'] {
+  .bolum-menu a[aria-current='page'],
+  .menu-grup__dugme[data-aktif] {
     color: var(--renk-marka);
     border-bottom-color: var(--renk-marka);
     font-weight: 600;
+  }
+
+  /* Açılır düğme: diğer başlıklarla aynı görünüm + küçük ok */
+  .menu-grup__dugme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .menu-grup__ok {
+    transition: transform var(--gecis);
+  }
+  .menu-grup__dugme[aria-expanded='true'] {
+    color: var(--renk-marka);
+  }
+  .menu-grup__dugme[aria-expanded='true'] .menu-grup__ok {
+    transform: rotate(180deg);
+  }
+
+  /* Açılır panel: beyaz kart, ince kenarlık, üstte altın çizgi */
+  .menu-grup__panel {
+    position: absolute;
+    top: 100%;
+    z-index: 20;
+    min-width: 13rem;
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-top: 2px solid var(--renk-altin);
+    border-radius: 0 0 var(--kose) var(--kose);
+    padding-block: var(--bosluk-1);
+  }
+  .menu-grup__panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu-grup__panel a {
+    padding: 0.65rem var(--bosluk-3);
+    border-bottom: 0;
+    border-left: 2px solid transparent;
+  }
+  .menu-grup__panel a:hover {
+    background: var(--renk-yuzey-yesil);
+  }
+  .menu-grup__panel a[aria-current='page'] {
+    border-left-color: var(--renk-marka);
+    border-bottom: 0;
   }
 
   /* Geniş ekran: kaydırma yok, başlıklar satırlara sığar */
@@ -127,13 +258,14 @@ const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
     .marka__ad {
       font-size: 1.9rem;
     }
-    .bolum-menu ul {
+    .bolum-menu > ul {
       flex-wrap: wrap;
       overflow: visible;
       mask-image: none;
       column-gap: var(--bosluk-3);
     }
-    .bolum-menu a {
+    .bolum-menu > ul a,
+    .menu-grup__dugme {
       padding-inline: 0;
     }
   }
