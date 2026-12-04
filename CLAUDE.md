@@ -270,6 +270,14 @@ hakikatler/
   2026-12-04'te açık doğrulandı). Alınmayanlar: çalışmayan/404 projeler; YouTube'dan toplanmış ses veri setleri
   (telif belirsiz); "Hizmet" (Gülen) eserlerini tarayan projeler (hukuki risk); yazarı belirsiz GPT mağazası botları.
 
+- 2026-12-04: **Medrese Bul** (kullanıcı isteği): `src/pages/medrese-bul.astro`, menüde Dijital Projeler'den sonra
+  (`MEDRESE_BUL` in `bolumler.ts`); Etkinlikler "Haber ve Araştırma" açılır menüsüne taşındı. Form: ad soyad, cinsiyet,
+  telefon, e-posta, il, açık adres + KVKK onayı/açık rıza. **Gönderim kapalı** (`FORM_ADRESI` boş) — form hizmeti seçimi
+  ve KVKK iletişim adresi (`KVKK_ILETISIM`) kullanıcıdan bekleniyor; kişisel veri depoya asla yazılmaz. KVKK metni
+  tıklayınca açılan kutuda. Harita: Natural Earth (kamu malı) il sınırları, `src/data/turkiye-iller.json`; noktalar il
+  merkezidir, medrese yeri değildir (uydurma konum yok). 7 alıntı Diyanet asıl nüsha metninden birebir
+  (`kaynak-referans/diyanet/`, git dışı).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)
