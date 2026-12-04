@@ -209,6 +209,35 @@ const arsiv = yaziKoleksiyonu('arsiv', (ctx) =>
     .superRefine(yayinKurallari),
 );
 
+// Medya bölümündeki "Risale-i Nur siteleri" rehberi. Açıklamalar platformun kendi özetidir;
+// sitelerin logo veya ekran görüntüsü izinsiz yüklenmez (yayın ilkeleri).
+export const SITE_KATEGORILERI = {
+  'okuma-dinleme': 'Okuma ve dinleme',
+  'soru-cevap': 'Soru-cevap',
+  'haber-dergi': 'Haber ve dergi',
+  yayinevi: 'Yayınevi',
+  'kurum-vakif': 'Kurum ve vakıf',
+  akademik: 'Akademik',
+  video: 'Video',
+  'yabanci-dil': 'Yabancı dilde',
+} as const;
+
+const siteler = defineCollection({
+  loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/siteler' }),
+  schema: z.object({
+    ad: z.string().min(2),
+    adres: z.url('Sitenin tam adresini https:// ile yazın'),
+    aciklama: z.string().min(20, 'Kısa tanıtım en az 20 karakter olmalı').max(300),
+    kategori: z.enum(Object.keys(SITE_KATEGORILERI) as [keyof typeof SITE_KATEGORILERI, ...(keyof typeof SITE_KATEGORILERI)[]]),
+    rozet: z.string().max(3).optional(), // küçük görseldeki harfler (boşsa addan üretilir)
+    diller: z.array(z.string()).default(['tr']),
+    // Tranco popülerlik sırası (küçük sayı = daha çok ziyaret). Veri yoksa boş bırakılır.
+    tranco_sirasi: z.number().int().positive().optional(),
+    kontrol_tarihi: z.coerce.date(), // sitenin açık olduğunun son kontrol edildiği gün
+    durum: z.enum(DURUMLAR).default('yayinda'),
+  }),
+});
+
 // Vecizeler farklı bir yapıdadır: metin + zorunlu ve eksiksiz kaynak.
 const vecizeler = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/vecizeler' }),
@@ -240,6 +269,7 @@ const vecizeler = defineCollection({
 
 export const collections = {
   yazarlar,
+  siteler,
   hutbeler,
   haberler,
   duyurular,

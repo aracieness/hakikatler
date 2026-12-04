@@ -11,7 +11,9 @@ const uretim = process.env.HAKIKATLER_ENV === 'production';
 // Henüz yayımlanmış içeriği olmayan ("Yakında" gösteren) bölümler site haritasına girmez;
 // bu sayfalar ayrıca noindex taşır. İçerik eklenince otomatik olarak haritaya girer.
 const bosBolumler = readdirSync('./src/content', { withFileTypes: true })
-  .filter((k) => k.isDirectory() && k.name !== 'yazarlar')
+  .filter((k) => k.isDirectory() && !['yazarlar', 'siteler'].includes(k.name))
+  // Medya bölümü, site rehberinde yayında site varsa dolu sayılır.
+  .filter((k) => !(k.name === 'medya' && readdirSync('./src/content/siteler').some((d) => /^durum:\s*yayinda\s*$/m.test(readFileSync(join('./src/content/siteler', d), 'utf8')))))
   .filter((k) => {
     const klasor = join('./src/content', k.name);
     return !readdirSync(klasor).some(

@@ -4,6 +4,8 @@ import Kart from '../../components/Kart.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { YAZI_BOLUMLERI, yayindakiYazilar, type YaziBolumu } from '../../lib/icerik';
 import Yakinda from '../../components/Yakinda.astro';
+import SiteRehberi from '../../components/SiteRehberi.astro';
+import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return YAZI_BOLUMLERI.map((bolum) => ({ params: { bolum } }));
@@ -12,18 +14,22 @@ export function getStaticPaths() {
 const bolum = Astro.params.bolum as YaziBolumu;
 const bilgi = BOLUMLER[bolum];
 const yazilar = await yayindakiYazilar(bolum);
+// Medya bölümünün başında Risale-i Nur siteleri rehberi durur.
+const rehberVar = bolum === 'medya' && (await getCollection('siteler', (x) => x.data.durum === 'yayinda')).length > 0;
 // TODO (Aşama 2): sayfalama, etiket ve yıl filtreleri
 ---
 
-<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={yazilar.length === 0}>
+<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={yazilar.length === 0 && !rehberVar}>
   <header class="bolum-basi">
     <h1>{bilgi.ad}</h1>
     <p class="soluk">{bilgi.aciklama}</p>
   </header>
 
+  {rehberVar && <SiteRehberi />}
+
   {
     yazilar.length === 0 ? (
-      <Yakinda />
+      rehberVar ? null : <Yakinda />
     ) : (
       <div class="izgara">
         {yazilar.map((y) => (

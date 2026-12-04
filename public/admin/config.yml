@@ -844,6 +844,98 @@ collections:
       - label: Metin
         name: body
         widget: markdown
+  - name: siteler
+    label: Site Rehberi (Medya)
+    label_singular: Site
+    description: Medya sayfasındaki Risale-i Nur internet siteleri listesi.
+    folder: src/content/siteler
+    extension: yml
+    format: yaml
+    create: true
+    slug: "{{ad}}"
+    identifier_field: ad
+    summary: "{{ad}} — {{kategori}}"
+    sortable_fields:
+      - ad
+      - tranco_sirasi
+    fields:
+      - label: Site adı
+        name: ad
+        widget: string
+      - label: Adres
+        name: adres
+        widget: string
+        hint: https:// ile başlayan tam adres.
+      - label: Kısa tanıtım
+        name: aciklama
+        widget: text
+        hint: 20–300 karakter, kendi cümlelerinizle. Sitenin metnini kopyalamayın.
+      - label: Rozet harfleri
+        name: rozet
+        widget: string
+        required: false
+        hint: Küçük görselde görünen en fazla 3 harf (ör. RNE). Boş bırakılırsa addan üretilir.
+      - label: Kategori
+        name: kategori
+        widget: select
+        options:
+          - label: Okuma ve dinleme
+            value: okuma-dinleme
+          - label: Soru-cevap
+            value: soru-cevap
+          - label: Haber ve dergi
+            value: haber-dergi
+          - label: Yayınevi
+            value: yayinevi
+          - label: Kurum ve vakıf
+            value: kurum-vakif
+          - label: Akademik
+            value: akademik
+          - label: Video
+            value: video
+          - label: Yabancı dilde
+            value: yabanci-dil
+      - label: Diller
+        name: diller
+        widget: select
+        multiple: true
+        default:
+          - tr
+        options:
+          - label: Türkçe
+            value: tr
+          - label: İngilizce
+            value: en
+          - label: Almanca
+            value: de
+          - label: Arapça
+            value: ar
+          - label: Osmanlıca
+            value: ota
+      - label: Tranco sırası
+        name: tranco_sirasi
+        widget: number
+        value_type: int
+        required: false
+        hint: tranco-list.eu üzerindeki sıra (küçük = daha çok ziyaret). Bilmiyorsanız boş bırakın; site listenin sonuna alfabetik eklenir.
+      - label: Son kontrol tarihi
+        name: kontrol_tarihi
+        widget: datetime
+        time_format: false
+        date_format: DD.MM.YYYY
+        format: YYYY-MM-DD
+        picker_utc: true
+      - label: Durum
+        name: durum
+        widget: select
+        default: yayinda
+        options:
+          - label: Yayında
+            value: yayinda
+          - label: Taslak (görünmez)
+            value: taslak
+          - label: Kaldırıldı
+            value: kaldirildi
   - name: belgeler
     label: Belgeler ve Raporlar
     label_singular: Belge

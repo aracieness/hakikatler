@@ -249,6 +249,12 @@ hakikatler/
 - 2026-12-04: tefekkurlab.com için GitHub sertifikası onaylandı, **HTTPS zorlaması açık**. Panel:
   https://tefekkurlab.com/admin/ (Sveltia yalnızca HTTPS/localhost'ta çalışır).
 
+- 2026-12-04: **Medya → "Risale-i Nur ile ilgili internet siteleri" rehberi** (kullanıcı isteği). Veri:
+  `src/content/siteler/*.yml` (panelde "Site Rehberi"). Sıra: Tranco popülerlik sırası (tranco-list.eu API),
+  verisi olmayanlar sonda alfabetik. Her site curl ile açık olduğu doğrulandı (2026-12-04); tanıtımlar
+  sitelerin kendi tanımlarından bizim cümlelerimizle. Küçük görsel: telif kuralı nedeniyle logo/ekran
+  görüntüsü YOK; baş harfli rozet (`rozet` alanı). Erişilemeyen, boş veya park sayfası olan alan adları alınmadı.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

@@ -105,7 +105,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     anahtar: 'medya',
     ad: 'Medya',
     tekil: 'Medya',
-    aciklama: 'Görseller, infografikler ve video içerikleri.',
+    aciklama: 'Risale-i Nur ile ilgili internet siteleri rehberi; görseller, infografikler ve videolar.',
     anaMenude: false,
   },
   belgeler: {
