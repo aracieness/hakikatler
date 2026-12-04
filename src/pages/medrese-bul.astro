@@ -1,0 +1,398 @@
+---
+// Medrese Bul: adresine yakın bir Risale-i Nur medresesi / ders halkası arayanlar için başvuru formu.
+//
+// ÖNEMLİ — Form henüz hiçbir yere bağlı değil.
+// Site statik (GitHub Pages) olduğu için başvurular ancak bir dış form hizmetine gönderilebilir.
+// Hizmet seçilip onaylanınca adresi FORM_ADRESI'ne yazılır ve Seo.astro'daki CSP'nin
+// form-action kısmına eklenir. Boşken gönder düğmesi kapalıdır; hiçbir veri gönderilmez.
+// Kişisel veriler ASLA bu depoya (herkese açık) kaydedilmez.
+import Temel from '../layouts/Temel.astro';
+import TurkiyeHaritasi from '../components/TurkiyeHaritasi.astro';
+import { MEDRESE_BUL } from '../lib/bolumler';
+import iller from '../data/turkiye-iller.json';
+
+const FORM_ADRESI = '';
+/** KVKK veri sorumlusunun iletişim adresi (ör. e-posta). Site sahibinden bekleniyor. */
+const KVKK_ILETISIM = '';
+
+const ilListesi = [...iller.iller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+
+// Risale-i Nur'dan birebir alıntılar. Metin: Diyanet İşleri Başkanlığı asıl nüsha metni
+// (yerel kopya: kaynak-referans/diyanet, git'e girmez). Kısa alıntı, kaynak gösterilerek.
+const vecizeler = [
+  {
+    metin:
+      'Vicdanın ziyası, ulûm-u diniyedir. Aklın nuru, fünun-u medeniyedir. İkisinin imtizacıyla hakikat tecelli eder. O iki cenah ile talebenin himmeti pervaz eder.',
+    kaynak: 'Münazarat',
+  },
+  {
+    metin:
+      'Çünkü Barla, birinci medrese-i Nuriye şerefini kazanmasından, o mübarek medreseyi talebesiz bırakmak caiz değil.',
+    kaynak: 'Emirdağ Lâhikası I',
+  },
+  {
+    metin:
+      'Risale-i Nur, sair ilimler ve kitaplar gibi okunmamalı. Çünkü ondaki iman-ı tahkikî ilimleri, başka ilimlere ve maariflere benzemez. Akıldan başka çok letaif-i insaniyenin kut ve nurlarıdır.',
+    kaynak: 'Emirdağ Lâhikası I',
+  },
+  {
+    metin:
+      '…avamın en ümmisi havassın en ehassına omuz omuza, diz dize verip beraber ders-i Kur’anîyi dinleyip istifade edecekler.',
+    kaynak: 'Sözler, Yirmi Beşinci Söz',
+  },
+  {
+    metin: 'Mümkün olduğu kadar Nurlarla meşguliyet hem sıkıntıları izale eder hem beş nevi ibadet sayılabilir.',
+    kaynak: 'Şuâlar, On Dördüncü Şuâ',
+  },
+  {
+    metin: 'Sadakat ve kanaatle Risale-i Nur dairesine giren, imanla kabre gireceğine gayet kuvvetli senetler var.',
+    kaynak: 'Kastamonu Lâhikası',
+  },
+  {
+    metin:
+      '“Terbiye için on beş sene hapse atmaktan ise on beş hafta Risale-i Nur dersini alsalar daha ziyade onları ıslah eder.”',
+    kaynak: 'Sözler, On Üçüncü Söz (Denizli hapsini gören bazı zatların sözü olarak nakledilir)',
+  },
+];
+const formAcik = FORM_ADRESI !== '';
+---
+
+<Temel baslik={MEDRESE_BUL.ad} aciklama={MEDRESE_BUL.aciklama}>
+  <header class="bolum-basi">
+    <h1>{MEDRESE_BUL.ad}</h1>
+    <p class="soluk">
+      Risale-i Nur derslerine katılmak, size yakın bir medrese veya ders halkası bulmak istiyorsanız aşağıdaki formu
+      doldurun. Size en kısa sürede, adresinize yakın medrese ve ilgili kişilerin iletişim bilgisi sağlanacaktır.
+    </p>
+  </header>
+
+  <div class="duzen">
+    <section class="form-alani kart-yuzey" aria-labelledby="form-baslik">
+      <h2 id="form-baslik" class="bolum-etiketi">Başvuru formu</h2>
+
+      {
+        !formAcik && (
+          <p class="uyari" role="note">
+            Başvuru formu hazırlık aşamasındadır; şu an gönderim kapalıdır ve bilgileriniz hiçbir yere iletilmez.
+          </p>
+        )
+      }
+
+      <form id="medrese-formu" method="post" action={formAcik ? FORM_ADRESI : undefined} novalidate={false}>
+        <div class="alan">
+          <label for="ad">Ad soyad</label>
+          <input id="ad" name="ad_soyad" type="text" autocomplete="name" required maxlength="100" />
+        </div>
+
+        <fieldset class="alan">
+          <legend>Cinsiyet</legend>
+          <div class="secenekler">
+            <label><input type="radio" name="cinsiyet" value="Erkek" required /> Erkek</label>
+            <label><input type="radio" name="cinsiyet" value="Kadın" /> Kadın</label>
+          </div>
+        </fieldset>
+
+        <div class="alan-cift">
+          <div class="alan">
+            <label for="telefon">Telefon numarası</label>
+            <input
+              id="telefon"
+              name="telefon"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="05xx xxx xx xx"
+              pattern="[0-9 ()+\-]{10,20}"
+              required
+            />
+          </div>
+          <div class="alan">
+            <label for="eposta">E-posta adresi</label>
+            <input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="120" />
+          </div>
+        </div>
+
+        <div class="alan">
+          <label for="il">İl</label>
+          <select id="il" name="il" required>
+            <option value="">İl seçin</option>
+            {ilListesi.map((il) => <option value={il.kod}>{il.ad}</option>)}
+          </select>
+        </div>
+
+        <div class="alan">
+          <label for="adres">Açık adres</label>
+          <textarea
+            id="adres"
+            name="acik_adres"
+            rows="3"
+            autocomplete="street-address"
+            required
+            maxlength="400"
+            aria-describedby="adres-not"></textarea>
+          <p id="adres-not" class="not">Mahalle ve ilçe yeterlidir; size yakın medreseyi bulmak için kullanılır.</p>
+        </div>
+
+        <!-- Robotlara karşı tuzak alan: insanlar görmez, doldurulursa başvuru dikkate alınmaz. -->
+        <div class="tuzak" aria-hidden="true">
+          <label for="web">Web siteniz</label>
+          <input id="web" name="web_sitesi" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="alan onay">
+          <label>
+            <input type="checkbox" name="kvkk_aydinlatma" value="okudum" required />
+            <span><a href="#kvkk" data-kvkk-ac>KVKK aydınlatma metnini</a> okudum.</span>
+          </label>
+          <label>
+            <input type="checkbox" name="acik_riza" value="onayliyorum" required />
+            Ad, telefon, e-posta ve adres bilgilerimin, bana yakın medrese ve ders halkası sorumlularıyla iletişim
+            kurulması amacıyla bu kişilerle paylaşılmasına açık rıza veriyorum.
+          </label>
+        </div>
+
+        <button type="submit" class="buton" disabled={!formAcik}>Başvuruyu gönder</button>
+        <p class="not">
+          Size en kısa sürede, adresinize yakın medrese ve ilgili kişilerin iletişim bilgisi sağlanacaktır.
+        </p>
+      </form>
+
+      <details class="kvkk" id="kvkk">
+        <summary>KVKK aydınlatma metni</summary>
+        <p>
+          6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu Tefekkür Lab'dır
+          (tefekkurlab.com).
+        </p>
+        <ul>
+          <li>
+            <strong>Toplanan veriler:</strong> ad soyad, cinsiyet, telefon, e-posta, il ve adres.
+          </li>
+          <li>
+            <strong>Amaç:</strong> Size yakın Risale-i Nur medresesi veya ders halkası sorumlularıyla iletişim
+            kurmanızı sağlamak. Cinsiyet bilgisi, sizi uygun (erkek/kadın) medreseye yönlendirmek için istenir.
+          </li>
+          <li>
+            <strong>Hukuki sebep ve aktarım:</strong> Açık rızanız. Verileriniz yalnızca size yakın medrese ve ders
+            halkası sorumlularıyla paylaşılır; reklam, pazarlama veya başka bir amaçla kullanılmaz, satılmaz.
+          </li>
+          <li>
+            <strong>Saklama süresi:</strong> Yönlendirme tamamlandıktan sonra en geç 6 ay içinde silinir.
+          </li>
+          <li>
+            <strong>Haklarınız:</strong> KVKK'nın 11. maddesi uyarınca verilerinize erişme, düzeltilmesini veya
+            silinmesini isteme ve açık rızanızı her zaman geri alma hakkınız vardır.
+            {KVKK_ILETISIM && <> Başvuru için: {KVKK_ILETISIM}</>}
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <aside class="harita-alani" aria-label="Türkiye haritası">
+      <TurkiyeHaritasi hedef="il" />
+    </aside>
+  </div>
+
+  <section class="vecizeler" aria-labelledby="vecize-baslik">
+    <h2 id="vecize-baslik" class="bolum-etiketi">Medrese ve Risale-i Nur dersi üzerine</h2>
+    <div class="vecize-izgara">
+      {
+        vecizeler.map((v) => (
+          <figure class="vecize kart-yuzey">
+            <blockquote>
+              <p>{v.metin}</p>
+            </blockquote>
+            <figcaption>{v.kaynak}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p class="not">
+      Alıntılar, Bediüzzaman Said Nursî'nin Risale-i Nur Külliyatı'ndan birebir aktarılmıştır (Diyanet İşleri
+      Başkanlığı asıl nüsha metni).
+    </p>
+  </section>
+</Temel>
+
+<script>
+  // Onay kutusundaki "KVKK aydınlatma metni" bağlantısı kapalı metni açar.
+  document.querySelector('[data-kvkk-ac]')?.addEventListener('click', () => {
+    const k = document.getElementById('kvkk') as HTMLDetailsElement | null;
+    if (k) k.open = true;
+  });
+</script>
+
+<style>
+  .bolum-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-5);
+    padding-bottom: var(--bosluk-4);
+    border-bottom: 1px solid var(--renk-cizgi);
+    position: relative;
+  }
+  .bolum-basi::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .bolum-basi p {
+    margin: 0;
+  }
+
+  .duzen {
+    display: grid;
+    gap: var(--bosluk-5);
+    margin-bottom: var(--bosluk-6);
+  }
+  /* Harita tam genişlikte formun üstünde (il adları okunabilsin diye) */
+  .harita-alani {
+    order: -1;
+  }
+  .form-alani {
+    max-width: var(--genislik-metin);
+  }
+  .form-alani {
+    padding: var(--bosluk-4);
+  }
+  .uyari {
+    border-left: 3px solid var(--renk-demo);
+    background: var(--renk-demo-zemin);
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border-radius: var(--kose);
+    font-size: var(--boyut-1);
+  }
+  form {
+    display: grid;
+    gap: var(--bosluk-3);
+  }
+  .alan {
+    display: grid;
+    gap: var(--bosluk-1);
+    margin: 0;
+    min-width: 0;
+  }
+  .alan > input,
+  .alan > select,
+  .alan > textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  fieldset.alan {
+    border: 0;
+    padding: 0;
+  }
+  .alan > label,
+  legend {
+    font-weight: 600;
+    font-size: var(--boyut-1);
+    padding: 0;
+  }
+  .alan-cift {
+    display: grid;
+    gap: var(--bosluk-3);
+  }
+  @media (min-width: 36rem) {
+    .alan-cift {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .secenekler {
+    display: flex;
+    gap: var(--bosluk-4);
+  }
+  .secenekler label,
+  .onay label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bosluk-2);
+    font-size: var(--boyut-1);
+    cursor: pointer;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    flex: none;
+    accent-color: var(--renk-marka);
+  }
+  .onay {
+    gap: var(--bosluk-2);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .not {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    margin: 0;
+  }
+  .tuzak {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  button[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .kvkk {
+    margin-top: var(--bosluk-4);
+    padding-top: var(--bosluk-3);
+    border-top: 1px solid var(--renk-cizgi);
+    font-size: var(--boyut-0);
+  }
+  .kvkk summary {
+    cursor: pointer;
+    font-size: var(--boyut-1);
+    font-weight: 600;
+    color: var(--renk-marka);
+  }
+  .kvkk[open] summary {
+    margin-bottom: var(--bosluk-2);
+  }
+  .kvkk ul {
+    padding-left: 1.1rem;
+    margin: 0;
+    display: grid;
+    gap: var(--bosluk-1);
+  }
+
+  .vecize-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--bosluk-4);
+    margin-bottom: var(--bosluk-3);
+  }
+  .vecize {
+    margin: 0;
+    padding: var(--bosluk-4);
+    border-top: 2px solid var(--renk-altin);
+    display: flex;
+    flex-direction: column;
+  }
+  .vecize blockquote {
+    margin: 0 0 var(--bosluk-3);
+    flex: 1;
+  }
+  .vecize blockquote p {
+    font-family: var(--yazi-serif);
+    font-style: italic;
+    font-size: var(--boyut-2);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .vecize figcaption {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+  .vecize figcaption::before {
+    content: '— ';
+  }
+</style>

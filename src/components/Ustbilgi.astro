@@ -3,7 +3,7 @@
 // (Haber ve Araştırma) dört bölümü toplar.
 // Mobil öncelikli: dar ekranda başlıklar yatay kaydırılır, geniş ekranda satırlara sığar.
 // Açılır panel, kaydırılan listenin DIŞINDA durur (kesilmesin diye) ve düğmenin altına hizalanır.
-import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU } from '../lib/bolumler';
+import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU, MEDRESE_BUL } from '../lib/bolumler';
 import { t } from '../i18n/tr';
 
 const yol = Astro.url.pathname;
@@ -24,11 +24,20 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
     <ul class="kap">
       {
         anaMenuBolumleri().map((b) => (
-          <li>
-            <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>
-              {b.ad}
-            </a>
-          </li>
+          <>
+            <li>
+              <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>
+                {b.ad}
+              </a>
+            </li>
+            {b.anahtar === MEDRESE_BUL.sonra && (
+              <li>
+                <a href={MEDRESE_BUL.yol} aria-current={yol.startsWith(MEDRESE_BUL.yol) ? 'page' : undefined}>
+                  {MEDRESE_BUL.ad}
+                </a>
+              </li>
+            )}
+          </>
         ))
       }
       <li>

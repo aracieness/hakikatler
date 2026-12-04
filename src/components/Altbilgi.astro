@@ -1,5 +1,5 @@
 ---
-import { bolumListesi } from '../lib/bolumler';
+import { bolumListesi, MEDRESE_BUL } from '../lib/bolumler';
 import { t } from '../i18n/tr';
 const yil = new Date().getFullYear();
 ---
@@ -25,6 +25,7 @@ const yil = new Date().getFullYear();
     <nav aria-label="Platform">
       <p class="alt__baslik">Platform</p>
       <ul>
+        <li><a href={MEDRESE_BUL.yol}>{MEDRESE_BUL.ad}</a></li>
         <li><a href="/hakkimizda/">{t('altbilgi.hakkimizda')}</a></li>
         <li><a href="/yayin-ilkeleri/">{t('altbilgi.ilkeler')}</a></li>
         <li><a href="/rss.xml">{t('altbilgi.rss')}</a></li>

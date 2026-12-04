@@ -1,0 +1,138 @@
+---
+// Türkiye il haritası (81 il). Her ilin merkezinde bir nokta vardır; noktalar medrese yeri
+// DEĞİLDİR, yalnızca il seçmeye yarar. Bir ile tıklanınca `hedef` kimlikli <select> o ile ayarlanır.
+// Harita, klavye ve ekran okuyucu kullanıcıları için süslemedir (aria-hidden); asıl seçim
+// aracı formdaki il listesidir.
+// Sınırlar: Natural Earth 1:10m il sınırları (kamu malı), sadeleştirilmiş.
+import veri from '../data/turkiye-iller.json';
+
+interface Props {
+  /** İl listesinin (select) kimliği. */
+  hedef: string;
+}
+const { hedef } = Astro.props;
+---
+
+<figure class="harita" data-hedef={hedef}>
+  <svg
+    viewBox={`0 0 ${veri.genislik} ${veri.yukseklik}`}
+    role="presentation"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {
+      veri.iller.map((il) => (
+        <g class="il" data-kod={il.kod}>
+          <title>{il.ad}</title>
+          <path d={il.d} />
+          <circle cx={il.x} cy={il.y} r="3.2" />
+          <text x={il.x} y={il.y + 10}>{il.ad}</text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>
+    Haritadan ilinize tıklayabilir ya da formdaki listeden seçebilirsiniz. Noktalar il merkezlerini gösterir.
+    <span class="harita__secili" aria-live="polite"></span>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.harita').forEach((harita) => {
+    const liste = document.getElementById(harita.dataset.hedef ?? '') as HTMLSelectElement | null;
+    const yazi = harita.querySelector<HTMLElement>('.harita__secili');
+    if (!liste) return;
+    const isaretle = () => {
+      harita.querySelectorAll('.il[data-secili]').forEach((g) => g.removeAttribute('data-secili'));
+      const g = harita.querySelector(`.il[data-kod="${liste.value}"]`);
+      g?.setAttribute('data-secili', '');
+      if (yazi) yazi.textContent = g ? `Seçilen il: ${liste.selectedOptions[0]?.text}` : '';
+    };
+    harita.querySelectorAll<SVGGElement>('.il').forEach((g) =>
+      g.addEventListener('click', () => {
+        liste.value = g.dataset.kod ?? '';
+        liste.dispatchEvent(new Event('change', { bubbles: true }));
+      }),
+    );
+    liste.addEventListener('change', isaretle);
+    isaretle();
+  });
+</script>
+
+<style>
+  .harita {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .il {
+    cursor: pointer;
+  }
+  .il path {
+    fill: var(--renk-yuzey-yesil);
+    stroke: var(--renk-marka-ikincil);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    transition: fill var(--gecis);
+  }
+  .il circle {
+    fill: var(--renk-marka);
+    stroke: var(--renk-yuzey);
+    stroke-width: 1;
+    transition: r var(--gecis);
+  }
+  .il text {
+    font-family: var(--yazi-sans);
+    font-size: 6.5px;
+    font-weight: 500;
+    text-anchor: middle;
+    fill: var(--renk-metin);
+    /* zemin renginde ince kontur: sınır çizgileri üstünde de okunur */
+    stroke: var(--renk-yuzey-yesil);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+    user-select: none;
+  }
+  .il[data-secili] text {
+    font-weight: 700;
+    fill: var(--renk-marka);
+    stroke: var(--renk-yuzey);
+  }
+  .il:hover path {
+    fill: var(--renk-zemin-adacayi);
+  }
+  .il:hover circle {
+    r: 4.5;
+  }
+  .il[data-secili] path {
+    fill: var(--renk-marka-ikincil);
+  }
+  .il[data-secili] circle {
+    fill: var(--renk-altin);
+    stroke: var(--renk-marka);
+    stroke-width: 1.5;
+    r: 6;
+  }
+  figcaption {
+    margin-top: var(--bosluk-2);
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+  .harita__secili {
+    display: block;
+    margin-top: var(--bosluk-1);
+    color: var(--renk-marka);
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .il path,
+    .il circle {
+      transition: none;
+    }
+  }
+</style>

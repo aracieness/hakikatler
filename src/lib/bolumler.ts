@@ -7,7 +7,7 @@ export const BOLUM_ANAHTARLARI = [
   'vecizeler',
   'teknoloji',
   'projeler',
-  'etkinlikler',
+  // (Dijital Projeler'den sonra üst menüde "Medrese Bul" sayfası durur — bkz. MEDRESE_BUL.)
   'medya',
   'belgeler',
   'arsiv',
@@ -16,6 +16,7 @@ export const BOLUM_ANAHTARLARI = [
   'duyurular',
   'arastirmalar',
   'akademik',
+  'etkinlikler',
 ] as const;
 
 export type BolumAnahtari = (typeof BOLUM_ANAHTARLARI)[number];
@@ -29,6 +30,14 @@ export interface Bolum {
   /** Doluysa üst menüde ayrı başlık olarak değil, bu gruptaki açılır düğmenin içinde görünür. */
   grup?: 'haber-arastirma';
 }
+
+/** İçerik bölümü olmayan, üst menüde bir bölümden hemen sonra duran sayfa. */
+export const MEDRESE_BUL = {
+  yol: '/medrese-bul/',
+  ad: 'Medrese Bul',
+  aciklama: 'Adresinize yakın Risale-i Nur medresesi ve ders halkalarıyla iletişim kurmak için başvuru formu.',
+  sonra: 'projeler',
+} as const;
 
 /** Üst menünün sonundaki açılır düğme. */
 export const MENU_GRUBU = { anahtar: 'haber-arastirma', ad: 'Haber ve Araştırma' } as const;
@@ -93,6 +102,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     tekil: 'Etkinlik',
     aciklama: 'Konferanslar, sempozyumlar, paneller ve diğer etkinlikler.',
     anaMenude: true,
+    grup: 'haber-arastirma',
   },
   vecizeler: {
     anahtar: 'vecizeler',
