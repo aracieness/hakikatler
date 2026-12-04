@@ -1,17 +1,31 @@
 ---
 // Medrese Bul: adresine yakın bir Risale-i Nur medresesi / ders halkası arayanlar için başvuru formu.
 //
-// ÖNEMLİ — Form henüz hiçbir yere bağlı değil.
-// Site statik (GitHub Pages) olduğu için başvurular ancak bir dış form hizmetine gönderilebilir.
-// Hizmet seçilip onaylanınca adresi FORM_ADRESI'ne yazılır ve Seo.astro'daki CSP'nin
-// form-action kısmına eklenir. Boşken gönder düğmesi kapalıdır; hiçbir veri gönderilmez.
+// Başvurular site sahibinin Google Formuna gönderilir (kullanıcı kararı, 2026-12-04). Sitedeki form
+// görünümü korunur; gönderim arka planda yapılır, kişi Google sayfasına gitmez.
+// GOOGLE_FORM boşken gönder düğmesi kapalıdır; hiçbir veri gönderilmez.
+// Kimlik ve "entry.NNN" numaraları, formun "önceden doldurulmuş bağlantısından" alınır
+// (gizli değildir; form zaten herkese açıktır). Seo.astro CSP'sinde connect-src docs.google.com içerir.
 // Kişisel veriler ASLA bu depoya (herkese açık) kaydedilmez.
 import Temel from '../layouts/Temel.astro';
 import TurkiyeHaritasi from '../components/TurkiyeHaritasi.astro';
 import { MEDRESE_BUL } from '../lib/bolumler';
 import iller from '../data/turkiye-iller.json';
 
-const FORM_ADRESI = '';
+const GOOGLE_FORM = {
+  /** docs.google.com/forms/d/e/<KİMLİK>/viewform adresindeki uzun kimlik */
+  kimlik: '',
+  /** Sitedeki alan → Google Formdaki soru numarası ("entry.123456789") */
+  alanlar: {
+    ad_soyad: '',
+    cinsiyet: '',
+    telefon: '',
+    eposta: '',
+    il: '',
+    acik_adres: '',
+    onay: '',
+  },
+};
 /** KVKK veri sorumlusunun iletişim adresi (ör. e-posta). Site sahibinden bekleniyor. */
 const KVKK_ILETISIM = '';
 
@@ -54,7 +68,8 @@ const vecizeler = [
     kaynak: 'Sözler, On Üçüncü Söz (Denizli hapsini gören bazı zatların sözü olarak nakledilir)',
   },
 ];
-const formAcik = FORM_ADRESI !== '';
+const formAcik = GOOGLE_FORM.kimlik !== '' && Object.values(GOOGLE_FORM.alanlar).every((e) => e.startsWith('entry.'));
+const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FORM.kimlik}/formResponse` : '';
 ---
 
 <Temel baslik={MEDRESE_BUL.ad} aciklama={MEDRESE_BUL.aciklama}>
@@ -78,7 +93,12 @@ const formAcik = FORM_ADRESI !== '';
         )
       }
 
-      <form id="medrese-formu" method="post" action={formAcik ? FORM_ADRESI : undefined} novalidate={false}>
+      <form
+        id="medrese-formu"
+        method="post"
+        data-adres={gonderimAdresi || undefined}
+        data-alanlar={formAcik ? JSON.stringify(GOOGLE_FORM.alanlar) : undefined}
+      >
         <div class="alan">
           <label for="ad">Ad soyad</label>
           <input id="ad" name="ad_soyad" type="text" autocomplete="name" required maxlength="100" />
@@ -152,6 +172,7 @@ const formAcik = FORM_ADRESI !== '';
         </div>
 
         <button type="submit" class="buton" disabled={!formAcik}>Başvuruyu gönder</button>
+        <p class="durum" role="status" aria-live="polite" hidden></p>
         <p class="not">
           Size en kısa sürede, adresinize yakın medrese ve ilgili kişilerin iletişim bilgisi sağlanacaktır.
         </p>
@@ -174,6 +195,10 @@ const formAcik = FORM_ADRESI !== '';
           <li>
             <strong>Hukuki sebep ve aktarım:</strong> Açık rızanız. Verileriniz yalnızca size yakın medrese ve ders
             halkası sorumlularıyla paylaşılır; reklam, pazarlama veya başka bir amaçla kullanılmaz, satılmaz.
+          </li>
+          <li>
+            <strong>Saklama yeri:</strong> Başvurular Google Formlar hizmetiyle toplanır ve Google'ın sunucularında
+            (yurt dışında) saklanır. Formu göndererek bu aktarıma da açık rıza vermiş olursunuz.
           </li>
           <li>
             <strong>Saklama süresi:</strong> Yönlendirme tamamlandıktan sonra en geç 6 ay içinde silinir.
@@ -214,6 +239,53 @@ const formAcik = FORM_ADRESI !== '';
 </Temel>
 
 <script>
+  // Başvuruyu arka planda Google Formuna gönderir. Google, başka sitelerden gelen gönderimlere
+  // cevap içeriği göstermediği için (no-cors) yalnızca ağ hatası anlaşılabilir.
+  const form = document.getElementById('medrese-formu') as HTMLFormElement | null;
+  const durum = form?.querySelector<HTMLElement>('.durum');
+  const goster = (metin: string, hata = false) => {
+    if (!durum) return;
+    durum.textContent = metin;
+    durum.toggleAttribute('data-hata', hata);
+    durum.hidden = false;
+  };
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const adres = form.dataset.adres;
+    if (!adres || !form.reportValidity()) return;
+    const veri = new FormData(form);
+    const basarili = () => {
+      form.reset();
+      form.querySelector('#il')?.dispatchEvent(new Event('change'));
+      goster('Başvurunuz alındı. Size en kısa sürede, adresinize yakın medrese ve ilgili kişilerin iletişim bilgisi sağlanacaktır.');
+    };
+    // Tuzak alan doluysa (robot) gönderme ama başarılı gibi görün.
+    if (String(veri.get('web_sitesi') ?? '').trim()) return basarili();
+    const alanlar = JSON.parse(form.dataset.alanlar ?? '{}') as Record<string, string>;
+    const il = form.querySelector<HTMLSelectElement>('#il');
+    const degerler: Record<string, string> = {
+      ad_soyad: String(veri.get('ad_soyad') ?? '').trim(),
+      cinsiyet: String(veri.get('cinsiyet') ?? ''),
+      telefon: String(veri.get('telefon') ?? '').trim(),
+      eposta: String(veri.get('eposta') ?? '').trim(),
+      il: il?.selectedOptions[0]?.text ?? '',
+      acik_adres: String(veri.get('acik_adres') ?? '').trim(),
+      onay: 'KVKK aydınlatma metni okundu; açık rıza verildi.',
+    };
+    const govde = new URLSearchParams();
+    for (const [ad, entry] of Object.entries(alanlar)) govde.append(entry, degerler[ad] ?? '');
+    const dugme = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (dugme) dugme.disabled = true;
+    try {
+      await fetch(adres, { method: 'POST', mode: 'no-cors', body: govde });
+      basarili();
+    } catch {
+      goster('Başvuru gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.', true);
+    } finally {
+      if (dugme) dugme.disabled = false;
+    }
+  });
+
   // Onay kutusundaki "KVKK aydınlatma metni" bağlantısı kapalı metni açar.
   document.querySelector('[data-kvkk-ac]')?.addEventListener('click', () => {
     const k = document.getElementById('kvkk') as HTMLDetailsElement | null;
@@ -336,6 +408,18 @@ const formAcik = FORM_ADRESI !== '';
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  .durum {
+    margin: 0;
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border-left: 3px solid var(--renk-marka);
+    background: var(--renk-yuzey-yesil);
+    border-radius: var(--kose);
+    font-size: var(--boyut-1);
+  }
+  .durum[data-hata] {
+    border-left-color: var(--renk-demo);
+    background: var(--renk-demo-zemin);
   }
   button[disabled] {
     opacity: 0.55;
