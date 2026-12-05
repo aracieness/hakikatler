@@ -1,7 +1,8 @@
 ---
 // Medya bölümündeki "Risale-i Nur ile ilgili internet siteleri" rehberi.
 // Sıralama: Tranco popülerlik listesindeki sıraya göre (en çok ziyaret edilen önce);
-// listede verisi olmayan siteler sonra, alfabetik. `konum: basta/sonda` bu sırayı ezer.
+// listede verisi olmayan siteler sonra, alfabetik. `konum: basta/sonda` bu sırayı ezer;
+// aynı konumdakiler arasında `oncelik` (küçük önce) belirleyicidir.
 // Küçük görsel: sitelerin logosu/ekran görüntüsü izinsiz yüklenmediği için (yayın ilkeleri)
 // sitenin adından üretilen baş harfli bir rozet kullanılır.
 import { getCollection } from 'astro:content';
@@ -15,6 +16,9 @@ const siteler = (await getCollection('siteler', (s) => s.data.durum === 'yayinda
   const ka = KONUM[String(a.data.konum)];
   const kb = KONUM[String(b.data.konum)];
   if (ka !== kb) return ka - kb;
+  const oa = a.data.oncelik ?? Infinity;
+  const ob = b.data.oncelik ?? Infinity;
+  if (oa !== ob) return oa - ob;
   const ra = a.data.tranco_sirasi ?? Infinity;
   const rb = b.data.tranco_sirasi ?? Infinity;
   return ra !== rb ? ra - rb : a.data.ad.localeCompare(b.data.ad, 'tr');

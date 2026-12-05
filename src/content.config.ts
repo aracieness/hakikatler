@@ -233,6 +233,7 @@ export const SITE_KATEGORILERI = {
   akademik: 'Akademik',
   video: 'Video',
   'yabanci-dil': 'Yabancı dilde',
+  'yapay-zeka': 'Yapay zekâ',
 } as const;
 
 const siteler = defineCollection({
@@ -248,6 +249,8 @@ const siteler = defineCollection({
     tranco_sirasi: z.number().int().positive().optional(),
     // Editör tercihiyle elle yerleştirme: listenin başına veya sonuna sabitler.
     konum: z.enum(['basta', 'sonda']).optional(),
+    // Aynı konumdaki sitelerin kendi arasındaki sırası (küçük sayı önce; boş olanlar sonra).
+    oncelik: z.number().int().positive().optional(),
     kontrol_tarihi: z.coerce.date(), // sitenin açık olduğunun son kontrol edildiği gün
     durum: z.enum(DURUMLAR).default('yayinda'),
   }),

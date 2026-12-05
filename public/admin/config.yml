@@ -781,6 +781,8 @@ collections:
             value: video
           - label: Yabancı dilde
             value: yabanci-dil
+          - label: Yapay zekâ
+            value: yapay-zeka
       - label: Diller
         name: diller
         widget: select
@@ -814,6 +816,13 @@ collections:
           - label: Listenin sonuna
             value: sonda
         hint: Boş bırakılırsa site popülerlik sırasına göre yerleşir.
+      - label: Öncelik (aynı konumdakiler arasında)
+        name: oncelik
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: Küçük sayı önce gelir. Ör. listenin başına sabitlenen siteler arasında 1, 2, 3…
       - label: Son kontrol tarihi
         name: kontrol_tarihi
         widget: datetime
