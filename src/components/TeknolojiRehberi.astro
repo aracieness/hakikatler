@@ -15,7 +15,7 @@ const gruplar = (Object.keys(TEKNOLOJI_TURLERI) as (keyof typeof TEKNOLOJI_TURLE
     ad: TEKNOLOJI_TURLERI[tur],
     liste: projeler
       .filter((p) => p.data.tur === tur)
-      .sort((a, b) => Number(b.data.one_cikan) - Number(a.data.one_cikan) || a.data.ad.localeCompare(b.data.ad, 'tr')),
+      .sort((a, b) => (a.data.oncelik ?? Infinity) - (b.data.oncelik ?? Infinity) || Number(b.data.one_cikan) - Number(a.data.one_cikan) || a.data.ad.localeCompare(b.data.ad, 'tr')),
   }))
   .filter((g) => g.liste.length > 0);
 

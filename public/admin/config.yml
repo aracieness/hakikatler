@@ -908,6 +908,12 @@ collections:
         name: one_cikan
         widget: boolean
         default: false
+      - label: Sıra (grubunda küçük sayı önce; boş bırakılabilir)
+        name: oncelik
+        widget: number
+        value_type: int
+        min: 1
+        required: false
       - label: Son kontrol tarihi
         name: kontrol_tarihi
         widget: datetime

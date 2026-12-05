@@ -219,6 +219,7 @@ const teknolojiRehberi = defineCollection({
     platform: z.string().optional(), // ör. "Web", "Android", "Claude / ChatGPT eklentisi"
     diller: z.array(z.string()).default(['tr']),
     one_cikan: z.boolean().default(false), // grubunun başında gösterilir
+    oncelik: z.number().int().positive().optional(), // grup içi sabit sıra (küçük sayı önce; boşlar sonra)
     kontrol_tarihi: z.coerce.date(), // bağlantının açık olduğunun son kontrol edildiği gün
     durum: z.enum(DURUMLAR).default('yayinda'),
   }),
