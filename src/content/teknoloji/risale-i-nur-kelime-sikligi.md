@@ -1,5 +1,6 @@
 ---
 baslik: "Risale-i Nur'da Kelime Sıklığı: 13 Kitapta En Sık Geçen 100 Anlamlı Kelime"
+seo_baslik: "Risale-i Nur'da Kelime Sıklığı: En Sık 100 Kelime"
 ozet: "Risale-i Nur Külliyatı'nın 13 kitabındaki 1,17 milyon kelime, yapay zekâ destekli biçimbilimsel çözümlemeyle sayıldı. Çalışmanın amacı, yöntemi, sınırları ve en sık geçen kelimeler."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

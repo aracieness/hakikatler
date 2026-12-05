@@ -57,3 +57,28 @@ export function listeSayfasiLd(o: {
     ],
   };
 }
+
+/** Sabit sayfalar (Hakkımızda, Yayın İlkeleri, iletişim formları) için sayfa türü + konum zinciri. */
+export function sabitSayfaLd(o: {
+  tur: 'AboutPage' | 'ContactPage' | 'WebPage';
+  ad: string;
+  aciklama: string;
+  yol: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': o.tur,
+        '@id': tamAdres(o.yol),
+        name: o.ad,
+        description: o.aciklama,
+        url: tamAdres(o.yol),
+        inLanguage: 'tr',
+        isPartOf: { '@id': SITE_ID },
+        ...(o.tur === 'AboutPage' ? { about: { '@id': KURULUS_ID } } : { publisher: { '@id': KURULUS_ID } }),
+      },
+      kirintiLd([{ ad: o.ad }]),
+    ],
+  };
+}

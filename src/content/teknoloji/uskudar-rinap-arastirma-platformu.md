@@ -1,5 +1,6 @@
 ---
 baslik: "Üsküdar Üniversitesi Risale-i Nur Araştırma Platformu (RİNAP)"
+seo_baslik: "RİNAP: Üsküdar Ü. Risale-i Nur Araştırma Platformu"
 ozet: "Üsküdar Üniversitesi bünyesindeki RİNAP çalışma grubu, Risale-i Nur Külliyatı üzerine akademik araştırma, yayın, açıklamalı bibliyografya ve arşivleme çalışmaları yürütüyor."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

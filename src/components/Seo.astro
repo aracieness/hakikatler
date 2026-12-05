@@ -27,6 +27,9 @@ const {
 } = Astro.props;
 
 const siteAdi = t('site.ad');
+// Google açıklamayı ~160 karakterde keser; daha uzunsa kelime sınırında kısaltılır.
+const aciklamaKisa =
+  aciklama.length > 160 ? `${aciklama.slice(0, 157).replace(/\s+\S*$/, '').replace(/[\s,.;:—-]+$/, '')}…` : aciklama;
 const tamBaslik = baslik ? `${baslik} — ${siteAdi}` : `${siteAdi} — ${t('site.anaBaslik')}`;
 const kanonik = new URL(Astro.url.pathname, Astro.site);
 const gorselUrl = new URL(gorsel, Astro.site);
@@ -45,7 +48,7 @@ const CSP =
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>{tamBaslik}</title>
-<meta name="description" content={aciklama} />
+<meta name="description" content={aciklamaKisa} />
 <link rel="canonical" href={kanonik} />
 <meta name="robots" content={kapali ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 
@@ -53,7 +56,7 @@ const CSP =
 <meta property="og:locale" content="tr_TR" />
 <meta property="og:type" content={tur} />
 <meta property="og:title" content={baslik ?? siteAdi} />
-<meta property="og:description" content={aciklama} />
+<meta property="og:description" content={aciklamaKisa} />
 <meta property="og:url" content={kanonik} />
 <meta property="og:image" content={gorselUrl} />
 {gorselAlt && <meta property="og:image:alt" content={gorselAlt} />}

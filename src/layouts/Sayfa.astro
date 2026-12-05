@@ -1,15 +1,19 @@
 ---
 // Hakkımızda, Yayın İlkeleri gibi sabit sayfalar için sade düzen.
 import Temel from './Temel.astro';
+import { sabitSayfaLd } from '../lib/seo';
 
 interface Props {
   baslik: string;
   aciklama?: string;
+  /** Yapılandırılmış veride sayfa türü (Hakkımızda → AboutPage). */
+  sayfaTuru?: 'AboutPage' | 'ContactPage' | 'WebPage';
 }
-const { baslik, aciklama } = Astro.props;
+const { baslik, aciklama, sayfaTuru = 'WebPage' } = Astro.props;
+const jsonLd = sabitSayfaLd({ tur: sayfaTuru, ad: baslik, aciklama: aciklama ?? baslik, yol: Astro.url.pathname });
 ---
 
-<Temel baslik={baslik} aciklama={aciklama}>
+<Temel baslik={baslik} aciklama={aciklama} jsonLd={jsonLd}>
   <article class="sayfa">
     <h1 class="sayfa__baslik">{baslik}</h1>
     <div class="metin">

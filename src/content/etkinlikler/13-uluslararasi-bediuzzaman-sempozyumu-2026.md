@@ -1,5 +1,6 @@
 ---
 baslik: "13. Uluslararası Bediüzzaman Sempozyumu: Küresel Krizlere Kur'ânî Çözümler"
+seo_baslik: "13. Uluslararası Bediüzzaman Sempozyumu (2026)"
 ozet: "İstanbul İlim ve Kültür Vakfı'nın düzenlediği 13. Uluslararası Bediüzzaman Sempozyumu, 4 Ekim 2026'da Atatürk Kültür Merkezi'ndeki açılışla İstanbul'da başladı."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

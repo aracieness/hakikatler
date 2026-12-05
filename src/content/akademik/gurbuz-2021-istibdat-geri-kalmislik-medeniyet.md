@@ -1,5 +1,6 @@
 ---
 baslik: "Said-i Nursi Düşüncesinde İstibdat, Geri Kalmışlık ve Medeniyet Kavramlarına Bakış"
+seo_baslik: "Said Nursi'de İstibdat, Geri Kalmışlık ve Medeniyet"
 ozet: "Zafer Gürbüz'ün Muhakemat dergisinde yayımlanan makalesi, Said Nursi'nin istibdat, geri kalmışlık ve medeniyet kavramlarını dönemin İslamcı modernleşme tartışmaları içinde ele alıyor."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

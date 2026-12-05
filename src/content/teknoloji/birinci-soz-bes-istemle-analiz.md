@@ -1,5 +1,6 @@
 ---
 baslik: "Birinci Söz'ü Beş İstemle Okumak: Yapay Zekâ Destekli Bir Metin Analizi Denemesi"
+seo_baslik: "Birinci Söz'ü Beş İstemle Okumak: YZ Destekli Analiz"
 ozet: "Sözler'in ilk risalesi, beş aşamalı bir yapay zekâ istem dizisiyle çözümlendi: çekirdek tez, yöntem, kavram haritası, eleştirel sorgulama ve mantık akışı. Yöntem ve bulguların özeti."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

@@ -43,9 +43,11 @@ const vecizeler = [
     kaynak: 'Sözler, On Üçüncü Söz (Denizli hapsini gören bazı zatların sözü olarak nakledilir)',
   },
 ];
+import { sabitSayfaLd } from '../lib/seo';
+const jsonLd = sabitSayfaLd({ tur: 'ContactPage', ad: MEDRESE_BUL.ad, aciklama: MEDRESE_BUL.aciklama, yol: '/medrese-bul/' });
 ---
 
-<Temel baslik={MEDRESE_BUL.ad} aciklama={MEDRESE_BUL.aciklama}>
+<Temel baslik={MEDRESE_BUL.ad} aciklama={MEDRESE_BUL.aciklama} jsonLd={jsonLd}>
   <header class="bolum-basi">
     <h1>{MEDRESE_BUL.ad}</h1>
     <p class="soluk">

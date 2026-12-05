@@ -35,6 +35,8 @@ const kaynak = z.object({
 const ortakAlanlar = ({ image }: SchemaContext) =>
   z.object({
     baslik: z.string().min(3).max(200),
+    // Google'da görünecek kısa başlık (isteğe bağlı; boşsa "baslik" kullanılır). Site adı otomatik eklenir.
+    seo_baslik: z.string().max(60, 'Google başlığı en fazla 60 karakter olmalı').optional(),
     ozet: z.string().min(10, 'Özet en az 10 karakter olmalı').max(400),
     tarih: z.coerce.date(),
     guncelleme_tarihi: z.coerce.date().optional(),

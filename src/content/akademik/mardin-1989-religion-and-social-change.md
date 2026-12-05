@@ -1,5 +1,6 @@
 ---
 baslik: "Şerif Mardin: Religion and Social Change in Modern Turkey — The Case of Bediüzzaman Said Nursi"
+seo_baslik: "Şerif Mardin: Religion and Social Change (1989)"
 ozet: "Sosyolog Şerif Mardin'in 1989'da SUNY Press'ten çıkan kitabı, Said Nursi'yi din sosyolojisi açısından inceleyen ve alanın temel kaynakları arasında sayılan bir çalışmadır."
 tarih: 2026-12-02
 yazarlar: [tefekkurlab-editorlugu]

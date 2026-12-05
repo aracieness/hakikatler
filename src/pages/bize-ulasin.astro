@@ -2,9 +2,12 @@
 // Bize Ulaşın: sağ üstteki düğmenin açtığı sayfa. Medrese Bul'daki formun aynısı (haritasız).
 import Temel from '../layouts/Temel.astro';
 import BasvuruFormu from '../components/BasvuruFormu.astro';
+import { sabitSayfaLd } from '../lib/seo';
+const ACIKLAMA = 'Tefekkür Lab ile iletişime geçin; size en kısa sürede dönüş yapılacaktır.';
+const jsonLd = sabitSayfaLd({ tur: 'ContactPage', ad: 'Bize Ulaşın', aciklama: ACIKLAMA, yol: '/bize-ulasin/' });
 ---
 
-<Temel baslik="Bize Ulaşın" aciklama="Tefekkür Lab ile iletişime geçin; size en kısa sürede dönüş yapılacaktır.">
+<Temel baslik="Bize Ulaşın" aciklama={ACIKLAMA} jsonLd={jsonLd}>
   <header class="bolum-basi">
     <h1>Bize Ulaşın</h1>
     <p class="soluk">

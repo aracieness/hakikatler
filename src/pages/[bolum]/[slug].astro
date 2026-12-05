@@ -4,7 +4,7 @@ import { getEntries, render } from 'astro:content';
 import Temel from '../../layouts/Temel.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { YAZI_BOLUMLERI, yayindakiYazilar, yaziAdresi, type Yazi } from '../../lib/icerik';
-import { tarihYaz, tarihSaatYaz } from '../../lib/tarih';
+import { tarihYaz, tarihSaatYaz, isoEtkinlik } from '../../lib/tarih';
 import { t, IZIN_ETIKETLERI } from '../../i18n/tr';
 
 export async function getStaticPaths() {
@@ -86,9 +86,15 @@ const jsonLd: Record<string, unknown> =
         '@type': 'Event',
         name: data.baslik,
         description: data.ozet,
-        startDate: d.baslangic?.toISOString(),
-        endDate: d.bitis?.toISOString(),
-        location: d.yer ? { '@type': 'Place', name: d.yer } : undefined,
+        startDate: d.baslangic && isoEtkinlik(d.baslangic),
+        endDate: d.bitis && isoEtkinlik(d.bitis),
+        location: d.yer ? { '@type': 'Place', name: d.yer, address: d.yer } : undefined,
+        ...(d.duzenleyen ? { organizer: { '@type': 'Organization', name: d.duzenleyen } } : {}),
+        eventAttendanceMode: d.cevrim_ici_baglanti
+          ? d.yer
+            ? 'https://schema.org/MixedEventAttendanceMode'
+            : 'https://schema.org/OnlineEventAttendanceMode'
+          : 'https://schema.org/OfflineEventAttendanceMode',
         url: adres,
       }
     : {
@@ -123,7 +129,7 @@ const jsonLd: Record<string, unknown> =
 ---
 
 <Temel
-  baslik={data.baslik}
+  baslik={data.seo_baslik ?? data.baslik}
   aciklama={data.ozet}
   tur="article"
   yayinTarihi={data.tarih}

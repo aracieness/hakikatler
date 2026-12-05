@@ -42,6 +42,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -300,6 +305,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -429,6 +439,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -602,6 +617,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -950,6 +970,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -1102,6 +1127,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -1236,6 +1266,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -1373,6 +1408,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text
@@ -1502,6 +1542,11 @@ collections:
       - label: Başlık
         name: baslik
         widget: string
+      - label: Google başlığı (isteğe bağlı)
+        name: seo_baslik
+        widget: string
+        required: false
+        hint: En fazla 60 karakter. Başlık uzunsa Google'da bu kısa hâli görünür; boş bırakılırsa başlık kullanılır.
       - label: Özet
         name: ozet
         widget: text

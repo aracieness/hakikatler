@@ -314,6 +314,11 @@ hakikatler/
   Hutbe sayfalarında `genre` + Word dosyası (`associatedMedia`). Bekleyen: Search Console/Bing/Yandex doğrulama kodları
   ve Cloudflare Web Analytics (kullanıcı hesap açınca).
 
+- 2026-12-05: **Durum analizi** `docs/durum-analizi.md` (11 adımlık sıra). 1. adım yapıldı: saatsiz etkinlik tarihlerinde saat
+  gösterilmez (`lib/tarih.ts` → `saatGirilmis`); isteğe bağlı **`seo_baslik`** alanı (≤ 60 karakter, panelde "Google başlığı")
+  uzun başlıklı yazılarda Google başlığı olur; 160 karakteri aşan açıklamalar `Seo.astro`'da kelime sınırında kısaltılır;
+  sabit sayfalar `Sayfa.astro` üzerinden `AboutPage`/`WebPage`, formlar `ContactPage` verisi taşır.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)
