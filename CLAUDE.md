@@ -306,6 +306,14 @@ hakikatler/
   - Okuma ilerlemesi/ayarlar yalnızca tarayıcıda (`src/scripts/okuma-deposu.ts`, `Depo` arayüzü ileride hesap eşitlemesi için).
   - İzin gelirse: metin depoya (açık depo!) KONMAZ; ayrı özel depo/R2 planlanıp onaya sunulur, `OKUMA_ACIK` güncellenir.
 
+- 2026-12-05: **SEO düzeltmeleri** (kullanıcı onayı; plan: `docs/seo-ve-reklam-plani.md`). Ana sayfa başlığı
+  `site.anaBaslik` ("Risale-i Nur, Dijital Projeler ve Yapay Zekâ"; üst bilgideki slogan aynı kaldı). Canlıda
+  `max-image-preview:large`. Yapılandırılmış veri yardımcıları `src/lib/seo.ts` (Organization/WebSite kimliği,
+  liste sayfaları için CollectionPage + ItemList, BreadcrumbList); sosyal hesaplar açılınca `SOSYAL_HESAPLAR`'a eklenir.
+  Vecize sayfaları: gizli H1, ≤ ~64 karakter başlık, paylaşım görseli = kartın kendisi, `Quotation` verisi.
+  Hutbe sayfalarında `genre` + Word dosyası (`associatedMedia`). Bekleyen: Search Console/Bing/Yandex doğrulama kodları
+  ve Cloudflare Web Analytics (kullanıcı hesap açınca).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

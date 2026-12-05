@@ -4,6 +4,7 @@
 // Yerelde (okuma verisi varsa) kartlar okuma ekranına bağlanır; son okunanlar ve arama görünür.
 import { getCollection } from 'astro:content';
 import Temel from '../../layouts/Temel.astro';
+import { listeSayfasiLd } from '../../lib/seo';
 import { KITAPLAR, KITAP_GRUPLARI, ICINDEKILER, OKUMA_ACIK, kitapAdresi, kitapVerisi } from '../../lib/kutuphane';
 
 const okumaSiteleri = (
@@ -16,11 +17,23 @@ const okumaSiteleri = (
 const okunabilir = new Set(KITAPLAR.filter((k) => kitapVerisi(k.id)).map((k) => k.id));
 const toplamBolum = KITAPLAR.reduce((t, k) => t + (ICINDEKILER[k.id]?.bolum_sayisi ?? 0), 0);
 const alanAdi = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const ACIKLAMA =
+  "Risale-i Nur Külliyatı'nın eserleri: Sözler, Mektubat, Lem'alar, Şuâlar ve diğerleri; kısa tanıtımlar ve çevrim içi okuma bağlantıları.";
+const jsonLd = listeSayfasiLd({
+  ad: 'Kütüphane',
+  aciklama: ACIKLAMA,
+  yol: '/kutuphane/',
+  ogeler: KITAPLAR.map((k) => ({
+    ad: k.ad,
+    ek: { '@type': 'Book', description: k.aciklama, author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' }, inLanguage: 'tr' },
+  })),
+});
 ---
 
 <Temel
   baslik="Kütüphane"
-  aciklama="Risale-i Nur Külliyatı'nın eserleri: Sözler, Mektubat, Lem'alar, Şuâlar ve diğerleri; kısa tanıtımlar ve çevrim içi okuma bağlantıları."
+  aciklama={ACIKLAMA}
+  jsonLd={jsonLd}
 >
   <header class="bolum-basi">
     <p class="bolum-etiketi">Risale-i Nur Külliyatı</p>

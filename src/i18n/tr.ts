@@ -2,6 +2,8 @@
 export const tr = {
   'site.ad': 'Tefekkür Lab',
   'site.slogan': 'Araştırma · Yayın · Arşiv',
+  // Ana sayfanın arama motoru başlığı (≤ 60 karakter, "Risale-i Nur" geçmeli).
+  'site.anaBaslik': 'Risale-i Nur, Dijital Projeler ve Yapay Zekâ',
   'site.aciklama':
     'Risale-i Nur etrafında üretilen çalışmaları ve gelişmeleri yayımlayan, duyuran ve arşivleyen dijital yayın ve araştırma platformu.',
   'menu.bolumler': 'Bölümler',

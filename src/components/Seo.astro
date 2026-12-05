@@ -6,6 +6,7 @@ export interface Props {
   baslik?: string;
   aciklama?: string;
   gorsel?: string; // mutlak veya kök-göreli adres
+  gorselAlt?: string; // paylaşım görselinin metin açıklaması
   tur?: 'website' | 'article';
   yayinTarihi?: Date;
   guncellemeTarihi?: Date;
@@ -17,6 +18,7 @@ const {
   baslik,
   aciklama = t('site.aciklama'),
   gorsel = '/og-varsayilan.png',
+  gorselAlt,
   tur = 'website',
   yayinTarihi,
   guncellemeTarihi,
@@ -25,7 +27,7 @@ const {
 } = Astro.props;
 
 const siteAdi = t('site.ad');
-const tamBaslik = baslik ? `${baslik} — ${siteAdi}` : `${siteAdi} — ${t('site.slogan')}`;
+const tamBaslik = baslik ? `${baslik} — ${siteAdi}` : `${siteAdi} — ${t('site.anaBaslik')}`;
 const kanonik = new URL(Astro.url.pathname, Astro.site);
 const gorselUrl = new URL(gorsel, Astro.site);
 // Canlı yayın dışındaki tüm derlemeler (yerel, önizleme) dizine kapalıdır.
@@ -45,7 +47,7 @@ const CSP =
 <title>{tamBaslik}</title>
 <meta name="description" content={aciklama} />
 <link rel="canonical" href={kanonik} />
-{kapali && <meta name="robots" content="noindex, nofollow" />}
+<meta name="robots" content={kapali ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 
 <meta property="og:site_name" content={siteAdi} />
 <meta property="og:locale" content="tr_TR" />
@@ -54,7 +56,9 @@ const CSP =
 <meta property="og:description" content={aciklama} />
 <meta property="og:url" content={kanonik} />
 <meta property="og:image" content={gorselUrl} />
+{gorselAlt && <meta property="og:image:alt" content={gorselAlt} />}
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={gorselUrl} />
 {yayinTarihi && <meta property="article:published_time" content={yayinTarihi.toISOString()} />}
 {guncellemeTarihi && <meta property="article:modified_time" content={guncellemeTarihi.toISOString()} />}
 

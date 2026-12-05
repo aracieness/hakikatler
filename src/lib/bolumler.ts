@@ -45,7 +45,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     anahtar: 'hutbeler',
     ad: 'Hutbeler',
     tekil: 'Hutbe',
-    aciklama: 'Hutbe metinleri ve hutbeler üzerine çalışmalar.',
+    aciklama: 'Risale-i Nur iktibaslarıyla hazırlanmış Cuma hutbeleri; Word dosyası olarak indirilebilir.',
     anaMenude: true,
   },
   haberler: {
@@ -99,7 +99,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
     anahtar: 'vecizeler',
     ad: 'Vecizeler',
     tekil: 'Vecize',
-    aciklama: 'Kaynağı eksiksiz gösterilmiş kısa alıntılar.',
+    aciklama: "Risale-i Nur Külliyatı'ndan resimli vecize kartları; kaynağı gösterilmiş kısa alıntılar.",
     anaMenude: true,
   },
   medya: {

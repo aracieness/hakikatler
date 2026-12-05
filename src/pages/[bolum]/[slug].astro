@@ -102,6 +102,23 @@ const jsonLd: Record<string, unknown> =
         publisher: { '@type': 'Organization', name: 'Tefekkür Lab', url: Astro.site?.toString() },
         mainEntityOfPage: adres,
         inLanguage: data.dil,
+        ...(data.kapak_gorseli ? { image: new URL(data.kapak_gorseli.src, Astro.site).toString() } : {}),
+        ...(data.etiketler?.length ? { keywords: data.etiketler.join(', ') } : {}),
+        // Hutbeler: tür ve indirilebilir Word dosyası
+        ...(yazi.collection === 'hutbeler'
+          ? {
+              genre: 'Cuma hutbesi',
+              ...(d.word_dosyasi
+                ? {
+                    associatedMedia: {
+                      '@type': 'MediaObject',
+                      contentUrl: new URL(d.word_dosyasi, Astro.site).toString(),
+                      encodingFormat: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    },
+                  }
+                : {}),
+            }
+          : {}),
       };
 ---
 

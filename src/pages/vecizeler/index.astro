@@ -4,12 +4,19 @@ import VecizeKart from '../../components/VecizeKart.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { yayindakiVecizeler } from '../../lib/icerik';
 import Yakinda from '../../components/Yakinda.astro';
+import { listeSayfasiLd } from '../../lib/seo';
 
 const bilgi = BOLUMLER.vecizeler;
 const vecizeler = await yayindakiVecizeler();
+const jsonLd = listeSayfasiLd({
+  ad: bilgi.ad,
+  aciklama: bilgi.aciklama,
+  yol: '/vecizeler/',
+  ogeler: vecizeler.map((v) => ({ ad: v.data.metin, yol: `/vecizeler/${v.id}/` })),
+});
 ---
 
-<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={vecizeler.length === 0}>
+<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={vecizeler.length === 0} jsonLd={jsonLd}>
   <header class="bolum-basi">
     <h1>{bilgi.ad}</h1>
     <p class="soluk">

@@ -1,9 +1,11 @@
 ---
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Temel from '../../layouts/Temel.astro';
 import VecizeKart from '../../components/VecizeKart.astro';
 import { yayindakiVecizeler, type Vecize } from '../../lib/icerik';
 import { IZIN_ETIKETLERI, t } from '../../i18n/tr';
+import { KURULUS_ID, SITE_ID, kirintiLd, tamAdres } from '../../lib/seo';
 
 export async function getStaticPaths() {
   return (await yayindakiVecizeler()).map((vecize) => ({ params: { slug: vecize.id }, props: { vecize } }));
@@ -12,11 +14,46 @@ export async function getStaticPaths() {
 const { vecize } = Astro.props as { vecize: Vecize };
 const { data } = vecize;
 const { Content } = await render(vecize);
-const kisa = data.metin.length > 60 ? `${data.metin.slice(0, 60).trimEnd()}…` : data.metin;
+// Arama sonucu başlığı ~60 karakterde kesilir: vecizenin başı kelime sınırında kısaltılır.
+const SINIR = 38;
+const kisa =
+  data.metin.length > SINIR ? `${data.metin.slice(0, SINIR).replace(/\s+\S*$/, '').replace(/[\s,.;:]+$/, '')}…` : data.metin;
+// Paylaşım (WhatsApp, Instagram, X) önizlemesinde kartın kendi görseli görünür.
+const paylasimGorseli = data.kart_gorseli
+  ? (await getImage({ src: data.kart_gorseli, width: Math.min(1200, data.kart_gorseli.width), format: 'jpg', quality: 82 })).src
+  : undefined;
+const adres = tamAdres(`/vecizeler/${vecize.id}/`);
+const kaynakAdi = [data.kaynak.eser, data.kaynak.bolum].filter(Boolean).join(', ');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Quotation',
+      '@id': `${adres}#vecize`,
+      text: data.metin,
+      url: adres,
+      inLanguage: 'tr',
+      creator: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' },
+      isBasedOn: { '@type': 'Book', name: kaynakAdi, author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' } },
+      ...(paylasimGorseli ? { image: tamAdres(paylasimGorseli) } : {}),
+      ...(data.etiketler.length ? { keywords: data.etiketler.join(', ') } : {}),
+      isPartOf: { '@id': SITE_ID },
+      publisher: { '@id': KURULUS_ID },
+    },
+    kirintiLd([{ ad: 'Vecizeler', yol: '/vecizeler/' }, { ad: kisa }]),
+  ],
+};
 ---
 
-<Temel baslik={`Vecize: ${kisa}`} aciklama={`${data.metin} — ${data.kaynak.eser}`}>
+<Temel
+  baslik={`${kisa} — Vecize`}
+  aciklama={`“${data.metin}” — ${kaynakAdi}. Risale-i Nur'dan resimli vecize kartı; baskıya hazır PDF.`}
+  gorsel={paylasimGorseli}
+  gorselAlt={data.kart_alt_metin}
+  jsonLd={jsonLd}
+>
   <div class="tek-vecize">
+    <h1 class="gorunmez">Risale-i Nur'dan vecize: {data.metin}</h1>
     <p><a href="/vecizeler/" class="ust-baslik">Vecizeler</a></p>
     <VecizeKart vecize={vecize} baglantili={false} />
     {data.aciklama && <p class="metin aciklama">{data.aciklama}</p>}

@@ -5,6 +5,7 @@ import VecizeKart from '../components/VecizeKart.astro';
 import { bolumListesi } from '../lib/bolumler';
 import { tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
 import { t } from '../i18n/tr';
+import { KURULUS_ID, SITE_ID, SOSYAL_HESAPLAR } from '../lib/seo';
 
 const yazilar = (await tumYazilar()).filter((y) => y.collection !== 'etkinlikler');
 const [manset, ...digerleri] = yazilar;
@@ -20,11 +21,27 @@ const [gununVecizesi] = await yayindakiVecizeler();
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: t('site.ad'),
-  url: Astro.site?.toString(),
-  inLanguage: 'tr',
-  description: t('site.aciklama'),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': SITE_ID,
+      name: t('site.ad'),
+      alternateName: 'Tefekkür Lab — Risale-i Nur',
+      url: Astro.site?.toString(),
+      inLanguage: 'tr',
+      description: t('site.aciklama'),
+      publisher: { '@id': KURULUS_ID },
+    },
+    {
+      '@type': 'Organization',
+      '@id': KURULUS_ID,
+      name: t('site.ad'),
+      url: Astro.site?.toString(),
+      description: t('site.aciklama'),
+      knowsAbout: ['Risale-i Nur', 'Bediüzzaman Said Nursî', 'Yapay zekâ', 'Dijital beşerî bilimler'],
+      ...(SOSYAL_HESAPLAR.length ? { sameAs: SOSYAL_HESAPLAR } : {}),
+    },
+  ],
 };
 ---
 
