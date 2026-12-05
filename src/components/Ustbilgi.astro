@@ -18,12 +18,21 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
       <span class="marka__ad">{t('site.ad')}</span>
       <span class="marka__slogan">{t('site.slogan')}</span>
     </a>
+    <div class="ust__dugmeler">
+    <a href="/admin/" class="giris" rel="nofollow">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+        <path d="M3.5 17c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <span>Giriş yap</span>
+    </a>
     <a href="/bize-ulasin/" class="ulas" aria-current={yol.startsWith('/bize-ulasin/') ? 'page' : undefined}>
       <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
         <path d="M3 5h14v10H3z M3 5l7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
       </svg>
       Bize Ulaşın
     </a>
+    </div>
   </div>
 
   <nav class="bolum-menu" aria-label={t('menu.bolumler')}>
@@ -144,6 +153,57 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
     justify-content: space-between;
     gap: var(--bosluk-3);
   }
+  .ust__dugmeler {
+    display: flex;
+    align-items: center;
+    gap: var(--bosluk-2);
+    flex: none;
+  }
+  /* "Giriş yap": yönetim paneline (editörler) gider; ince kenarlıklı ikincil düğme */
+  .giris {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+    background: var(--renk-yuzey);
+    color: var(--renk-marka);
+    font-size: var(--boyut-1);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--gecis);
+  }
+  .giris:hover {
+    border-color: var(--renk-marka);
+    color: var(--renk-marka);
+  }
+  /* Çok dar ekranda: marka tek satır kalsın, slogan gizlensin, "Giriş yap" yalnızca simge olsun
+     (ekran okuyucular için adı korunur) */
+  .marka {
+    min-width: 0;
+  }
+  .marka__ad {
+    white-space: nowrap;
+  }
+  @media (max-width: 26rem) {
+    .marka__slogan {
+      display: none;
+    }
+    .giris {
+      padding-inline: 0.6rem;
+    }
+    .giris span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
   /* Sağ üstteki "Bize Ulaşın" düğmesi — mobilde de görünür */
   .ulas {
     flex: none;
@@ -181,7 +241,8 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
   }
   .marka__ad {
     font-family: var(--yazi-serif);
-    font-size: 1.75rem;
+    /* dar telefonda düğmelere yer kalsın diye ekranla birlikte küçülür */
+    font-size: clamp(1.15rem, 5vw, 1.75rem);
     font-weight: 700;
     letter-spacing: -0.02em;
   }

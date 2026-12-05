@@ -290,6 +290,9 @@ hakikatler/
   (mobilde de görünür) → `/bize-ulasin/`: Medrese Bul'daki formun aynısı, haritasız. Form ortak bileşen:
   `src/components/BasvuruFormu.astro` (Google Form ayarları burada; hangi sayfadan geldiği "KVKK onayı" cevabına eklenir).
 
+- 2026-12-05: Sağ üstte **"Giriş yap"** düğmesi → `/admin/` (editör paneli). Ziyaretçi üyeliği ("Kaydol") YOK: site statik,
+  üyelik için dış hizmet (Firebase/Supabase vb.) + KVKK gerekir — kullanıcı isterse ayrıca planlanacak.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)
