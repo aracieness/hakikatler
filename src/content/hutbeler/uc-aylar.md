@@ -1,7 +1,7 @@
 ---
 baslik: "Üç Aylar"
 ozet: "Recep, Şaban ve Ramazan aylarının rahmet ve mağfiret mevsimi oluşu, Ramazan'ın âhiret ticareti için bir pazar oluşu, vaktin kıymeti ve tövbe kapısının her zaman açık olduğu üzerine Cuma hutbesi."
-tarih: 2026-12-05
+tarih: 2026-12-04
 yazarlar: [tefekkurlab-editorlugu]
 etiketler: [üç aylar, Ramazan, tövbe, Cuma hutbesi]
 durum: yayinda

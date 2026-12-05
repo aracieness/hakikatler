@@ -1,7 +1,7 @@
 ---
 baslik: "Yetim"
 ozet: "Anne ve babasından mahrum kalan yavrulara şefkatle kucak açmak, yetimi gözetenin Peygamberimizle beraberliği, rızkı verenin Allah olduğu ve zekâtın toplumu birbirine bağlayan bir köprü oluşu üzerine Cuma hutbesi."
-tarih: 2026-12-05
+tarih: 2026-11-27
 yazarlar: [tefekkurlab-editorlugu]
 etiketler: [yetim, şefkat, zekât, Cuma hutbesi]
 durum: yayinda

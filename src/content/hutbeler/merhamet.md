@@ -1,7 +1,7 @@
 ---
 baslik: "Merhamet"
 ozet: "Âlemlere rahmet olarak gönderilen Peygamberimiz, anne şefkatinden bütün insanlığa uzanan merhamet, İslam'ın gönüllerde yaptığı inkılap ve kin yerine şefkati yaşatmak üzerine Cuma hutbesi."
-tarih: 2026-12-05
+tarih: 2026-11-20
 yazarlar: [tefekkurlab-editorlugu]
 etiketler: [merhamet, şefkat, rahmet, Cuma hutbesi]
 durum: yayinda

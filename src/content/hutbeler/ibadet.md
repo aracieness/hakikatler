@@ -1,7 +1,7 @@
 ---
 baslik: "İbadet"
 ozet: "İnsanın yaratılış gayesi olan ibadetin hakikati, insanın acz ve fakrı karşısında namazın bir dayanak noktası oluşu ve günlük hayatı güzel niyetle ibadete dönüştürmek üzerine Cuma hutbesi."
-tarih: 2026-12-05
+tarih: 2026-11-06
 yazarlar: [tefekkurlab-editorlugu]
 etiketler: [ibadet, namaz, secde, Cuma hutbesi]
 durum: yayinda
