@@ -2,6 +2,7 @@
 import Temel from '../layouts/Temel.astro';
 import Kart from '../components/Kart.astro';
 import VecizeKart from '../components/VecizeKart.astro';
+import GirisKaydirici from '../components/GirisKaydirici.astro';
 import { bolumListesi } from '../lib/bolumler';
 import { tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
 import { t } from '../i18n/tr';
@@ -46,11 +47,8 @@ const jsonLd = {
 ---
 
 <Temel jsonLd={jsonLd}>
-  <section class="giris">
-    <h1 class="gorunmez">{t('site.ad')}</h1>
-    <p class="giris__metin">{t('site.aciklama')}</p>
-    <span class="giris__cizgi" aria-hidden="true"></span>
-  </section>
+  <h1 class="gorunmez">{t('site.ad')} — {t('site.anaBaslik')}</h1>
+  <GirisKaydirici />
 
   
 
@@ -108,25 +106,6 @@ const jsonLd = {
 
 <style>
   /* Mobil öncelikli: tek sütun; genişledikçe sütunlar açılır. */
-  .giris {
-    max-width: 46rem;
-    padding-block: var(--bosluk-3) var(--bosluk-5);
-  }
-  .giris__metin {
-    font-family: var(--yazi-serif);
-    font-size: var(--boyut-4);
-    line-height: 1.4;
-    color: var(--renk-metin);
-    margin: 0;
-    text-wrap: balance;
-  }
-  .giris__cizgi {
-    display: block;
-    width: 4rem;
-    height: 2px;
-    margin-top: var(--bosluk-4);
-    background: var(--renk-altin);
-  }
   .vitrin {
     display: grid;
     grid-template-columns: 1fr;

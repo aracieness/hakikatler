@@ -92,6 +92,8 @@ html {
 
 body {
   margin: 0;
+  /* 100vw kaydırma çubuğunu da içerdiği için tam genişlik bantlar masaüstünde birkaç piksel taşar; kes. */
+  overflow-x: clip;
   background: var(--renk-zemin);
   color: var(--renk-metin);
   font-family: var(--yazi-sans);

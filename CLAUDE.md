@@ -319,6 +319,12 @@ hakikatler/
   uzun başlıklı yazılarda Google başlığı olur; 160 karakteri aşan açıklamalar `Seo.astro`'da kelime sınırında kısaltılır;
   sabit sayfalar `Sayfa.astro` üzerinden `AboutPage`/`WebPage`, formlar `ContactPage` verisi taşır.
 
+- 2026-12-05: **Ana sayfa kayan tanıtım alanı** (kullanıcı isteği): `components/GirisKaydirici.astro`. Sıra: karşılama →
+  üst menüdeki bölümler (Medrese Bul dahil) → Kütüphane → "Haber ve Araştırma" (alt bölüm rozetleriyle). Görseller
+  `src/assets/images/giris/*.svg` — **bizim çizdiğimiz sade illüstrasyonlar** (fotoğraf değil; palet renkleri; cami/kubbe yok).
+  Kaydırma: parmak/ok/nokta/klavye; 7 sn'de bir kendiliğinden ilerler, fare/odakta durur, Durdur düğmesi var,
+  "hareketi azalt" açıkken kendiliğinden ilerlemez. `body { overflow-x: clip }` (tam genişlik bantların taşmasına karşı).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

@@ -1,0 +1,582 @@
+---
+// Ana sayfanın en üstündeki kayan tanıtım alanı. Sıra üst menüyle aynıdır:
+// karşılama → menüdeki her bölüm (resimli) → Kütüphane → "Haber ve Araştırma" grubu.
+// Parmakla/fareyle sağa kaydırılabilir; oklar, noktalar ve klavye (← →) ile gezilir.
+// Kendiliğinden ilerler; fare üstündeyken, odaktayken veya "Durdur"a basılınca durur.
+// "Hareketi azalt" ayarı açık olan ziyaretçilerde kendiliğinden ilerleme hiç çalışmaz.
+import { getCollection } from 'astro:content';
+import { BOLUMLER, MEDRESE_BUL, MENU_GRUBU, anaMenuBolumleri, grupBolumleri } from '../lib/bolumler';
+import { YAZI_BOLUMLERI, yayindakiVecizeler, yayindakiYazilar, type YaziBolumu } from '../lib/icerik';
+import { KITAPLAR } from '../lib/kutuphane';
+import { t } from '../i18n/tr';
+
+import karsilama from '../assets/images/giris/karsilama.svg';
+import hutbeler from '../assets/images/giris/hutbeler.svg';
+import belgeler from '../assets/images/giris/belgeler.svg';
+import vecizeler from '../assets/images/giris/vecizeler.svg';
+import teknoloji from '../assets/images/giris/teknoloji.svg';
+import medreseBul from '../assets/images/giris/medrese-bul.svg';
+import medya from '../assets/images/giris/medya.svg';
+import kutuphane from '../assets/images/giris/kutuphane.svg';
+import haberArastirma from '../assets/images/giris/haber-arastirma.svg';
+
+type Gorsel = { src: string; width: number; height: number };
+interface Slayt {
+  id: string;
+  etiket: string;
+  baslik: string;
+  metin: string;
+  gorsel: Gorsel;
+  alt: string;
+  yol?: string;
+  dugme?: string;
+  bilgi?: string;
+  altBaglantilar?: { ad: string; yol: string }[];
+}
+
+// Bölüm başına kısa sayaçlar ("10 hutbe" gibi); boş bölümde "Yakında".
+const sayilar: Record<string, number> = {
+  vecizeler: (await yayindakiVecizeler()).length,
+  teknoloji:
+    (await yayindakiYazilar('teknoloji')).length +
+    (await getCollection('teknoloji-rehberi', (p) => p.data.durum === 'yayinda')).length,
+  medya: (await getCollection('siteler', (s) => s.data.durum === 'yayinda')).length,
+};
+for (const b of anaMenuBolumleri()) {
+  const a = b.anahtar as YaziBolumu;
+  if (!(a in sayilar) && YAZI_BOLUMLERI.includes(a)) sayilar[a] = (await yayindakiYazilar(a)).length;
+}
+
+const ICERIK: Record<string, { baslik: string; dugme: string; birim: string; gorsel: Gorsel; alt: string }> = {
+  hutbeler: {
+    baslik: 'Cuma hutbeleri',
+    dugme: 'Hutbelere göz atın',
+    birim: 'hutbe',
+    gorsel: hutbeler,
+    alt: 'Doğan güneşin önünde açık duran bir hutbe sayfası',
+  },
+  belgeler: {
+    baslik: 'Rapor, belge ve dosyalar',
+    dugme: 'Belgeleri inceleyin',
+    birim: 'belge',
+    gorsel: belgeler,
+    alt: 'Bir klasörden çıkan rapor ve grafik sayfaları',
+  },
+  vecizeler: {
+    baslik: 'Resimli vecize kartları',
+    dugme: 'Vecizeleri keşfedin',
+    birim: 'kart',
+    gorsel: vecizeler,
+    alt: 'Ağaçlı bir yolun üzerinde tırnak işaretli bir alıntı kartı',
+  },
+  teknoloji: {
+    baslik: 'Risale-i Nur ve yapay zekâ',
+    dugme: 'Projeleri görün',
+    birim: 'proje ve çalışma',
+    gorsel: teknoloji,
+    alt: 'Dalları devre çizgilerinden oluşan bir ağaç',
+  },
+  medya: {
+    baslik: 'Risale-i Nur internet siteleri rehberi',
+    dugme: 'Rehbere bakın',
+    birim: 'site',
+    gorsel: medya,
+    alt: 'Görsel, video ve liste gösteren tarayıcı pencereleri',
+  },
+};
+
+const slaytlar: Slayt[] = [
+  {
+    id: 'karsilama',
+    etiket: t('site.ad'),
+    baslik: 'Risale-i Nur etrafındaki çalışmalar, tek bir yerde',
+    metin: t('site.aciklama'),
+    gorsel: karsilama,
+    alt: 'Tepelerin ardından doğan güneş ve tepede tek başına duran bir ağaç',
+    bilgi: 'Bölümleri görmek için sağa kaydırın',
+  },
+];
+for (const b of anaMenuBolumleri()) {
+  const ic = ICERIK[b.anahtar];
+  if (ic) {
+    const n = sayilar[b.anahtar] ?? 0;
+    slaytlar.push({
+      id: b.anahtar,
+      etiket: b.ad,
+      baslik: ic.baslik,
+      metin: b.aciklama,
+      gorsel: ic.gorsel,
+      alt: ic.alt,
+      yol: `/${b.anahtar}/`,
+      dugme: ic.dugme,
+      bilgi: n > 0 ? `${n} ${ic.birim}` : 'Yakında',
+    });
+  }
+  if (b.anahtar === MEDRESE_BUL.sonra) {
+    slaytlar.push({
+      id: 'medrese-bul',
+      etiket: MEDRESE_BUL.ad,
+      baslik: 'Size yakın ders halkasını bulun',
+      metin: MEDRESE_BUL.aciklama,
+      gorsel: medreseBul,
+      alt: 'Tepeler arasındaki evlere uzanan noktalı yol ve bir konum işareti',
+      yol: MEDRESE_BUL.yol,
+      dugme: 'Medrese bulun',
+    });
+  }
+}
+slaytlar.push(
+  {
+    id: 'kutuphane',
+    etiket: 'Kütüphane',
+    baslik: "Risale-i Nur Külliyatı'nın eserleri",
+    metin: "Sözler'den Şuâlar'a Külliyat'ın eserleri, kısa tanıtımları ve çevrim içi okuma bağlantıları.",
+    gorsel: kutuphane,
+    alt: 'Yeşil ve altın renkli kitaplarla dolu bir raf ve önünde açık bir kitap',
+    yol: '/kutuphane/',
+    dugme: 'Kütüphaneye girin',
+    bilgi: `${KITAPLAR.length} eser`,
+  },
+  {
+    id: MENU_GRUBU.anahtar,
+    etiket: MENU_GRUBU.ad,
+    baslik: 'Haberler, akademik çalışmalar ve etkinlikler',
+    metin: 'Risale-i Nur üzerine haberler, duyurular, araştırmalar, tezler, makaleler ve sempozyumlar.',
+    gorsel: haberArastirma,
+    alt: 'Bir gazete sayfası, çizgi grafik ve büyüteç',
+    altBaglantilar: grupBolumleri().map((b) => ({ ad: b.ad, yol: `/${b.anahtar}/` })),
+  },
+);
+---
+
+<section class="kaydirici tam-genislik" aria-roledescription="carousel" aria-label="Bölümler tanıtımı" data-kaydirici>
+  <div class="kaydirici__kap kap">
+    <ul class="kaydirici__iz" data-iz aria-live="off">
+      {
+        slaytlar.map((s, i) => (
+          <li
+            class="slayt"
+            id={`slayt-${s.id}`}
+            role="group"
+            aria-roledescription="slayt"
+            aria-label={`${i + 1} / ${slaytlar.length}: ${s.etiket}`}
+            data-slayt
+          >
+            <div class="slayt__metin">
+              <p class="bolum-etiketi">{s.etiket}</p>
+              {i === 0 ? <p class="slayt__baslik slayt__baslik--buyuk">{s.baslik}</p> : <h2 class="slayt__baslik">{s.baslik}</h2>}
+              <p class="slayt__aciklama">{s.metin}</p>
+              {s.altBaglantilar && (
+                <ul class="slayt__alt">
+                  {s.altBaglantilar.map((a) => (
+                    <li>
+                      <a href={a.yol} class="rozet">
+                        {a.ad}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="slayt__eylem">
+                {s.yol && s.dugme && (
+                  <a class="buton" href={s.yol}>
+                    {s.dugme} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                {i === 0 && (
+                  <button type="button" class="buton" data-sonraki-ilk>
+                    Keşfetmeye başlayın <span aria-hidden="true">→</span>
+                  </button>
+                )}
+                {s.bilgi && <span class="slayt__bilgi">{s.bilgi}</span>}
+              </p>
+            </div>
+            {s.yol ? (
+              <a class="slayt__gorsel" href={s.yol} tabindex="-1" aria-hidden="true">
+                <img
+                  src={s.gorsel.src}
+                  width={s.gorsel.width}
+                  height={s.gorsel.height}
+                  alt=""
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
+            ) : (
+              <div class="slayt__gorsel">
+              <img
+                src={s.gorsel.src}
+                width={s.gorsel.width}
+                height={s.gorsel.height}
+                alt=""
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+              </div>
+            )}
+            <span class="gorunmez">{s.alt}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="kaydirici__denetim">
+      <button type="button" class="kd-dugme" data-onceki aria-label="Önceki bölüm">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <ol class="kaydirici__noktalar">
+        {
+          slaytlar.map((s, i) => (
+            <li>
+              <button type="button" class="nokta" data-nokta={i} aria-label={`${i + 1}. slayta git: ${s.etiket}`} aria-current={i === 0 ? 'true' : undefined} />
+            </li>
+          ))
+        }
+      </ol>
+      <button type="button" class="kd-dugme" data-sonraki aria-label="Sonraki bölüm">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" class="kd-dugme kd-dugme--oynat" data-oynat aria-label="Otomatik geçişi durdur" hidden>
+        <svg class="ikon-durdur" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+        <svg class="ikon-oynat" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const SURE = 7000; // her slaytta bekleme (ms)
+
+  document.querySelectorAll<HTMLElement>('[data-kaydirici]').forEach((kok) => {
+    const iz = kok.querySelector<HTMLElement>('[data-iz]')!;
+    const slaytlar = [...kok.querySelectorAll<HTMLElement>('[data-slayt]')];
+    const noktalar = [...kok.querySelectorAll<HTMLButtonElement>('[data-nokta]')];
+    const oynat = kok.querySelector<HTMLButtonElement>('[data-oynat]')!;
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let aktif = 0;
+    let zamanlayici: number | undefined;
+    let kullaniciDurdurdu = false;
+    let duraklat = 0; // fare/odak/dokunma gibi geçici durdurma sayacı
+
+    const isaretle = (i: number) => {
+      aktif = i;
+      noktalar.forEach((n, j) => (j === i ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
+    };
+
+    // Düğmeyle başlatılan kaydırma bitene kadar konumdan hesaplama yapılmaz (art arda tıklamalar doğru sayılsın).
+    let otomatikKayma = false;
+    let kaymaBitti: number | undefined;
+    const git = (i: number) => {
+      const hedef = (i + slaytlar.length) % slaytlar.length;
+      isaretle(hedef);
+      otomatikKayma = true;
+      window.clearTimeout(kaymaBitti);
+      kaymaBitti = window.setTimeout(() => (otomatikKayma = false), 900);
+      iz.scrollTo({ left: slaytlar[hedef].offsetLeft - iz.offsetLeft, behavior: azHareket.matches ? 'auto' : 'smooth' });
+    };
+
+    // Görünen slaytı kaydırma konumundan bul (parmakla kaydırma dahil).
+    const guncelle = () => {
+      if (otomatikKayma) return;
+      const x = iz.scrollLeft;
+      let en = 0;
+      slaytlar.forEach((s, i) => {
+        if (Math.abs(s.offsetLeft - iz.offsetLeft - x) < Math.abs(slaytlar[en].offsetLeft - iz.offsetLeft - x)) en = i;
+      });
+      if (en !== aktif) isaretle(en);
+    };
+    let kare = 0;
+    iz.addEventListener('scrollend', () => {
+      otomatikKayma = false;
+      guncelle();
+    });
+    iz.addEventListener('scroll', () => {
+      cancelAnimationFrame(kare);
+      kare = requestAnimationFrame(guncelle);
+    });
+
+    const durdur = () => {
+      window.clearInterval(zamanlayici);
+      zamanlayici = undefined;
+    };
+    const baslat = () => {
+      durdur();
+      if (azHareket.matches || kullaniciDurdurdu || duraklat > 0 || document.hidden) return;
+      zamanlayici = window.setInterval(() => git(aktif + 1), SURE);
+    };
+    const oynatDurumu = () => {
+      oynat.hidden = azHareket.matches;
+      oynat.toggleAttribute('data-durdu', kullaniciDurdurdu);
+      oynat.setAttribute('aria-label', kullaniciDurdurdu ? 'Otomatik geçişi başlat' : 'Otomatik geçişi durdur');
+    };
+
+    kok.querySelector('[data-onceki]')!.addEventListener('click', () => git(aktif - 1));
+    kok.querySelector('[data-sonraki]')!.addEventListener('click', () => git(aktif + 1));
+    kok.querySelector('[data-sonraki-ilk]')?.addEventListener('click', () => git(1));
+    noktalar.forEach((n, i) => n.addEventListener('click', () => git(i)));
+    oynat.addEventListener('click', () => {
+      kullaniciDurdurdu = !kullaniciDurdurdu;
+      oynatDurumu();
+      baslat();
+    });
+
+    // Klavye: alan odaktayken ← → ile gezinme.
+    kok.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') git(aktif + 1);
+      else if (e.key === 'ArrowLeft') git(aktif - 1);
+      else return;
+      e.preventDefault();
+    });
+
+    // Okunurken veya etkileşim sırasında kendiliğinden ilerleme durur.
+    const ara = () => {
+      duraklat++;
+      durdur();
+    };
+    const devam = () => {
+      duraklat = Math.max(0, duraklat - 1);
+      baslat();
+    };
+    kok.addEventListener('mouseenter', ara);
+    kok.addEventListener('mouseleave', devam);
+    kok.addEventListener('focusin', ara);
+    kok.addEventListener('focusout', (e) => {
+      if (!kok.contains(e.relatedTarget as Node)) devam();
+      else duraklat = Math.max(1, duraklat);
+    });
+    // Parmakla kaydırmaya başlayan kişi kendisi gezmek istiyor: otomatik geçiş bu sayfada kapanır.
+    iz.addEventListener('touchstart', () => {
+      kullaniciDurdurdu = true;
+      oynatDurumu();
+      durdur();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? durdur() : baslat()));
+    azHareket.addEventListener('change', () => {
+      oynatDurumu();
+      baslat();
+    });
+
+    oynatDurumu();
+    baslat();
+  });
+</script>
+
+<style>
+  .kaydirici {
+    background: var(--renk-zemin-adacayi);
+    padding-block: var(--bosluk-4) var(--bosluk-3);
+    margin-top: calc(-1 * var(--bosluk-5));
+    margin-bottom: var(--bosluk-6);
+  }
+  /* Mobilde kaydırma alanı ekran kenarına kadar uzanır; ilk slayt sayfa içeriğiyle hizalı başlar. */
+  .kaydirici,
+  .kaydirici__kap {
+    padding-inline: 0;
+  }
+  .kaydirici__iz {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--bosluk-4);
+    scroll-padding-inline: var(--bosluk-4);
+    display: flex;
+    gap: var(--bosluk-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .kaydirici__iz::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobil: görsel üstte, metin altta; bir sonraki slaytın kenarı görünür (kaydırmaya davet). */
+  .slayt {
+    /* Gizli (ekran okuyucu) metin kaydırma alanının dışına taşıp sayfayı genişletmesin. */
+    position: relative;
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+    overflow: hidden;
+  }
+  .slayt__gorsel {
+    display: block;
+    line-height: 0;
+    background: var(--renk-zemin);
+  }
+  .slayt__gorsel img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .slayt__metin {
+    padding: var(--bosluk-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-2);
+  }
+  .slayt__metin .bolum-etiketi {
+    margin: 0;
+  }
+  .slayt__baslik {
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-4);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--renk-metin);
+    text-wrap: balance;
+  }
+  .slayt__aciklama {
+    margin: 0;
+    color: var(--renk-soluk);
+    font-size: var(--boyut-1);
+    line-height: 1.6;
+  }
+  .slayt__alt {
+    list-style: none;
+    margin: var(--bosluk-1) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+  }
+  .slayt__alt a {
+    text-decoration: none;
+  }
+  .slayt__alt a:hover {
+    border-color: var(--renk-marka);
+  }
+  .slayt__eylem {
+    margin: var(--bosluk-2) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bosluk-3);
+  }
+  .slayt__eylem:empty {
+    display: none;
+  }
+  .slayt__bilgi {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    letter-spacing: 0.02em;
+  }
+
+  .kaydirici__denetim {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bosluk-2);
+    margin-top: var(--bosluk-3);
+  }
+  .kaydirici__noktalar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.15rem;
+  }
+  /* Dar ekranda 9 nokta + düğmeler tek satıra sığsın. */
+  .nokta {
+    width: 1.1rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .nokta::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--renk-marka-ikincil);
+    opacity: 0.45;
+    transition: width var(--gecis), opacity var(--gecis);
+  }
+  .nokta[aria-current='true']::before {
+    width: 1rem;
+    opacity: 1;
+    background: var(--renk-marka);
+  }
+  .kd-dugme {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--renk-cizgi);
+    background: var(--renk-yuzey);
+    color: var(--renk-marka);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .kd-dugme:hover {
+    border-color: var(--renk-marka);
+  }
+  .kd-dugme--oynat .ikon-oynat,
+  .kd-dugme--oynat[data-durdu] .ikon-durdur {
+    display: none;
+  }
+  .kd-dugme--oynat[data-durdu] .ikon-oynat {
+    display: block;
+  }
+
+  /* Tablet ve masaüstü: metin solda, görsel sağda; tek slayt tam genişlik. */
+  @media (min-width: 48rem) {
+    .kaydirici {
+      padding-inline: calc(50vw - 50%); /* .tam-genislik ile aynı */
+    }
+    .kaydirici__kap {
+      padding-inline: var(--bosluk-4);
+    }
+    .kaydirici__iz {
+      padding: 0;
+      scroll-padding-inline: 0;
+    }
+    .nokta {
+      width: 1.75rem;
+    }
+    .kd-dugme {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .kaydirici {
+      padding-block: var(--bosluk-5) var(--bosluk-4);
+    }
+    .slayt {
+      flex-basis: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .slayt__metin {
+      order: 1;
+      padding: var(--bosluk-5) var(--bosluk-5) var(--bosluk-5) var(--bosluk-6);
+      gap: var(--bosluk-3);
+    }
+    .slayt__gorsel {
+      order: 2;
+      height: 100%;
+    }
+    .slayt__gorsel img {
+      height: 100%;
+      min-height: 22rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nokta::before {
+      transition: none;
+    }
+  }
+</style>
