@@ -1,6 +1,7 @@
 ---
 import { bolumListesi, MEDRESE_BUL } from '../lib/bolumler';
 import { t } from '../i18n/tr';
+import { SOSYAL } from '../lib/sosyal';
 const yil = new Date().getFullYear();
 ---
 
@@ -9,6 +10,25 @@ const yil = new Date().getFullYear();
     <div>
       <p class="alt__ad">{t('site.ad')}</p>
       <p class="alt__aciklama">{t('site.aciklama')}</p>
+      <ul class="sosyal" aria-label="Sosyal medya hesaplarımız">
+        {
+          SOSYAL.map((h) => (
+            <li>
+              <a
+                href={h.adres}
+                target="_blank"
+                rel="noopener noreferrer me"
+                title={h.ad}
+                aria-label={`${h.ad} (yeni sekmede açılır)`}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                  <path d={h.simge} fill="currentColor" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
     <nav aria-label="Bölümler">
       <p class="alt__baslik">Bölümler</p>
@@ -94,6 +114,32 @@ const yil = new Date().getFullYear();
     color: var(--renk-marka);
     text-decoration: underline;
   }
+  .sosyal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+    margin-top: var(--bosluk-4);
+  }
+  .sosyal li {
+    margin: 0;
+  }
+  .sosyal a {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--renk-cizgi);
+    background: var(--renk-yuzey);
+    color: var(--renk-marka);
+  }
+  .sosyal a:hover,
+  .sosyal a:focus-visible {
+    background: var(--renk-marka);
+    border-color: var(--renk-marka);
+    color: var(--renk-yuzey);
+    text-decoration: none;
+  }
   .alt__son {
     margin: 0;
     padding-block: var(--bosluk-4);
@@ -102,6 +148,10 @@ const yil = new Date().getFullYear();
     color: var(--renk-soluk); /* adaçayı zeminde orman yeşili */
   }
   @media (min-width: 48rem) {
+    .sosyal a {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
     .alt__ic {
       grid-template-columns: 2fr 2fr 1fr;
     }

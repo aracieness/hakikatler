@@ -1,12 +1,14 @@
 // Arama motorları için yapılandırılmış veri (Schema.org JSON-LD) yardımcıları.
 // Tüm sayfalar aynı kuruluş kimliğine (@id) bağlanır; böylece Google siteyi tek bir yayıncı olarak tanır.
 
+import { SOSYAL } from './sosyal';
+
 const SITE = 'https://tefekkurlab.com/';
 export const KURULUS_ID = `${SITE}#kurulus`;
 export const SITE_ID = `${SITE}#site`;
 
-/** Sosyal medya hesapları açılınca adresleri buraya eklenir (Google "sameAs" ile eşleştirir). */
-export const SOSYAL_HESAPLAR: string[] = [];
+/** Sosyal medya hesap adresleri (Google "sameAs" ile eşleştirir). Liste `lib/sosyal.ts` içinde. */
+export const SOSYAL_HESAPLAR: string[] = SOSYAL.map((h) => h.adres);
 
 export const tamAdres = (yol: string) => new URL(yol, SITE).toString();
 
