@@ -1,0 +1,39 @@
+---
+// İçindekiler panelinde aktif bölümün alt başlık ağacı (özyinelemeli).
+// Birinci seviye açık; daha derin seviyeler açılır-kapanır (<details>).
+import type { BaslikDugumu } from '../../lib/kutuphane';
+
+interface Props {
+  dugumler: BaslikDugumu[];
+  derinlik?: number;
+  /** Bağlantıların önüne eklenecek bölüm adresi (boşsa aynı sayfa: "#kimlik"). */
+  taban?: string;
+}
+const { dugumler, derinlik = 0, taban = '' } = Astro.props;
+---
+
+<ol>
+  {
+    dugumler.map((d) =>
+      d.alt.length > 0 && derinlik > 0 ? (
+        <li>
+          <details>
+            <summary>
+              <a href={`${taban}#${d.id}`} data-ic-baslik={d.id}>
+                {d.ad} <span aria-hidden="true">▾</span>
+              </a>
+            </summary>
+            <Astro.self dugumler={d.alt} derinlik={derinlik + 1} taban={taban} />
+          </details>
+        </li>
+      ) : (
+        <li>
+          <a href={`${taban}#${d.id}`} data-ic-baslik={d.id}>
+            {d.ad}
+          </a>
+          {d.alt.length > 0 && <Astro.self dugumler={d.alt} derinlik={derinlik + 1} taban={taban} />}
+        </li>
+      ),
+    )
+  }
+</ol>

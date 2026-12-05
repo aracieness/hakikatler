@@ -1,0 +1,266 @@
+---
+// Okuma ekranının üst araç çubuğu: kitaba dön, içindekiler, arama, görünüm ayarları, paylaş.
+import { kitapAdresi, type KitapVerisi } from '../../lib/kutuphane';
+
+interface Props {
+  kitap: KitapVerisi;
+  bolumAdi: string;
+}
+const { kitap, bolumAdi } = Astro.props;
+---
+
+<div class="okuma-araclari" role="toolbar" aria-label="Okuma araçları" data-pagefind-ignore>
+  <button type="button" class="arac" data-panel-ac aria-controls="okuma-paneli" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+    <span class="arac__yazi">İçindekiler</span>
+  </button>
+
+  <a class="arac arac--kitap" href={kitapAdresi(kitap.id)} title={`${kitap.ad} içindekiler`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    <span class="arac__kitap">{kitap.ad}</span>
+  </a>
+  <span class="arac__bolum" aria-hidden="true">{bolumAdi}</span>
+
+  <span class="bosluk"></span>
+
+  <a class="arac" href={`/kutuphane/ara/?kitap=${kitap.id}`} title="Bu kitapta veya tüm Külliyat'ta ara">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+    <span class="arac__yazi">Ara</span>
+  </a>
+
+  <details class="gorunum">
+    <summary class="arac" title="Yazı boyutu, satır aralığı ve tema">
+      <span aria-hidden="true" class="aa">Aa</span>
+      <span class="arac__yazi">Görünüm</span>
+    </summary>
+    <div class="gorunum__kutu" role="group" aria-label="Görünüm ayarları">
+      <div class="ayar">
+        <span id="ayar-boyut">Yazı boyutu</span>
+        <div class="ayar__dugmeler" role="group" aria-labelledby="ayar-boyut">
+          <button type="button" data-ayar="boyut" data-yon="-1" aria-label="Yazıyı küçült">A−</button>
+          <output data-goster="boyut">100%</output>
+          <button type="button" data-ayar="boyut" data-yon="1" aria-label="Yazıyı büyüt">A+</button>
+        </div>
+      </div>
+      <div class="ayar">
+        <span id="ayar-satir">Satır aralığı</span>
+        <div class="ayar__dugmeler" role="group" aria-labelledby="ayar-satir">
+          <button type="button" data-ayar="satir" data-yon="-1" aria-label="Satır aralığını daralt">−</button>
+          <output data-goster="satir">Normal</output>
+          <button type="button" data-ayar="satir" data-yon="1" aria-label="Satır aralığını aç">+</button>
+        </div>
+      </div>
+      <fieldset class="ayar ayar--tema">
+        <legend>Tema</legend>
+        <label><input type="radio" name="okuma-tema" value="sistem" /> Sistem</label>
+        <label><input type="radio" name="okuma-tema" value="acik" /> Açık</label>
+        <label><input type="radio" name="okuma-tema" value="sepya" /> Sepya</label>
+        <label><input type="radio" name="okuma-tema" value="koyu" /> Koyu</label>
+      </fieldset>
+      <button type="button" class="ayar__sifirla" data-ayar-sifirla>Varsayılana dön</button>
+    </div>
+  </details>
+
+  <button type="button" class="arac" data-paylas title="Okuduğunuz yerin bağlantısını paylaşın">
+    <svg viewBox="0 0 24 24" aria-hidden="true"
+      ><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"
+      ></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg
+    >
+    <span class="arac__yazi">Paylaş</span>
+  </button>
+  <span class="paylas-bildirim" role="status" aria-live="polite" data-paylas-bildirim></span>
+  <div class="okuma-cubugu" aria-hidden="true"><span data-okuma-cubugu></span></div>
+</div>
+
+<style>
+  .okuma-araclari {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--bosluk-1);
+    padding: var(--bosluk-2) 0;
+    background: var(--renk-zemin);
+    border-bottom: 1px solid var(--renk-cizgi);
+    font-size: var(--boyut-1);
+    margin-bottom: var(--bosluk-3);
+  }
+  .arac {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    background: none;
+    color: var(--renk-marka);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .arac:hover,
+  .gorunum[open] > .arac {
+    border-color: var(--renk-cizgi);
+    background: var(--renk-yuzey);
+  }
+  .arac svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  .aa {
+    font-family: var(--yazi-serif);
+    font-weight: 600;
+  }
+  .arac--kitap {
+    min-width: 0;
+    font-weight: 600;
+  }
+  .arac__kitap {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .arac__bolum {
+    display: none;
+    color: var(--renk-soluk);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .bosluk {
+    flex: 1;
+  }
+  /* Dar ekranda yalnızca simgeler */
+  @media (max-width: 40rem) {
+    .arac__yazi {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-panel-ac] {
+      display: none;
+    }
+    .arac__bolum {
+      display: inline;
+    }
+    .arac__bolum::before {
+      content: '· ';
+    }
+  }
+  .gorunum {
+    position: relative;
+  }
+  .gorunum summary {
+    list-style: none;
+  }
+  .gorunum summary::-webkit-details-marker {
+    display: none;
+  }
+  .gorunum__kutu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    width: min(17rem, 90vw);
+    padding: var(--bosluk-3);
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: 0.5rem;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+    display: grid;
+    gap: var(--bosluk-3);
+    color: var(--renk-metin);
+  }
+  .ayar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bosluk-2);
+  }
+  .ayar__dugmeler {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .ayar__dugmeler button {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border: 1px solid var(--renk-cizgi);
+    border-radius: 0.35rem;
+    background: var(--renk-zemin);
+    color: var(--renk-marka);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ayar__dugmeler output {
+    min-width: 4rem;
+    text-align: center;
+    font-size: var(--boyut-0);
+  }
+  .ayar--tema {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .ayar--tema legend {
+    margin-bottom: var(--bosluk-1);
+  }
+  .ayar--tema label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-right: var(--bosluk-2);
+  }
+  .ayar__sifirla {
+    justify-self: start;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--renk-marka);
+    text-decoration: underline;
+    font: inherit;
+    font-size: var(--boyut-0);
+    cursor: pointer;
+  }
+  .paylas-bildirim {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    background: var(--renk-marka);
+    color: var(--renk-marka-uzeri);
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.35rem;
+    font-size: var(--boyut-0);
+  }
+  .paylas-bildirim:empty {
+    display: none;
+  }
+  .okuma-cubugu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+  }
+  .okuma-cubugu span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--renk-altin);
+  }
+</style>

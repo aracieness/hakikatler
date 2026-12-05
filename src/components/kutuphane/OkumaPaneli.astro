@@ -1,0 +1,174 @@
+---
+// Okuma ekranının sol paneli: kitabın içindekiler listesi.
+// Geniş ekranda sabit yan panel; dar ekranda "İçindekiler" düğmesiyle açılan çekmece.
+import Agac from './BaslikAgaci.astro';
+import { baslikAgaci, bolumAdresi, kitapAdresi, type KitapVerisi } from '../../lib/kutuphane';
+
+interface Props {
+  kitap: KitapVerisi;
+  aktifBolum: string;
+}
+const { kitap, aktifBolum } = Astro.props;
+---
+
+<aside class="okuma-paneli" id="okuma-paneli" aria-label={`${kitap.ad} içindekiler`} data-pagefind-ignore>
+  <div class="okuma-paneli__bas">
+    <a href={kitapAdresi(kitap.id)} class="okuma-paneli__kitap">{kitap.ad}</a>
+    <button type="button" class="okuma-paneli__kapat" data-panel-kapat aria-label="İçindekileri kapat">✕</button>
+  </div>
+  <nav>
+    <ol class="ic-liste">
+      {
+        kitap.bolumler.map((b) => {
+          const aktif = b.chapter_id === aktifBolum;
+          const agac = aktif ? baslikAgaci(b) : [];
+          return (
+            <li class:list={['ic-bolum', { 'ic-bolum--aktif': aktif }]} data-ic-bolum={b.chapter_id}>
+              <a href={bolumAdresi(kitap.id, b.chapter_id)} aria-current={aktif ? 'page' : undefined}>
+                <span class="ic-isaret" aria-hidden="true" />
+                {b.chapter_name}
+              </a>
+              {aktif && agac.length > 0 && <Agac dugumler={agac} />}
+            </li>
+          );
+        })
+      }
+    </ol>
+  </nav>
+</aside>
+<div class="okuma-paneli__perde" data-panel-kapat hidden></div>
+
+<style>
+  .okuma-paneli {
+    font-size: var(--boyut-1);
+    line-height: 1.4;
+  }
+  .okuma-paneli__bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bosluk-2);
+    padding-bottom: var(--bosluk-2);
+    margin-bottom: var(--bosluk-2);
+    border-bottom: 1px solid var(--renk-cizgi);
+  }
+  .okuma-paneli__kitap {
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-2);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--renk-metin);
+  }
+  .okuma-paneli__kapat {
+    background: none;
+    border: 0;
+    font-size: 1.1rem;
+    color: var(--renk-soluk);
+    cursor: pointer;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+  .ic-liste,
+  .ic-liste :global(ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ic-liste :global(ol) {
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--renk-cizgi);
+    margin: 0.2rem 0 0.4rem 0.55rem;
+  }
+  .ic-liste :global(a) {
+    display: flex;
+    gap: 0.45rem;
+    align-items: baseline;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.3rem;
+    color: var(--renk-metin);
+    text-decoration: none;
+  }
+  .ic-liste :global(a:hover) {
+    background: var(--renk-yuzey-yesil);
+  }
+  .ic-bolum--aktif > a {
+    color: var(--renk-marka);
+    font-weight: 600;
+    background: var(--renk-yuzey-yesil);
+  }
+  .ic-liste :global(a.ic-baslik--gorunen) {
+    color: var(--renk-marka);
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--renk-altin);
+  }
+  .ic-isaret {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--renk-cizgi);
+    transform: translateY(-0.05rem);
+  }
+  :global(.ic-bolum[data-okundu]) > a .ic-isaret {
+    background: var(--renk-marka-ikincil);
+    border-color: var(--renk-marka-ikincil);
+  }
+  :global(.ic-bolum[data-yarim]) > a .ic-isaret {
+    background: linear-gradient(90deg, var(--renk-marka-ikincil) 50%, transparent 50%);
+    border-color: var(--renk-marka-ikincil);
+  }
+  .ic-liste :global(details > summary) {
+    list-style: none;
+    cursor: pointer;
+  }
+  .ic-liste :global(details > summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  /* Geniş ekran: yapışkan yan panel */
+  @media (min-width: 64rem) {
+    .okuma-paneli {
+      position: sticky;
+      top: 4rem;
+      align-self: start;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding-right: var(--bosluk-2);
+      scrollbar-width: thin;
+    }
+    .okuma-paneli__kapat {
+      display: none;
+    }
+  }
+  /* Dar ekran: çekmece */
+  @media (max-width: 63.99rem) {
+    .okuma-paneli {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(22rem, 88vw);
+      z-index: 40;
+      background: var(--renk-zemin);
+      padding: var(--bosluk-3);
+      overflow-y: auto;
+      transform: translateX(-102%);
+      transition: transform 0.2s ease;
+      box-shadow: 4px 0 24px rgb(0 0 0 / 0.15);
+      visibility: hidden;
+    }
+    .okuma-paneli[data-acik] {
+      transform: none;
+      visibility: visible;
+    }
+    .okuma-paneli__perde:not([hidden]) {
+      position: fixed;
+      inset: 0;
+      z-index: 39;
+      background: rgb(0 0 0 / 0.35);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .okuma-paneli {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,241 @@
+---
+// Kitap sayfası: kitabın tanıtımı ve içindekiler (bölümler + alt başlıklar).
+// Yalnızca yerel/önizleme derlemelerinde ve okuma verisi varken üretilir (bkz. lib/kutuphane.ts).
+import Temel from '../../../layouts/Temel.astro';
+import Agac from '../../../components/kutuphane/BaslikAgaci.astro';
+import { okunabilirKitaplar, baslikAgaci, bolumAdresi, kitapAdresi, type KitapVerisi } from '../../../lib/kutuphane';
+
+export function getStaticPaths() {
+  return okunabilirKitaplar().map((kitap) => ({ params: { kitap: kitap.id }, props: { kitap } }));
+}
+
+interface Props {
+  kitap: KitapVerisi;
+}
+const { kitap } = Astro.props;
+const ilkBolum = kitap.bolumler[0];
+const kelime = kitap.bolumler.reduce(
+  (t, b) => t + b.kayitlar.reduce((tt, k) => tt + k.content.reduce((x, s) => x + s.metin.split(/\s+/).length, 0), 0),
+  0,
+);
+const site = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Kütüphane', item: new URL('/kutuphane/', site).href },
+        { '@type': 'ListItem', position: 2, name: kitap.ad, item: new URL(kitapAdresi(kitap.id), site).href },
+      ],
+    },
+    {
+      '@type': 'Book',
+      name: kitap.ad,
+      author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' },
+      inLanguage: 'tr',
+      description: kitap.aciklama,
+      url: new URL(kitapAdresi(kitap.id), site).href,
+    },
+  ],
+};
+---
+
+<Temel baslik={`${kitap.ad} — İçindekiler`} aciklama={kitap.aciklama} jsonLd={jsonLd}>
+  <nav class="kirinti" aria-label="Konum">
+    <ol>
+      <li><a href="/kutuphane/">Kütüphane</a></li>
+      <li aria-current="page">{kitap.ad}</li>
+    </ol>
+  </nav>
+
+  <header class="kitap-basi" data-kitap={kitap.id}>
+    <p class="bolum-etiketi">Risale-i Nur Külliyatı</p>
+    <h1>{kitap.ad}</h1>
+    <p class="soluk">{kitap.aciklama}</p>
+    <p class="kitap-basi__bilgi">
+      <span class="rozet">{kitap.bolumler.length} bölüm</span>
+      <span class="soluk">yaklaşık {Math.round(kelime / 1000)} bin kelime</span>
+    </p>
+    <p class="kitap-basi__dugmeler">
+      <a class="buton" href={bolumAdresi(kitap.id, ilkBolum.chapter_id)} data-devam>Okumaya başla</a>
+      <a class="buton buton--ikincil" href={`/kutuphane/ara/?kitap=${kitap.id}`}>Bu kitapta ara</a>
+    </p>
+  </header>
+
+  <section aria-labelledby="icindekiler-baslik">
+    <h2 id="icindekiler-baslik" class="bolum-etiketi">İçindekiler</h2>
+    <ol class="kitap-ic">
+      {
+        kitap.bolumler.map((b) => {
+          const agac = baslikAgaci(b);
+          return (
+            <li class="kitap-ic__bolum" data-ic-bolum={b.chapter_id}>
+              {agac.length > 0 ? (
+                <details>
+                  <summary>
+                    <a href={bolumAdresi(kitap.id, b.chapter_id)}>
+                      <span class="ic-isaret" aria-hidden="true" />
+                      {b.chapter_name}
+                    </a>
+                    <span class="alt-sayi">{b.kayitlar.length - 1} alt başlık</span>
+                  </summary>
+                  <div class="kitap-ic__alt">
+                    <Agac dugumler={agac} taban={bolumAdresi(kitap.id, b.chapter_id)} />
+                  </div>
+                </details>
+              ) : (
+                <a href={bolumAdresi(kitap.id, b.chapter_id)}>
+                  <span class="ic-isaret" aria-hidden="true" />
+                  {b.chapter_name}
+                </a>
+              )}
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+</Temel>
+
+<script>
+  import { ilerlemeOku } from '../../../scripts/okuma-deposu';
+  const kitap = document.querySelector<HTMLElement>('[data-kitap]')?.dataset.kitap ?? '';
+  const ilerleme = ilerlemeOku();
+  document.querySelectorAll<HTMLElement>('[data-ic-bolum]').forEach((li) => {
+    const b = ilerleme.bolumler[`${kitap}/${li.dataset.icBolum}`];
+    if (b?.okundu) li.setAttribute('data-okundu', '');
+    else if (b && b.oran > 0.02) li.setAttribute('data-yarim', '');
+  });
+  const son = ilerleme.kitaplar[kitap];
+  const devam = document.querySelector<HTMLAnchorElement>('[data-devam]');
+  if (son && devam) {
+    devam.href = son.adres;
+    devam.textContent = 'Kaldığım yerden devam et';
+  }
+</script>
+
+<style>
+  .kirinti ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--bosluk-3);
+    display: flex;
+    gap: 0.35rem;
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+  .kirinti li + li::before {
+    content: '›';
+    margin-right: 0.35rem;
+  }
+  .kitap-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-5);
+  }
+  .kitap-basi__bilgi {
+    display: flex;
+    gap: var(--bosluk-3);
+    align-items: center;
+    font-size: var(--boyut-1);
+  }
+  .kitap-basi__dugmeler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+  }
+  .kitap-ic,
+  .kitap-ic :global(ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .kitap-ic {
+    max-width: var(--genislik-metin);
+    border-top: 1px solid var(--renk-cizgi);
+  }
+  .kitap-ic__bolum {
+    border-bottom: 1px solid var(--renk-cizgi);
+  }
+  .kitap-ic__bolum > a,
+  .kitap-ic summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--bosluk-2);
+    padding: var(--bosluk-3) var(--bosluk-2);
+  }
+  .kitap-ic a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--renk-metin);
+    text-decoration: none;
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-2);
+  }
+  .kitap-ic a:hover {
+    color: var(--renk-marka);
+  }
+  .kitap-ic summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .kitap-ic summary::-webkit-details-marker {
+    display: none;
+  }
+  .kitap-ic summary::after {
+    content: '▾';
+    color: var(--renk-soluk);
+    margin-left: auto;
+    transition: transform 0.15s;
+  }
+  .kitap-ic details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .alt-sayi {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    white-space: nowrap;
+  }
+  .kitap-ic__alt {
+    padding: 0 var(--bosluk-2) var(--bosluk-3) var(--bosluk-5);
+  }
+  .kitap-ic__alt :global(ol ol) {
+    padding-left: var(--bosluk-3);
+    border-left: 1px solid var(--renk-cizgi);
+    margin-left: 0.25rem;
+  }
+  .kitap-ic__alt :global(a) {
+    font-family: var(--yazi-sans);
+    font-size: var(--boyut-1);
+    padding: 0.2rem 0;
+  }
+  .kitap-ic__alt :global(summary) {
+    padding: 0;
+  }
+  .kitap-ic__alt :global(summary::after) {
+    content: none;
+  }
+  .ic-isaret {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    border: 1px solid var(--renk-cizgi);
+  }
+  :global([data-okundu]) > a .ic-isaret,
+  :global([data-okundu]) > details > summary .ic-isaret {
+    background: var(--renk-marka-ikincil);
+    border-color: var(--renk-marka-ikincil);
+  }
+  :global([data-yarim]) > a .ic-isaret,
+  :global([data-yarim]) > details > summary .ic-isaret {
+    background: linear-gradient(90deg, var(--renk-marka-ikincil) 50%, transparent 50%);
+    border-color: var(--renk-marka-ikincil);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kitap-ic summary::after {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+// Külliyatta arama (Pagefind statik arama dizini; sunucu gerekmez).
+// Dizin, okuma sayfalarından derleme sonrasında `npm run kutuphane:onizleme` ile üretilir.
+// Canlı sitede okuma ekranı kapalıyken bu sayfa yalnızca bilgi notu gösterir ve dizine kapalıdır.
+import Temel from '../../layouts/Temel.astro';
+import { KITAPLAR, OKUMA_ACIK } from '../../lib/kutuphane';
+---
+
+<Temel baslik="Külliyatta ara" aciklama="Risale-i Nur Külliyatı'nda kelime ve cümle araması." dizinlenmesin={!OKUMA_ACIK}>
+  <nav class="kirinti" aria-label="Konum">
+    <ol>
+      <li><a href="/kutuphane/">Kütüphane</a></li>
+      <li aria-current="page">Arama</li>
+    </ol>
+  </nav>
+  <h1>Külliyatta ara</h1>
+
+  {
+    !OKUMA_ACIK ? (
+      <p class="soluk">
+        Külliyat araması, çevrim içi okuma ekranıyla birlikte açılacaktır. <a href="/kutuphane/">Kütüphaneye dön</a>
+      </p>
+    ) : (
+      <div class="arama" data-arama>
+        <form class="arama__form" role="search" action="/kutuphane/ara/" method="get">
+          <label class="gorunmez" for="arama-q">
+            Aranacak kelime veya cümle
+          </label>
+          <input id="arama-q" name="q" type="search" placeholder="Kelime veya cümle yazın…" autocomplete="off" required />
+          <label class="gorunmez" for="arama-kitap">
+            Kitap
+          </label>
+          <select id="arama-kitap" name="kitap">
+            <option value="">Tüm Külliyat</option>
+            {KITAPLAR.map((k) => (
+              <option value={k.id} data-ad={k.ad}>
+                {k.ad}
+              </option>
+            ))}
+          </select>
+          <button class="buton" type="submit">
+            Ara
+          </button>
+        </form>
+        <p class="arama__ipucu soluk">
+          İpucu: Şapkalı harfler ve Türkçe karakterler olmadan da arayabilirsiniz (ör. <em>ahiret</em> →{' '}
+          <em>âhiret</em>). Cümle aramak için tırnak kullanın: <em>"iki adam"</em>.
+        </p>
+        <p class="arama__durum" role="status" aria-live="polite" data-durum />
+        <ol class="sonuclar" data-sonuclar />
+        <button type="button" class="buton buton--ikincil" data-daha hidden>
+          Daha fazla sonuç
+        </button>
+      </div>
+    )
+  }
+</Temel>
+
+{
+  OKUMA_ACIK && (
+    <script>
+      import { aramayiBaslat } from '../../scripts/kulliyat-arama';
+      aramayiBaslat();
+    </script>
+  )
+}
+
+<style>
+  .kirinti ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--bosluk-3);
+    display: flex;
+    gap: 0.35rem;
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+  .kirinti li + li::before {
+    content: '›';
+    margin-right: 0.35rem;
+  }
+  .arama {
+    max-width: var(--genislik-metin);
+  }
+  .arama__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+    margin-bottom: var(--bosluk-2);
+  }
+  .arama__form input {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+  .arama__form select {
+    flex: 0 1 12rem;
+  }
+  .arama__ipucu {
+    font-size: var(--boyut-0);
+  }
+  .arama__durum {
+    font-size: var(--boyut-1);
+    font-weight: 600;
+    min-height: 1.5em;
+  }
+  .sonuclar {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--bosluk-4);
+    display: grid;
+    gap: var(--bosluk-3);
+  }
+  .sonuclar :global(.sonuc) {
+    padding: var(--bosluk-3) var(--bosluk-4);
+  }
+  .sonuclar :global(.sonuc__yer) {
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+    margin: 0 0 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sonuclar :global(.sonuc__baslik) {
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-3);
+    margin: 0 0 var(--bosluk-2);
+  }
+  .sonuclar :global(.sonuc__alt) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--bosluk-2);
+  }
+  .sonuclar :global(.sonuc__alt a) {
+    display: block;
+    text-decoration: none;
+    color: var(--renk-metin);
+    padding: var(--bosluk-2);
+    border-left: 2px solid var(--renk-cizgi);
+  }
+  .sonuclar :global(.sonuc__alt a:hover) {
+    border-left-color: var(--renk-marka);
+    background: var(--renk-yuzey-yesil);
+  }
+  .sonuclar :global(.sonuc__alt strong) {
+    display: block;
+    color: var(--renk-marka);
+    font-size: var(--boyut-1);
+  }
+  .sonuclar :global(.sonuc__alinti) {
+    font-size: var(--boyut-1);
+    line-height: 1.6;
+  }
+  .sonuclar :global(mark) {
+    background: color-mix(in srgb, var(--renk-altin) 45%, transparent);
+    color: inherit;
+    padding: 0 0.1em;
+    border-radius: 0.15em;
+  }
+</style>

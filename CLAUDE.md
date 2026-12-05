@@ -293,6 +293,19 @@ hakikatler/
 - 2026-12-05: Sağ üstte **"Giriş yap"** düğmesi → `/admin/` (editör paneli). Ziyaretçi üyeliği ("Kaydol") YOK: site statik,
   üyelik için dış hizmet (Firebase/Supabase vb.) + KVKK gerekir — kullanıcı isterse ayrıca planlanacak.
 
+- 2026-12-05: **Kütüphane (Risale-i Nur çevrim içi okuma) — kullanıcı kararı: "A + C".** Telif sürdüğü (Said Nursî
+  ö. 1960 → 2030 sonu) ve yayın izni olmadığı için Külliyat metni **canlıda yayımlanmaz**:
+  - **C (canlı):** `/kutuphane/` yalnızca eser listesi, kendi tanıtımlarımız, bölüm sayıları ve izinli okuma sitelerine
+    bağlantılar (Medya site rehberinden). Veri: `src/data/kutuphane/kitaplar.json` (elle) + `icindekiler.json` (betik üretir;
+    yalnızca bölüm adları).
+  - **A (yalnız yerel):** okuma ekranı `/kutuphane/[kitap]/[bolum]/`, kitap sayfası, `/kutuphane/ara/` (Pagefind).
+    Metin `kaynak-referans/kutuphane-veri/` (git dışı); sayfalar yalnızca veri varsa VE canlı derleme değilse üretilir
+    (`OKUMA_ACIK`, `src/lib/kutuphane.ts`). Komutlar: `npm run kutuphane:aktar`, `npm run kutuphane:onizleme` (port 4323).
+  - İçe aktarma: metin TXT'den **aynen** (satır satır doğrulanır); başlık seviyeleri aynı kaynağın HTML kopyasından
+    (h2–h6) eşleştirilir. Paragraf kimliği = kaynak satır no (`#p-123`). Baskı sayfa no kaynakta yok → gösterilmez.
+  - Okuma ilerlemesi/ayarlar yalnızca tarayıcıda (`src/scripts/okuma-deposu.ts`, `Depo` arayüzü ileride hesap eşitlemesi için).
+  - İzin gelirse: metin depoya (açık depo!) KONMAZ; ayrı özel depo/R2 planlanıp onaya sunulur, `OKUMA_ACIK` güncellenir.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

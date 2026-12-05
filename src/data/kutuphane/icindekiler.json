@@ -1,0 +1,1269 @@
+{
+  "sozler": {
+    "bolum_sayisi": 36,
+    "bolumler": [
+      {
+        "id": "birinci-soz",
+        "ad": "Birinci Söz"
+      },
+      {
+        "id": "ikinci-soz",
+        "ad": "İkinci Söz"
+      },
+      {
+        "id": "ucuncu-soz",
+        "ad": "Üçüncü Söz"
+      },
+      {
+        "id": "dorduncu-soz",
+        "ad": "Dördüncü Söz"
+      },
+      {
+        "id": "besinci-soz",
+        "ad": "Beşinci Söz"
+      },
+      {
+        "id": "altinci-soz",
+        "ad": "Altıncı Söz"
+      },
+      {
+        "id": "yedinci-soz",
+        "ad": "Yedinci Söz"
+      },
+      {
+        "id": "sekizinci-soz",
+        "ad": "Sekizinci Söz"
+      },
+      {
+        "id": "dokuzuncu-soz",
+        "ad": "Dokuzuncu Söz"
+      },
+      {
+        "id": "onuncu-soz",
+        "ad": "Onuncu Söz"
+      },
+      {
+        "id": "on-birinci-soz",
+        "ad": "On Birinci Söz"
+      },
+      {
+        "id": "on-ikinci-soz",
+        "ad": "On İkinci Söz"
+      },
+      {
+        "id": "on-ucuncu-soz",
+        "ad": "On Üçüncü Söz"
+      },
+      {
+        "id": "on-dorduncu-soz",
+        "ad": "On Dördüncü Söz"
+      },
+      {
+        "id": "on-besinci-soz",
+        "ad": "On Beşinci Söz"
+      },
+      {
+        "id": "on-altinci-soz",
+        "ad": "On Altıncı Söz"
+      },
+      {
+        "id": "on-yedinci-soz",
+        "ad": "On Yedinci Söz"
+      },
+      {
+        "id": "on-sekizinci-soz",
+        "ad": "On Sekizinci Söz"
+      },
+      {
+        "id": "on-dokuzuncu-soz",
+        "ad": "On Dokuzuncu Söz"
+      },
+      {
+        "id": "yirminci-soz",
+        "ad": "Yirminci Söz"
+      },
+      {
+        "id": "yirmi-birinci-soz",
+        "ad": "Yirmi Birinci Söz"
+      },
+      {
+        "id": "yirmi-ikinci-soz",
+        "ad": "Yirmi İkinci Söz"
+      },
+      {
+        "id": "yirmi-ucuncu-soz",
+        "ad": "Yirmi Üçüncü Söz"
+      },
+      {
+        "id": "yirmi-dorduncu-soz",
+        "ad": "Yirmi Dördüncü Söz"
+      },
+      {
+        "id": "yirmi-besinci-soz",
+        "ad": "Yirmi Beşinci Söz"
+      },
+      {
+        "id": "yirmi-altinci-soz",
+        "ad": "Yirmi Altıncı Söz"
+      },
+      {
+        "id": "yirmi-yedinci-soz",
+        "ad": "Yirmi Yedinci Söz"
+      },
+      {
+        "id": "yirmi-sekizinci-soz",
+        "ad": "Yirmi Sekizinci Söz"
+      },
+      {
+        "id": "yirmi-dokuzuncu-soz",
+        "ad": "Yirmi Dokuzuncu Söz"
+      },
+      {
+        "id": "otuzuncu-soz",
+        "ad": "Otuzuncu Söz"
+      },
+      {
+        "id": "otuz-birinci-soz",
+        "ad": "Otuz Birinci Söz"
+      },
+      {
+        "id": "otuz-ikinci-soz",
+        "ad": "Otuz İkinci Söz"
+      },
+      {
+        "id": "otuz-ucuncu-soz",
+        "ad": "Otuz Üçüncü Söz"
+      },
+      {
+        "id": "lemaat-sozler",
+        "ad": "Lemaat (Sözler)"
+      },
+      {
+        "id": "konferans-sozler",
+        "ad": "Konferans (Sözler)"
+      },
+      {
+        "id": "fihrist-sozler",
+        "ad": "Fihrist (Sözler)"
+      }
+    ]
+  },
+  "mektubat": {
+    "bolum_sayisi": 39,
+    "bolumler": [
+      {
+        "id": "birinci-mektup",
+        "ad": "Birinci Mektup"
+      },
+      {
+        "id": "ikinci-mektup",
+        "ad": "İkinci Mektup"
+      },
+      {
+        "id": "ucuncu-mektup",
+        "ad": "Üçüncü Mektup"
+      },
+      {
+        "id": "dorduncu-mektup",
+        "ad": "Dördüncü Mektup"
+      },
+      {
+        "id": "besinci-mektup",
+        "ad": "Beşinci Mektup"
+      },
+      {
+        "id": "altinci-mektup",
+        "ad": "Altıncı Mektup"
+      },
+      {
+        "id": "yedinci-mektup",
+        "ad": "Yedinci Mektup"
+      },
+      {
+        "id": "sekizinci-mektup",
+        "ad": "Sekizinci Mektup"
+      },
+      {
+        "id": "dokuzuncu-mektup",
+        "ad": "Dokuzuncu Mektup"
+      },
+      {
+        "id": "onuncu-mektup",
+        "ad": "Onuncu Mektup"
+      },
+      {
+        "id": "on-birinci-mektup",
+        "ad": "On Birinci Mektup"
+      },
+      {
+        "id": "on-ikinci-mektup",
+        "ad": "On İkinci Mektup"
+      },
+      {
+        "id": "on-ucuncu-mektup",
+        "ad": "On Üçüncü Mektup"
+      },
+      {
+        "id": "on-dorduncu-mektup",
+        "ad": "On Dördüncü Mektup"
+      },
+      {
+        "id": "on-besinci-mektup",
+        "ad": "On Beşinci Mektup"
+      },
+      {
+        "id": "on-altinci-mektup",
+        "ad": "On Altıncı Mektup"
+      },
+      {
+        "id": "on-yedinci-mektup",
+        "ad": "On Yedinci Mektup"
+      },
+      {
+        "id": "on-sekizinci-mektup",
+        "ad": "On Sekizinci Mektup"
+      },
+      {
+        "id": "on-dokuzuncu-mektup",
+        "ad": "On Dokuzuncu Mektup"
+      },
+      {
+        "id": "yirminci-mektup",
+        "ad": "Yirminci Mektup"
+      },
+      {
+        "id": "yirmi-birinci-mektup",
+        "ad": "Yirmi Birinci Mektup"
+      },
+      {
+        "id": "yirmi-ikinci-mektup",
+        "ad": "Yirmi İkinci Mektup"
+      },
+      {
+        "id": "yirmi-ucuncu-mektup",
+        "ad": "Yirmi Üçüncü Mektup"
+      },
+      {
+        "id": "yirmi-dorduncu-mektup",
+        "ad": "Yirmi Dördüncü Mektup"
+      },
+      {
+        "id": "yirmi-besinci-mektup",
+        "ad": "Yirmi Beşinci Mektup"
+      },
+      {
+        "id": "yirmi-altinci-mektup",
+        "ad": "Yirmi Altıncı Mektup"
+      },
+      {
+        "id": "yirmi-yedinci-mektup",
+        "ad": "Yirmi Yedinci Mektup"
+      },
+      {
+        "id": "yirmi-sekizinci-mektup",
+        "ad": "Yirmi Sekizinci Mektup"
+      },
+      {
+        "id": "yirmi-dokuzuncu-mektup",
+        "ad": "Yirmi Dokuzuncu Mektup"
+      },
+      {
+        "id": "otuzuncu-mektup",
+        "ad": "Otuzuncu Mektup"
+      },
+      {
+        "id": "otuz-birinci-mektup",
+        "ad": "Otuz Birinci Mektup"
+      },
+      {
+        "id": "otuz-ikinci-mektup",
+        "ad": "Otuz İkinci Mektup"
+      },
+      {
+        "id": "otuz-ucuncu-mektup",
+        "ad": "Otuz Üçüncü Mektup"
+      },
+      {
+        "id": "isarat-i-gaybiye-hakkinda-bir-takriz",
+        "ad": "İşarat-ı Gaybiye Hakkında Bir Takriz"
+      },
+      {
+        "id": "hakikat-cekirdekleri",
+        "ad": "Hakikat Çekirdekleri"
+      },
+      {
+        "id": "gonuller-fatihi-buyuk-ustada",
+        "ad": "Gönüller Fatihi Büyük Üstada"
+      },
+      {
+        "id": "fihriste-i-mektubat",
+        "ad": "Fihriste-i Mektubat"
+      },
+      {
+        "id": "hakikat-isiklari",
+        "ad": "Hakikat Işıkları"
+      },
+      {
+        "id": "dua-mektubat",
+        "ad": "Dua (Mektubat)"
+      }
+    ]
+  },
+  "lemalar": {
+    "bolum_sayisi": 36,
+    "bolumler": [
+      {
+        "id": "birinci-lema",
+        "ad": "Birinci Lem'a"
+      },
+      {
+        "id": "ikinci-lema",
+        "ad": "İkinci Lem'a"
+      },
+      {
+        "id": "ucuncu-lema",
+        "ad": "Üçüncü Lem'a"
+      },
+      {
+        "id": "dorduncu-lema",
+        "ad": "Dördüncü Lem'a"
+      },
+      {
+        "id": "besinci-lema",
+        "ad": "Beşinci Lem'a"
+      },
+      {
+        "id": "altinci-lema",
+        "ad": "Altıncı Lem'a"
+      },
+      {
+        "id": "yedinci-lema",
+        "ad": "Yedinci Lem'a"
+      },
+      {
+        "id": "sekizinci-lema",
+        "ad": "Sekizinci Lem'a"
+      },
+      {
+        "id": "dokuzuncu-lema",
+        "ad": "Dokuzuncu Lem'a"
+      },
+      {
+        "id": "onuncu-lema",
+        "ad": "Onuncu Lem'a"
+      },
+      {
+        "id": "on-birinci-lema",
+        "ad": "On Birinci Lem'a"
+      },
+      {
+        "id": "on-ikinci-lema",
+        "ad": "On İkinci Lem'a"
+      },
+      {
+        "id": "on-ucuncu-lema",
+        "ad": "On Üçüncü Lem'a"
+      },
+      {
+        "id": "on-dorduncu-lema",
+        "ad": "On Dördüncü Lem'a"
+      },
+      {
+        "id": "on-besinci-lema",
+        "ad": "On Beşinci Lem'a"
+      },
+      {
+        "id": "on-altinci-lema",
+        "ad": "On Altıncı Lem'a"
+      },
+      {
+        "id": "on-yedinci-lema",
+        "ad": "On Yedinci Lem'a"
+      },
+      {
+        "id": "on-sekizinci-lema",
+        "ad": "On Sekizinci Lem'a"
+      },
+      {
+        "id": "on-dokuzuncu-lema",
+        "ad": "On Dokuzuncu Lem'a"
+      },
+      {
+        "id": "yirminci-lema",
+        "ad": "Yirminci Lem'a"
+      },
+      {
+        "id": "yirmi-birinci-lema",
+        "ad": "Yirmi Birinci Lem'a"
+      },
+      {
+        "id": "yirmi-ikinci-lema",
+        "ad": "Yirmi İkinci Lem'a"
+      },
+      {
+        "id": "yirmi-ucuncu-lema",
+        "ad": "Yirmi Üçüncü Lem'a"
+      },
+      {
+        "id": "yirmi-dorduncu-lema",
+        "ad": "Yirmi Dördüncü Lem'a"
+      },
+      {
+        "id": "yirmi-besinci-lema",
+        "ad": "Yirmi Beşinci Lem'a"
+      },
+      {
+        "id": "yirmi-altinci-lema",
+        "ad": "Yirmi Altıncı Lem'a"
+      },
+      {
+        "id": "yirmi-yedinci-lema",
+        "ad": "Yirmi Yedinci Lem'a"
+      },
+      {
+        "id": "yirmi-sekizinci-lema",
+        "ad": "Yirmi Sekizinci Lem'a"
+      },
+      {
+        "id": "yirmi-dokuzuncu-lema",
+        "ad": "Yirmi Dokuzuncu Lem'a"
+      },
+      {
+        "id": "otuzuncu-lema",
+        "ad": "Otuzuncu Lem'a"
+      },
+      {
+        "id": "otuz-birinci-lema",
+        "ad": "Otuz Birinci Lem'a"
+      },
+      {
+        "id": "otuz-ikinci-lema",
+        "ad": "Otuz İkinci Lem'a"
+      },
+      {
+        "id": "otuz-ucuncu-lema",
+        "ad": "Otuz Üçüncü Lem'a"
+      },
+      {
+        "id": "munacat-lemalar",
+        "ad": "Münâcat (Lem'alar)"
+      },
+      {
+        "id": "fihrist-lemalar",
+        "ad": "Fihrist (Lem'alar)"
+      },
+      {
+        "id": "dua-lemalar",
+        "ad": "Dua (Lem'alar)"
+      }
+    ]
+  },
+  "sualar": {
+    "bolum_sayisi": 18,
+    "bolumler": [
+      {
+        "id": "birinci-sua",
+        "ad": "Birinci Şuâ"
+      },
+      {
+        "id": "ikinci-sua",
+        "ad": "İkinci Şuâ"
+      },
+      {
+        "id": "ucuncu-sua",
+        "ad": "Üçüncü Şuâ"
+      },
+      {
+        "id": "dorduncu-sua",
+        "ad": "Dördüncü Şuâ"
+      },
+      {
+        "id": "besinci-sua",
+        "ad": "Beşinci Şuâ"
+      },
+      {
+        "id": "altinci-sua",
+        "ad": "Altıncı Şuâ"
+      },
+      {
+        "id": "yedinci-sua",
+        "ad": "Yedinci Şuâ"
+      },
+      {
+        "id": "sekizinci-sua",
+        "ad": "Sekizinci Şuâ"
+      },
+      {
+        "id": "dokuzuncu-sua",
+        "ad": "Dokuzuncu Şuâ"
+      },
+      {
+        "id": "on-birinci-sua",
+        "ad": "On Birinci Şuâ"
+      },
+      {
+        "id": "on-ikinci-sua",
+        "ad": "On İkinci Şuâ"
+      },
+      {
+        "id": "on-ucuncu-sua",
+        "ad": "On Üçüncü Şuâ"
+      },
+      {
+        "id": "on-dorduncu-sua",
+        "ad": "On Dördüncü Şuâ"
+      },
+      {
+        "id": "on-besinci-sua",
+        "ad": "On Beşinci Şuâ"
+      },
+      {
+        "id": "yirmi-dokuzuncu-lemadan-ikinci-bab",
+        "ad": "Yirmi Dokuzuncu Lem'a'dan İkinci Bab"
+      },
+      {
+        "id": "eddai",
+        "ad": "Eddâî"
+      },
+      {
+        "id": "dua-sualar",
+        "ad": "Dua (Şuâlar)"
+      },
+      {
+        "id": "icindekiler-sualar",
+        "ad": "İçindekiler (Şuâlar)"
+      }
+    ]
+  },
+  "mesnevi-i-nuriye": {
+    "bolum_sayisi": 16,
+    "bolumler": [
+      {
+        "id": "itizar",
+        "ad": "İ'tizar"
+      },
+      {
+        "id": "mukaddime",
+        "ad": "Mukaddime"
+      },
+      {
+        "id": "lemalar-risalesi",
+        "ad": "Lem'alar Risalesi"
+      },
+      {
+        "id": "reshalar",
+        "ad": "Reşhalar"
+      },
+      {
+        "id": "lasiyyemalar",
+        "ad": "Lâsiyyemalar"
+      },
+      {
+        "id": "katre",
+        "ad": "Katre"
+      },
+      {
+        "id": "hubab",
+        "ad": "Hubab"
+      },
+      {
+        "id": "habbe",
+        "ad": "Habbe"
+      },
+      {
+        "id": "zuhre",
+        "ad": "Zühre"
+      },
+      {
+        "id": "zerre",
+        "ad": "Zerre"
+      },
+      {
+        "id": "semme-risalesi",
+        "ad": "Şemme Risalesi"
+      },
+      {
+        "id": "onuncu-risale",
+        "ad": "Onuncu Risale"
+      },
+      {
+        "id": "sule",
+        "ad": "Şule"
+      },
+      {
+        "id": "nokta",
+        "ad": "Nokta"
+      },
+      {
+        "id": "munderecat-hakkinda",
+        "ad": "Münderecat Hakkında"
+      },
+      {
+        "id": "fihrist-mesnevi",
+        "ad": "Fihrist (Mesnevî)"
+      }
+    ]
+  },
+  "isaratul-icaz": {
+    "bolum_sayisi": 27,
+    "bolumler": [
+      {
+        "id": "tenbih",
+        "ad": "Tenbih"
+      },
+      {
+        "id": "ifadetul-meram",
+        "ad": "İfadetü'l-Meram"
+      },
+      {
+        "id": "kuranin-tarifi",
+        "ad": "Kur'an'ın Tarifi"
+      },
+      {
+        "id": "fatiha-suresi",
+        "ad": "Fatiha Suresi"
+      },
+      {
+        "id": "bakara-suresi-1-2-3-ayetler",
+        "ad": "Bakara Suresi 1- 2- 3. âyetler"
+      },
+      {
+        "id": "bakara-suresi-4-5-ayetler",
+        "ad": "Bakara Suresi 4-5. âyetler"
+      },
+      {
+        "id": "bakara-suresi-6-ayet",
+        "ad": "Bakara Suresi 6. âyet"
+      },
+      {
+        "id": "bakara-suresi-7-ayet",
+        "ad": "Bakara Suresi 7. âyet"
+      },
+      {
+        "id": "bakara-suresi-8-ayet",
+        "ad": "Bakara Suresi 8. âyet"
+      },
+      {
+        "id": "bakara-suresi-9-10-ayetler",
+        "ad": "Bakara Suresi 9-10. âyetler"
+      },
+      {
+        "id": "bakara-suresi-11-12-ayetler",
+        "ad": "Bakara Suresi 11-12. âyetler"
+      },
+      {
+        "id": "bakara-suresi-13-ayet",
+        "ad": "Bakara Suresi 13. âyet"
+      },
+      {
+        "id": "bakara-suresi-14-15-ayetler",
+        "ad": "Bakara Suresi 14-15. âyetler"
+      },
+      {
+        "id": "bakara-suresi-16-ayet",
+        "ad": "Bakara Suresi 16. âyet"
+      },
+      {
+        "id": "bakara-suresi-17-18-19-20-ayetler",
+        "ad": "Bakara Suresi 17-18-19-20. âyetler"
+      },
+      {
+        "id": "bakara-suresi-21-22-ayetler",
+        "ad": "Bakara Suresi 21-22. âyetler"
+      },
+      {
+        "id": "bakara-suresi-23-24-ayetler",
+        "ad": "Bakara Suresi 23-24. âyetler"
+      },
+      {
+        "id": "bakara-suresi-25-ayet",
+        "ad": "Bakara Suresi 25. âyet"
+      },
+      {
+        "id": "bakara-suresi-26-27-ayetler",
+        "ad": "Bakara Suresi 26-27. âyetler"
+      },
+      {
+        "id": "bakara-suresi-28-ayet",
+        "ad": "Bakara Suresi 28. âyet"
+      },
+      {
+        "id": "bakara-suresi-29-ayet",
+        "ad": "Bakara Suresi 29. âyet"
+      },
+      {
+        "id": "bakara-suresi-30-ayet",
+        "ad": "Bakara Suresi 30. âyet"
+      },
+      {
+        "id": "bakara-suresi-31-32-33-ayetler",
+        "ad": "Bakara Suresi 31-32-33. âyetler"
+      },
+      {
+        "id": "ecnebi-feylesoflarin-kuran-hakkindaki-beyanatlari",
+        "ad": "Ecnebi Feylesofların Kur'an Hakkındaki Beyanatları"
+      },
+      {
+        "id": "mehmed-kayalarin-bir-mudafaasi",
+        "ad": "Mehmed Kayalar'ın Bir Müdafaası"
+      },
+      {
+        "id": "dua-isaratul-icaz",
+        "ad": "Dua (İşaratü'l-İ'caz)"
+      },
+      {
+        "id": "fihrist-isaratul-icaz",
+        "ad": "Fihrist (İşaratü'l-İ'caz)"
+      }
+    ]
+  },
+  "tarihce-i-hayat": {
+    "bolum_sayisi": 14,
+    "bolumler": [
+      {
+        "id": "on-soz",
+        "ad": "Ön söz"
+      },
+      {
+        "id": "giris",
+        "ad": "Giriş"
+      },
+      {
+        "id": "ilk-hayati",
+        "ad": "İlk Hayatı"
+      },
+      {
+        "id": "barla-hayati",
+        "ad": "Barla Hayatı"
+      },
+      {
+        "id": "eskisehir-hayati",
+        "ad": "Eskişehir Hayatı"
+      },
+      {
+        "id": "kastamonu-hayati",
+        "ad": "Kastamonu Hayatı"
+      },
+      {
+        "id": "denizli-hayati",
+        "ad": "Denizli Hayatı"
+      },
+      {
+        "id": "emirdag-hayati",
+        "ad": "Emirdağ Hayatı"
+      },
+      {
+        "id": "afyon-hayati",
+        "ad": "Afyon Hayatı"
+      },
+      {
+        "id": "isparta-hayati",
+        "ad": "Isparta Hayatı"
+      },
+      {
+        "id": "haric-memleketler",
+        "ad": "Hariç Memleketler"
+      },
+      {
+        "id": "bediuzzaman-ve-risale-i-nur",
+        "ad": "Bedîüzzaman ve Risale-i Nur"
+      },
+      {
+        "id": "dua-tarihce-i-hayati",
+        "ad": "Dua (Tarihçe-i Hayatı)"
+      },
+      {
+        "id": "icindekiler",
+        "ad": "İçindekiler"
+      }
+    ]
+  },
+  "barla-lahikasi": {
+    "bolum_sayisi": 20,
+    "bolumler": [
+      {
+        "id": "barla-lahikasi-takdim",
+        "ad": "Barla Lâhikası - Takdim"
+      },
+      {
+        "id": "barla-lahikasi-yedinci-risale",
+        "ad": "Barla Lâhikası - Yedinci Risale"
+      },
+      {
+        "id": "barla-lahikasi-s-21-39",
+        "ad": "Barla Lâhikası s.21-39"
+      },
+      {
+        "id": "barla-lahikasi-s-40-58",
+        "ad": "Barla Lâhikası s.40-58"
+      },
+      {
+        "id": "barla-lahikasi-s-59-80",
+        "ad": "Barla Lâhikası s.59-80"
+      },
+      {
+        "id": "barla-lahikasi-s-80-102",
+        "ad": "Barla Lâhikası s.80-102"
+      },
+      {
+        "id": "barla-lahikasi-s-103-121",
+        "ad": "Barla Lâhikası s.103-121"
+      },
+      {
+        "id": "barla-lahikasi-s-121-146",
+        "ad": "Barla Lâhikası s.121-146"
+      },
+      {
+        "id": "barla-lahikasi-s-146-159",
+        "ad": "Barla Lâhikası s.146-159"
+      },
+      {
+        "id": "barla-lahikasi-s-160-180",
+        "ad": "Barla Lâhikası s.160-180"
+      },
+      {
+        "id": "barla-lahikasi-s-181-201",
+        "ad": "Barla Lâhikası s.181-201"
+      },
+      {
+        "id": "barla-lahikasi-s-202-221",
+        "ad": "Barla Lâhikası s.202-221"
+      },
+      {
+        "id": "barla-lahikasi-s-221-240",
+        "ad": "Barla Lâhikası s.221-240"
+      },
+      {
+        "id": "barla-lahikasi-s-241-261",
+        "ad": "Barla Lâhikası s.241-261"
+      },
+      {
+        "id": "barla-lahikasi-s-262-280",
+        "ad": "Barla Lâhikası s.262-280"
+      },
+      {
+        "id": "barla-lahikasi-s-280-299",
+        "ad": "Barla Lâhikası s.280-299"
+      },
+      {
+        "id": "barla-lahikasi-s-300-321",
+        "ad": "Barla Lâhikası s.300-321"
+      },
+      {
+        "id": "barla-lahikasi-s-321-340",
+        "ad": "Barla Lâhikası s.321-340"
+      },
+      {
+        "id": "barla-lahikasi-s-340-362",
+        "ad": "Barla Lâhikası s.340-362"
+      },
+      {
+        "id": "barla-lahikasi-s-363-392",
+        "ad": "Barla Lâhikası s.363-392"
+      }
+    ]
+  },
+  "kastamonu-lahikasi": {
+    "bolum_sayisi": 13,
+    "bolumler": [
+      {
+        "id": "kastamonu-lahikasi-takdim",
+        "ad": "Kastamonu Lâhikası - Takdim"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-10-30",
+        "ad": "Kastamonu Lâhikası s.10-30"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-30-51",
+        "ad": "Kastamonu Lâhikası s.30-51"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-52-69",
+        "ad": "Kastamonu Lâhikası s.52-69"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-70-91",
+        "ad": "Kastamonu Lâhikası s.70-91"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-91-109",
+        "ad": "Kastamonu Lâhikası s.91-109"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-110-129",
+        "ad": "Kastamonu Lâhikası s.110-129"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-130-149",
+        "ad": "Kastamonu Lâhikası s.130-149"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-150-166-lemaattan",
+        "ad": "Kastamonu Lâhikası s.150-166 (Lemaat'tan)"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-167-189",
+        "ad": "Kastamonu Lâhikası s.167-189"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-190-210",
+        "ad": "Kastamonu Lâhikası s.190-210"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-211-230",
+        "ad": "Kastamonu Lâhikası s.211-230"
+      },
+      {
+        "id": "kastamonu-lahikasi-s-231-255",
+        "ad": "Kastamonu Lâhikası s.231-255"
+      }
+    ]
+  },
+  "emirdag-lahikasi-1": {
+    "bolum_sayisi": 15,
+    "bolumler": [
+      {
+        "id": "emirdag-lahikasi-i-takdim",
+        "ad": "Emirdağ Lâhikası - I - Takdim"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-10-31",
+        "ad": "Emirdağ Lâhikası - I s.10-31"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-31-50",
+        "ad": "Emirdağ Lâhikası - I s.31-50"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-50-69",
+        "ad": "Emirdağ Lâhikası - I s.50-69"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-70-90",
+        "ad": "Emirdağ Lâhikası - I s.70-90"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-90-110",
+        "ad": "Emirdağ Lâhikası - I s.90-110"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-110-130",
+        "ad": "Emirdağ Lâhikası - I s.110-130"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-131-150",
+        "ad": "Emirdağ Lâhikası - I s.131-150"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-150-170",
+        "ad": "Emirdağ Lâhikası - I s.150-170"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-170-190",
+        "ad": "Emirdağ Lâhikası - I s.170-190"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-190-211",
+        "ad": "Emirdağ Lâhikası - I s.190-211"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-212-230",
+        "ad": "Emirdağ Lâhikası - I s.212-230"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-230-251",
+        "ad": "Emirdağ Lâhikası - I s.230-251"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-251-270",
+        "ad": "Emirdağ Lâhikası - I s.251-270"
+      },
+      {
+        "id": "emirdag-lahikasi-i-s-271-288",
+        "ad": "Emirdağ Lâhikası - I s.271-288"
+      }
+    ]
+  },
+  "emirdag-lahikasi-2": {
+    "bolum_sayisi": 13,
+    "bolumler": [
+      {
+        "id": "emirdag-lahikasi-ii",
+        "ad": "Emirdağ Lâhikası - II"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-6-26",
+        "ad": "Emirdağ Lâhikası - II s.6-26"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-27-50",
+        "ad": "Emirdağ Lâhikası - II s.27-50"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-51-70",
+        "ad": "Emirdağ Lâhikası - II s.51-70"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-70-90",
+        "ad": "Emirdağ Lâhikası - II s.70-90"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-91-109",
+        "ad": "Emirdağ Lâhikası - II s.91-109"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-110-128",
+        "ad": "Emirdağ Lâhikası - II s.110-128"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-129-148",
+        "ad": "Emirdağ Lâhikası - II s.129-148"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-149-170",
+        "ad": "Emirdağ Lâhikası - II s.149-170"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-171-189",
+        "ad": "Emirdağ Lâhikası - II s.171-189"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-190-210",
+        "ad": "Emirdağ Lâhikası - II s.190-210"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-210-229",
+        "ad": "Emirdağ Lâhikası - II s.210-229"
+      },
+      {
+        "id": "emirdag-lahikasi-ii-s-230-247",
+        "ad": "Emirdağ Lâhikası - II s.230-247"
+      }
+    ]
+  },
+  "sikke-i-tasdik-i-gaybi": {
+    "bolum_sayisi": 8,
+    "bolumler": [
+      {
+        "id": "parlak-fikralar-ve-guzel-mektuplar-1",
+        "ad": "Parlak Fıkralar ve Güzel Mektuplar 1"
+      },
+      {
+        "id": "birinci-sua",
+        "ad": "Birinci Şuâ"
+      },
+      {
+        "id": "sekizinci-sua",
+        "ad": "Sekizinci Şuâ"
+      },
+      {
+        "id": "on-sekizinci-lema",
+        "ad": "On Sekizinci Lem'a"
+      },
+      {
+        "id": "yirmi-sekizinci-lema",
+        "ad": "Yirmi Sekizinci Lem'a"
+      },
+      {
+        "id": "sekizinci-lema",
+        "ad": "Sekizinci Lem'a"
+      },
+      {
+        "id": "parlak-fikralar-ve-guzel-mektuplar-2",
+        "ad": "Parlak Fıkralar ve Güzel Mektuplar 2"
+      },
+      {
+        "id": "dua-sikke-i-tasdik-i-gaybi",
+        "ad": "Dua (Sikke-i Tasdik-i Gaybî)"
+      }
+    ]
+  },
+  "asa-yi-musa": {
+    "bolum_sayisi": 26,
+    "bolumler": [
+      {
+        "id": "mukaddimat",
+        "ad": "Mukaddimat"
+      },
+      {
+        "id": "asa-yi-musadan-birinci-kisim",
+        "ad": "Asâ-yı Musa'dan Birinci Kısım"
+      },
+      {
+        "id": "birinci-mesele",
+        "ad": "Birinci Mesele"
+      },
+      {
+        "id": "ikinci-mesele",
+        "ad": "İkinci Mesele"
+      },
+      {
+        "id": "ucuncu-mesele",
+        "ad": "Üçüncü Mesele"
+      },
+      {
+        "id": "dorduncu-mesele",
+        "ad": "Dördüncü Mesele"
+      },
+      {
+        "id": "besinci-mesele",
+        "ad": "Beşinci Mesele"
+      },
+      {
+        "id": "altinci-mesele",
+        "ad": "Altıncı Mesele"
+      },
+      {
+        "id": "yedinci-mesele",
+        "ad": "Yedinci Mesele"
+      },
+      {
+        "id": "sekizinci-mesele",
+        "ad": "Sekizinci Mesele"
+      },
+      {
+        "id": "dokuzuncu-mesele",
+        "ad": "Dokuzuncu Mesele"
+      },
+      {
+        "id": "onuncu-mesele",
+        "ad": "Onuncu Mesele"
+      },
+      {
+        "id": "on-birinci-mesele",
+        "ad": "On Birinci Mesele"
+      },
+      {
+        "id": "asa-yi-musadan-ikinci-kisim",
+        "ad": "Asâ-yı Musa'dan İkinci Kısım"
+      },
+      {
+        "id": "birinci-huccet-i-imaniye",
+        "ad": "Birinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "ikinci-huccet-i-imaniye",
+        "ad": "İkinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "ucuncu-huccet-i-imaniye",
+        "ad": "Üçüncü Hüccet-i İmaniye"
+      },
+      {
+        "id": "dorduncu-huccet-i-imaniye",
+        "ad": "Dördüncü Hüccet-i İmaniye"
+      },
+      {
+        "id": "besinci-huccet-i-imaniye",
+        "ad": "Beşinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "altinci-huccet-i-imaniye",
+        "ad": "Altıncı Hüccet-i İmaniye"
+      },
+      {
+        "id": "yedinci-huccet-i-imaniye",
+        "ad": "Yedinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "sekizinci-huccet-i-imaniye",
+        "ad": "Sekizinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "dokuzuncu-huccet-i-imaniye",
+        "ad": "Dokuzuncu Hüccet-i İmaniye"
+      },
+      {
+        "id": "onuncu-huccet-i-imaniye",
+        "ad": "Onuncu Hüccet-i İmaniye"
+      },
+      {
+        "id": "on-birinci-huccet-i-imaniye",
+        "ad": "On Birinci Hüccet-i İmaniye"
+      },
+      {
+        "id": "fihrist-asa-yi-musa",
+        "ad": "Fihrist (Asâ-yı Musa)"
+      }
+    ]
+  },
+  "muhakemat": {
+    "bolum_sayisi": 6,
+    "bolumler": [
+      {
+        "id": "giris",
+        "ad": "Giriş"
+      },
+      {
+        "id": "birinci-makale",
+        "ad": "Birinci Makale"
+      },
+      {
+        "id": "ikinci-makale",
+        "ad": "İkinci Makale"
+      },
+      {
+        "id": "ucuncu-makale",
+        "ad": "Üçüncü Makale"
+      },
+      {
+        "id": "fihrist-muhakemat",
+        "ad": "Fihrist (Muhakemat)"
+      },
+      {
+        "id": "takriz",
+        "ad": "Takriz"
+      }
+    ]
+  },
+  "kucuk-kitaplar": {
+    "bolum_sayisi": 11,
+    "bolumler": [
+      {
+        "id": "divan-i-harb-i-orfi",
+        "ad": "Divan-ı Harb-i Örfî"
+      },
+      {
+        "id": "hutbe-i-samiye",
+        "ad": "Hutbe-i Şamiye"
+      },
+      {
+        "id": "munazarat",
+        "ad": "Münazarat"
+      },
+      {
+        "id": "sunuhat",
+        "ad": "Sünuhat"
+      },
+      {
+        "id": "tuluat",
+        "ad": "Tulûat"
+      },
+      {
+        "id": "isarat",
+        "ad": "İşarat"
+      },
+      {
+        "id": "genclik-rehberi",
+        "ad": "Gençlik Rehberi"
+      },
+      {
+        "id": "hanimlar-rehberi",
+        "ad": "Hanımlar Rehberi"
+      },
+      {
+        "id": "konferans",
+        "ad": "Konferans"
+      },
+      {
+        "id": "nur-cesmesi",
+        "ad": "Nur Çeşmesi"
+      },
+      {
+        "id": "nurun-ilk-kapisi",
+        "ad": "Nur'un İlk Kapısı"
+      }
+    ]
+  }
+}

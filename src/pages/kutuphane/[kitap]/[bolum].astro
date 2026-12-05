@@ -1,0 +1,424 @@
+---
+// Kütüphane okuma ekranı: bir kitabın bir bölümü.
+// Yalnızca yerel/önizleme derlemelerinde ve okuma verisi varken üretilir (bkz. lib/kutuphane.ts).
+import '@fontsource/amiri/arabic-400.css';
+import Temel from '../../../layouts/Temel.astro';
+import OkumaPaneli from '../../../components/kutuphane/OkumaPaneli.astro';
+import OkumaAraclari from '../../../components/kutuphane/OkumaAraclari.astro';
+import {
+  okunabilirKitaplar,
+  satirGorunumu,
+  bolumOzeti,
+  kitapAdresi,
+  bolumAdresi,
+  type Bolum,
+  type KitapVerisi,
+} from '../../../lib/kutuphane';
+
+export function getStaticPaths() {
+  return okunabilirKitaplar().flatMap((kitap) =>
+    kitap.bolumler.map((bolum, i) => ({
+      params: { kitap: kitap.id, bolum: bolum.chapter_id },
+      props: { kitap, bolum, onceki: kitap.bolumler[i - 1] ?? null, sonraki: kitap.bolumler[i + 1] ?? null },
+    })),
+  );
+}
+
+interface Props {
+  kitap: KitapVerisi;
+  bolum: Bolum;
+  onceki: Bolum | null;
+  sonraki: Bolum | null;
+}
+const { kitap, bolum, onceki, sonraki } = Astro.props;
+const adres = bolumAdresi(kitap.id, bolum.chapter_id);
+const site = Astro.site!;
+const gorulenRef = new Set<string>();
+// Kaynak dosyanın ilk satırı çoğunlukla bölümün adıdır (ör. "Onuncu Söz"). Bu satır sayfanın
+// ana başlığı (h1) olarak gösterilir; metinde ikinci kez yazılmaz. Satırın kendisi değişmez.
+const sade = (s: string) => s.replace(/[’‘']/g, "'").replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr');
+const ilkSatir = bolum.kayitlar[0]?.content[0];
+const baslikSatiri =
+  ilkSatir && !ilkSatir.arapca && sade(bolum.chapter_name).startsWith(sade(ilkSatir.metin)) ? ilkSatir : null;
+const anaBaslik = baslikSatiri?.metin.trim() ?? bolum.chapter_name;
+const kayitlar = bolum.kayitlar.map((k, i) => ({
+  ...k,
+  satirlar: (i === 0 && baslikSatiri ? k.content.slice(1) : k.content).map((s) => satirGorunumu(s, gorulenRef)),
+}));
+// Alt başlık seviyesi: h2'den başlar, en fazla h4.
+const baslikEtiketi = (seviye: number) => (`h${Math.min(seviye + 1, 4)}` as 'h2' | 'h3' | 'h4');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Kütüphane', item: new URL('/kutuphane/', site).href },
+        { '@type': 'ListItem', position: 2, name: kitap.ad, item: new URL(kitapAdresi(kitap.id), site).href },
+        { '@type': 'ListItem', position: 3, name: bolum.chapter_name, item: new URL(adres, site).href },
+      ],
+    },
+    {
+      '@type': 'Chapter',
+      name: bolum.chapter_name,
+      position: bolum.sequence_number,
+      author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' },
+      isPartOf: { '@type': 'Book', name: kitap.ad, author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' } },
+      inLanguage: 'tr',
+      url: new URL(adres, site).href,
+    },
+  ],
+};
+---
+
+<Temel baslik={`${bolum.chapter_name} — ${kitap.ad}`} aciklama={bolumOzeti(bolum)} tur="article" jsonLd={jsonLd}>
+  <div
+    class="okuyucu"
+    data-okuyucu
+    data-kitap={kitap.id}
+    data-kitap-adi={kitap.ad}
+    data-bolum={bolum.chapter_id}
+    data-bolum-adi={bolum.chapter_name}
+    data-adres={adres}
+  >
+    <script is:inline>
+      // Okuma ayarları sayfa çizilmeden uygulanır (yanıp sönmeyi önler).
+      try {
+        var a = JSON.parse(localStorage.getItem('tl-okuma-ayar-v1') || '{}');
+        var o = document.currentScript.parentElement;
+        if (a.tema && a.tema !== 'sistem') o.dataset.tema = a.tema;
+        o.style.setProperty('--okuma-boyut-adim', a.boyut || 0);
+        o.style.setProperty('--okuma-satir-adim', a.satir || 0);
+      } catch (e) {}
+    </script>
+
+    <OkumaAraclari kitap={kitap} bolumAdi={bolum.chapter_name} />
+
+    <div class="okuyucu__duzen">
+      <OkumaPaneli kitap={kitap} aktifBolum={bolum.chapter_id} />
+
+      <article class="okuma" data-pagefind-body lang="tr">
+        <nav class="kirinti" aria-label="Konum">
+          <ol>
+            <li><a href="/kutuphane/">Kütüphane</a></li>
+            <li><a href={kitapAdresi(kitap.id)}>{kitap.ad}</a></li>
+            <li aria-current="page">{bolum.chapter_name}</li>
+          </ol>
+        </nav>
+        <span hidden data-pagefind-filter="kitap">{kitap.ad}</span>
+        <span hidden data-pagefind-meta="kitap_id">{kitap.id}</span>
+        <span hidden data-pagefind-meta="bolum">{bolum.chapter_name}</span>
+
+        <header class="okuma__bas">
+          <p class="okuma__kitap">{kitap.ad}</p>
+          <h1 id={baslikSatiri ? `p-${baslikSatiri.satir}` : 'bolum-basi'} data-pagefind-meta="title">{anaBaslik}</h1>
+        </header>
+
+        <div class="kaldigin-yer" hidden data-kaldigin-yer>
+          <span>Bu bölümde kaldığınız bir yer var.</span>
+          <button type="button" class="buton" data-kaldigin-git>Kaldığım yere git</button>
+          <button type="button" class="buton buton--ikincil" data-kaldigin-kapat>Baştan oku</button>
+        </div>
+
+        {
+          kayitlar.map((k, i) => {
+            const Etiket = baslikEtiketi(k.seviye);
+            return (
+              <section class="kesim" data-kesim={k.chapter_id}>
+                {i > 0 && (
+                  <Etiket id={k.chapter_id} class={`okuma__baslik seviye-${k.seviye}`}>
+                    {k.chapter_name}
+                  </Etiket>
+                )}
+                {k.satirlar.map((s) =>
+                  s.tur === 'arapca' ? (
+                    <p id={s.id} class="arapca" lang="ar" dir="rtl" set:html={s.html} />
+                  ) : s.tur === 'ayrac' ? (
+                    <p id={s.id} class="ayrac" set:html={s.html} />
+                  ) : s.tur === 'dipnot' ? (
+                    <p id={s.id} class="dipnot" set:html={s.html} />
+                  ) : (
+                    <p id={s.id} set:html={s.html} />
+                  ),
+                )}
+              </section>
+            );
+          })
+        }
+
+        <nav class="gecis" aria-label="Bölümler arası geçiş" data-pagefind-ignore>
+          {
+            onceki ? (
+              <a class="gecis__bag gecis__bag--onceki" href={bolumAdresi(kitap.id, onceki.chapter_id)} rel="prev">
+                <small>← Önceki bölüm</small>
+                <span>{onceki.chapter_name}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            sonraki ? (
+              <a class="gecis__bag gecis__bag--sonraki" href={bolumAdresi(kitap.id, sonraki.chapter_id)} rel="next">
+                <small>Sonraki bölüm →</small>
+                <span>{sonraki.chapter_name}</span>
+              </a>
+            ) : (
+              <a class="gecis__bag gecis__bag--sonraki" href={kitapAdresi(kitap.id)}>
+                <small>Kitabın sonu</small>
+                <span>{kitap.ad} içindekiler</span>
+              </a>
+            )
+          }
+        </nav>
+
+        <p class="kaynak-notu" data-pagefind-ignore>
+          Metin: Diyanet İşleri Başkanlığı asıl nüsha metni. Kaynak dosya: <code>{bolum.source_file}</code>
+          (kaynakla satır satır doğrulandı{bolum.dogrulandi ? '' : ' — DOĞRULANAMADI'}). Paragraf numaraları kaynak
+          dosyadaki satır numaralarıdır; baskı sayfa numarası kaynakta bulunmadığı için gösterilmez.
+        </p>
+      </article>
+    </div>
+  </div>
+</Temel>
+
+<script>
+  import { okuyucuyuBaslat } from '../../../scripts/okuyucu';
+  okuyucuyuBaslat();
+</script>
+
+<style is:global>
+  /* ---- Okuma ekranı tema ve ölçüleri (yalnızca .okuyucu içinde) ---- */
+  .okuyucu {
+    --okuma-boyut: calc(1.0625rem + var(--okuma-boyut-adim, 0) * 0.0625rem);
+    --okuma-satir: calc(1.8 + var(--okuma-satir-adim, 0) * 0.15);
+  }
+  .okuyucu[data-tema='acik'] {
+    --renk-zemin: #f7f8f1;
+    --renk-yuzey: #ffffff;
+    --renk-yuzey-yesil: #f0f4ed;
+    --renk-metin: #29352f;
+    --renk-soluk: #66756b;
+    --renk-marka: #315747;
+    --renk-marka-ikincil: #557765;
+    --renk-cizgi: #dde4d9;
+    --renk-marka-uzeri: #f7f8f1;
+  }
+  .okuyucu[data-tema='sepya'] {
+    --renk-zemin: #f4ecd8;
+    --renk-yuzey: #fbf6e9;
+    --renk-yuzey-yesil: #ece2c8;
+    --renk-metin: #3b2f22;
+    --renk-soluk: #6b5a45;
+    --renk-marka: #5a4a2c;
+    --renk-marka-ikincil: #7a6640;
+    --renk-cizgi: #e0d3b4;
+    --renk-marka-uzeri: #fbf6e9;
+  }
+  .okuyucu[data-tema='koyu'] {
+    --renk-zemin: #161e1a;
+    --renk-yuzey: #1b241f;
+    --renk-yuzey-yesil: #22302a;
+    --renk-metin: #e9eee6;
+    --renk-soluk: #a9b8ad;
+    --renk-marka: #9cc3ae;
+    --renk-marka-ikincil: #b7d3c3;
+    --renk-cizgi: #2f3d35;
+    --renk-marka-uzeri: #161e1a;
+  }
+  .okuyucu {
+    background: var(--renk-zemin);
+    color: var(--renk-metin);
+    margin-inline: calc(var(--bosluk-4) * -1);
+    padding-inline: var(--bosluk-4);
+    margin-top: calc(var(--bosluk-5) * -1);
+    padding-bottom: var(--bosluk-6);
+  }
+  .okuyucu__duzen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-5);
+  }
+  @media (min-width: 64rem) {
+    .okuyucu__duzen {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+  }
+
+  .okuma {
+    max-width: 44rem;
+    width: 100%;
+    margin-inline: auto;
+    font-size: var(--okuma-boyut);
+    line-height: var(--okuma-satir);
+  }
+  .okuma p {
+    margin: 0 0 1em;
+    text-align: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 40rem) {
+    .okuma p {
+      text-align: justify;
+    }
+  }
+  .okuma__bas {
+    margin: var(--bosluk-4) 0 var(--bosluk-5);
+    text-align: center;
+  }
+  .okuma__kitap {
+    font-size: var(--boyut-0) !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--renk-soluk);
+    margin-bottom: var(--bosluk-2) !important;
+    text-align: center !important;
+  }
+  .okuma h1 {
+    font-size: calc(var(--okuma-boyut) * 1.9);
+    margin: 0;
+  }
+  .okuma__baslik {
+    font-family: var(--yazi-serif);
+    text-align: center;
+    margin: 2em 0 1em;
+    scroll-margin-top: 4.5rem;
+    line-height: 1.35;
+  }
+  .okuma h2.okuma__baslik {
+    font-size: calc(var(--okuma-boyut) * 1.45);
+  }
+  .okuma h3.okuma__baslik {
+    font-size: calc(var(--okuma-boyut) * 1.25);
+  }
+  .okuma h4.okuma__baslik {
+    font-size: calc(var(--okuma-boyut) * 1.1);
+  }
+  .okuma__baslik::after {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--renk-altin);
+    margin: 0.6em auto 0;
+  }
+  .okuma p.arapca {
+    font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', serif;
+    font-size: 1.35em;
+    line-height: 2;
+    text-align: center;
+    color: var(--renk-marka);
+  }
+  .okuma p.ayrac {
+    text-align: center;
+    letter-spacing: 0.6em;
+    color: var(--renk-soluk);
+  }
+  .okuma p.dipnot {
+    font-size: 0.88em;
+    line-height: 1.65;
+    padding-left: var(--bosluk-3);
+    border-left: 2px solid var(--renk-altin);
+    color: var(--renk-metin);
+  }
+  .okuma .dn-ref,
+  .okuma .dn-geri {
+    font-size: 0.75em;
+    vertical-align: super;
+    line-height: 0;
+    text-decoration: none;
+    padding: 0 0.1em;
+  }
+  .okuma .dn-geri {
+    vertical-align: baseline;
+    font-size: 0.9em;
+    margin-right: 0.3em;
+  }
+  .okuma [id] {
+    scroll-margin-top: 4.5rem;
+  }
+  .okuma p:target,
+  .okuma mark {
+    background: color-mix(in srgb, var(--renk-altin) 35%, transparent);
+    color: inherit;
+    border-radius: 0.15em;
+  }
+  .kirinti ol {
+    list-style: none;
+    padding: 0;
+    margin: var(--bosluk-3) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: var(--boyut-0);
+    color: var(--renk-soluk);
+  }
+  .kirinti li + li::before {
+    content: '›';
+    margin-right: 0.35rem;
+  }
+  .kaldigin-yer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bosluk-2) var(--bosluk-3);
+    padding: var(--bosluk-3);
+    background: var(--renk-yuzey-yesil);
+    border-radius: 0.5rem;
+    margin-bottom: var(--bosluk-4);
+    font-size: var(--boyut-1);
+    line-height: 1.5;
+  }
+  .kaldigin-yer[hidden] {
+    display: none;
+  }
+  .kaldigin-yer span {
+    flex: 1 1 12rem;
+  }
+  .gecis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--bosluk-3);
+    margin: var(--bosluk-6) 0 var(--bosluk-4);
+    font-size: var(--boyut-1);
+    line-height: 1.4;
+  }
+  .gecis__bag {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: var(--bosluk-3);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: 0.5rem;
+    background: var(--renk-yuzey);
+    text-decoration: none;
+    color: var(--renk-metin);
+  }
+  .gecis__bag:hover {
+    border-color: var(--renk-marka);
+  }
+  .gecis__bag small {
+    color: var(--renk-soluk);
+  }
+  .gecis__bag--sonraki {
+    text-align: right;
+    grid-column: 2;
+  }
+  .kaynak-notu {
+    font-size: var(--boyut-0) !important;
+    line-height: 1.6 !important;
+    color: var(--renk-soluk);
+    text-align: left !important;
+  }
+  @media print {
+    .okuma-araclari,
+    .okuma-paneli,
+    .gecis,
+    .kaldigin-yer {
+      display: none !important;
+    }
+  }
+</style>

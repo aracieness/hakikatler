@@ -1,0 +1,107 @@
+[
+  {
+    "id": "sozler",
+    "ad": "Sözler",
+    "klasor": "01 Sözler",
+    "grup": "ana",
+    "aciklama": "Otuz üç Söz'den oluşan; iman, ibadet ve âhiret hakikatlerini temsiller ve delillerle anlatan eser. Bu nüshada Lemaat, Konferans ve Fihrist de yer alır."
+  },
+  {
+    "id": "mektubat",
+    "ad": "Mektubat",
+    "klasor": "02 Mektubat",
+    "grup": "ana",
+    "aciklama": "Otuz üç mektuptan oluşan; talebelerin sorularına verilen cevapları, imanî meseleleri ve hizmete dair izahları içeren eser."
+  },
+  {
+    "id": "lemalar",
+    "ad": "Lem'alar",
+    "klasor": "03 Lem'alar",
+    "grup": "ana",
+    "aciklama": "Otuz üç Lem'a'dan oluşan; imanî, ahlâkî ve içtimaî meseleleri ele alan risaleler."
+  },
+  {
+    "id": "sualar",
+    "ad": "Şuâlar",
+    "klasor": "04 Şuâlar",
+    "grup": "ana",
+    "aciklama": "On beş Şuâ'dan oluşan; tevhid, iman ve âhiret meselelerini ve müdafaaları içeren risaleler."
+  },
+  {
+    "id": "mesnevi-i-nuriye",
+    "ad": "Mesnevî-i Nuriye",
+    "klasor": "06 Mesnevî-i Nuriye",
+    "grup": "ana",
+    "aciklama": "Önce Arapça kaleme alınıp sonra Türkçeye tercüme edilen; marifetullaha dair kısa risalelerden oluşan eser."
+  },
+  {
+    "id": "isaratul-icaz",
+    "ad": "İşârâtü'l-İ'câz",
+    "klasor": "07 İşaratü'l-i'caz",
+    "grup": "ana",
+    "aciklama": "Fâtiha Sûresi ile Bakara Sûresi'nin ilk âyetlerinin tefsiri; Kur'ân'ın nazmındaki i'cazı inceler."
+  },
+  {
+    "id": "tarihce-i-hayat",
+    "ad": "Tarihçe-i Hayat",
+    "klasor": "05 Tarihçe-i Hayat",
+    "grup": "ana",
+    "aciklama": "Bediüzzaman Said Nursî'nin hayatını ve Risale-i Nur hizmetini dönem dönem, mektup ve belgelerle anlatan eser."
+  },
+  {
+    "id": "barla-lahikasi",
+    "ad": "Barla Lâhikası",
+    "klasor": "09 Barla Lâhikası",
+    "grup": "ana",
+    "aciklama": "Barla döneminde Bediüzzaman ile talebeleri arasında yazılan mektuplardan oluşan eser."
+  },
+  {
+    "id": "kastamonu-lahikasi",
+    "ad": "Kastamonu Lâhikası",
+    "klasor": "10 Kastamonu Lâhikası",
+    "grup": "ana",
+    "aciklama": "Kastamonu döneminde Bediüzzaman ile talebeleri arasında yazılan mektuplardan oluşan eser."
+  },
+  {
+    "id": "emirdag-lahikasi-1",
+    "ad": "Emirdağ Lâhikası I",
+    "klasor": "11 Emirdağ Lâhikası 1",
+    "grup": "ana",
+    "aciklama": "Emirdağ döneminde yazılan mektuplardan oluşan Emirdağ Lâhikası'nın birinci cildi."
+  },
+  {
+    "id": "emirdag-lahikasi-2",
+    "ad": "Emirdağ Lâhikası II",
+    "klasor": "12 Emirdağ Lâhikası 2",
+    "grup": "ana",
+    "aciklama": "Emirdağ ve sonraki dönemde yazılan mektuplardan oluşan Emirdağ Lâhikası'nın ikinci cildi."
+  },
+  {
+    "id": "sikke-i-tasdik-i-gaybi",
+    "ad": "Sikke-i Tasdik-i Gaybî",
+    "klasor": "08 Sikke-i Tasdik-i Gaybî",
+    "grup": "diger",
+    "aciklama": "Risale-i Nur'un çeşitli kısımlarından ve mektuplardan derlenen eser."
+  },
+  {
+    "id": "asa-yi-musa",
+    "ad": "Asâ-yı Musa",
+    "klasor": "13 Asâ-yı Musa",
+    "grup": "diger",
+    "aciklama": "İman hakikatlerine dair meselelerden ve hüccet-i imaniyelerden oluşan, iki kısımlık eser."
+  },
+  {
+    "id": "muhakemat",
+    "ad": "Muhakemat",
+    "klasor": "15 Muhakemat",
+    "grup": "diger",
+    "aciklama": "Kur'ân'ı anlamada usul, belâgat ve akaide dair ilk dönem eseri; üç makaleden oluşur."
+  },
+  {
+    "id": "kucuk-kitaplar",
+    "ad": "Küçük Kitaplar",
+    "klasor": "14 Küçük Kitaplar",
+    "grup": "diger",
+    "aciklama": "Divan-ı Harb-i Örfî, Hutbe-i Şamiye, Münazarat, Sünuhat, Tulûat, İşarat, Gençlik Rehberi, Hanımlar Rehberi, Konferans, Nur Çeşmesi ve Nur'un İlk Kapısı."
+  }
+]

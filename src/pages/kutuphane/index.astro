@@ -1,0 +1,291 @@
+---
+// Kütüphane ana sayfası: Risale-i Nur Külliyatı'nın eserleri.
+// Canlı sitede yalnızca eser listesi ve izinli okuma sitelerine bağlantılar görünür (metin yok).
+// Yerelde (okuma verisi varsa) kartlar okuma ekranına bağlanır; son okunanlar ve arama görünür.
+import { getCollection } from 'astro:content';
+import Temel from '../../layouts/Temel.astro';
+import { KITAPLAR, KITAP_GRUPLARI, ICINDEKILER, OKUMA_ACIK, kitapAdresi, kitapVerisi } from '../../lib/kutuphane';
+
+const okumaSiteleri = (
+  await getCollection('siteler', (s) => s.data.durum === 'yayinda' && ['okuma-dinleme', 'yabanci-dil'].includes(s.data.kategori))
+)
+  .filter((s) => s.data.kategori === 'okuma-dinleme' || s.id === 'risaleglobal')
+  .sort((a, b) => (a.data.oncelik ?? 99) - (b.data.oncelik ?? 99) || a.data.ad.localeCompare(b.data.ad, 'tr'));
+
+// Okuma verisi bulunan kitaplar (yerel); canlıda boştur.
+const okunabilir = new Set(KITAPLAR.filter((k) => kitapVerisi(k.id)).map((k) => k.id));
+const toplamBolum = KITAPLAR.reduce((t, k) => t + (ICINDEKILER[k.id]?.bolum_sayisi ?? 0), 0);
+const alanAdi = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<Temel
+  baslik="Kütüphane"
+  aciklama="Risale-i Nur Külliyatı'nın eserleri: Sözler, Mektubat, Lem'alar, Şuâlar ve diğerleri; kısa tanıtımlar ve çevrim içi okuma bağlantıları."
+>
+  <header class="bolum-basi">
+    <p class="bolum-etiketi">Risale-i Nur Külliyatı</p>
+    <h1>Kütüphane</h1>
+    <p class="soluk">
+      Külliyat'ın {KITAPLAR.length} eseri ve {toplamBolum} bölümü. Eser listesi, Diyanet İşleri Başkanlığı'nın tashihli
+      asıl nüsha metnindeki düzene göre hazırlanmıştır.
+    </p>
+  </header>
+
+  {
+    OKUMA_ACIK ? (
+      <div class="yerel-not" role="note">
+        <strong>Yerel okuma sürümü.</strong> Okuma ekranı yalnızca bu bilgisayarda çalışır; metinlerin yayın izni alınana kadar
+        canlı sitede görünmez.
+        <a href="/kutuphane/ara/">Külliyatta ara →</a>
+      </div>
+    ) : (
+      <div class="bilgi kart-yuzey" role="note">
+        <p>
+          Tefekkür Lab'ın kendi çevrim içi okuma ekranı hazırlık aşamasındadır. O zamana kadar eserleri aşağıdaki{' '}
+          <a href="#okuma-siteleri">çevrim içi okuma sitelerinden</a> okuyabilirsiniz.
+        </p>
+      </div>
+    )
+  }
+
+  {
+    OKUMA_ACIK && (
+      <section class="son-okunanlar" aria-labelledby="son-baslik" hidden data-son-okunanlar>
+        <h2 id="son-baslik" class="bolum-etiketi">Son okuduklarınız</h2>
+        <ul class="son-liste" />
+      </section>
+    )
+  }
+
+  {
+    KITAP_GRUPLARI.map((grup) => (
+      <section class="grup" aria-labelledby={`grup-${grup.anahtar}`}>
+        <h2 id={`grup-${grup.anahtar}`} class="bolum-etiketi">
+          {grup.ad}
+        </h2>
+        <ul class="kitaplar">
+          {KITAPLAR.filter((k) => k.grup === grup.anahtar).map((k) => (
+            <li class="kitap kart-yuzey">
+              <div class="kitap__sirt" aria-hidden="true">
+                <span>{k.ad}</span>
+              </div>
+              <div class="kitap__govde">
+                <h3 class="kitap__ad">
+                  {okunabilir.has(k.id) ? <a href={kitapAdresi(k.id)}>{k.ad}</a> : k.ad}
+                </h3>
+                <p class="kitap__aciklama">{k.aciklama}</p>
+                <p class="kitap__alt">
+                  <span class="rozet">{ICINDEKILER[k.id]?.bolum_sayisi ?? 0} bölüm</span>
+                  {okunabilir.has(k.id) ? (
+                    <a class="buton" href={kitapAdresi(k.id)} data-kitap-dugme={k.id}>
+                      Okumaya başla
+                    </a>
+                  ) : (
+                    <a class="buton buton--ikincil" href="#okuma-siteleri">
+                      Çevrim içi oku
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section id="okuma-siteleri" class="okuma-siteleri zemin-adacayi" aria-labelledby="okuma-siteleri-baslik">
+    <h2 id="okuma-siteleri-baslik" class="bolum-etiketi">Çevrim içi okuma siteleri</h2>
+    <p>Külliyat'ı bugün çevrim içi okuyabileceğiniz siteler (bağlantılar yeni sekmede açılır):</p>
+    <ul class="site-listesi">
+      {
+        okumaSiteleri.map((s) => (
+          <li>
+            <a href={s.data.adres} target="_blank" rel="noopener noreferrer">
+              {s.data.ad}
+            </a>
+            <span class="soluk"> — {alanAdi(s.data.adres)}</span>
+            <p>{s.data.aciklama}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="kucuk">Daha fazla site için <a href="/medya/">Medya → Risale-i Nur ile ilgili internet siteleri</a>.</p>
+  </section>
+</Temel>
+
+{
+  OKUMA_ACIK && (
+    <script>
+      import { sonOkunanlar, ilerlemeOku } from '../../scripts/okuma-deposu';
+      const kutu = document.querySelector<HTMLElement>('[data-son-okunanlar]');
+      const liste = kutu?.querySelector('ul');
+      const son = sonOkunanlar();
+      if (kutu && liste && son.length) {
+        for (const s of son) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = s.adres;
+          a.className = 'kart-yuzey';
+          const k = document.createElement('strong');
+          k.textContent = s.kitapAdi;
+          const b = document.createElement('span');
+          b.textContent = s.bolumAdi;
+          const o = document.createElement('small');
+          o.textContent = `%${Math.round(s.oran * 100)} okundu`;
+          a.append(k, b, o);
+          li.append(a);
+          liste.append(li);
+        }
+        kutu.hidden = false;
+      }
+      // Daha önce okunan kitaplarda düğme "Devam et" olur.
+      const ilerleme = ilerlemeOku();
+      document.querySelectorAll<HTMLAnchorElement>('[data-kitap-dugme]').forEach((a) => {
+        const sonBolum = ilerleme.kitaplar[a.dataset.kitapDugme ?? ''];
+        if (sonBolum) {
+          a.href = sonBolum.adres;
+          a.textContent = 'Devam et';
+        }
+      });
+    </script>
+  )
+}
+
+<style>
+  .bolum-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-4);
+  }
+  .bolum-basi p:last-child {
+    margin: 0;
+  }
+  .bilgi,
+  .yerel-not {
+    max-width: var(--genislik-metin);
+    padding: var(--bosluk-3) var(--bosluk-4);
+    margin-bottom: var(--bosluk-5);
+  }
+  .bilgi p {
+    margin: 0;
+  }
+  .yerel-not {
+    background: var(--renk-demo-zemin);
+    color: var(--renk-demo);
+    border-radius: 0.5rem;
+    font-size: var(--boyut-1);
+  }
+  .yerel-not a {
+    color: inherit;
+    font-weight: 600;
+    margin-left: var(--bosluk-2);
+  }
+  .grup {
+    margin-bottom: var(--bosluk-6);
+  }
+  .kitaplar,
+  .son-liste,
+  .site-listesi {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .kitaplar {
+    display: grid;
+    gap: var(--bosluk-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  }
+  .kitap {
+    display: flex;
+    overflow: hidden;
+    padding: 0;
+  }
+  /* Sade tipografik kitap sırtı (kapak görseli yerine) */
+  .kitap__sirt {
+    flex: 0 0 3rem;
+    background: var(--renk-marka);
+    color: var(--renk-marka-uzeri);
+    border-right: 3px solid var(--renk-altin);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kitap__sirt span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-1);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 11rem;
+  }
+  .kitap__govde {
+    padding: var(--bosluk-3) var(--bosluk-4);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .kitap__ad {
+    font-size: var(--boyut-3);
+    margin: 0 0 var(--bosluk-2);
+  }
+  .kitap__ad a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .kitap__aciklama {
+    font-size: var(--boyut-1);
+    color: var(--renk-soluk);
+    flex: 1;
+  }
+  .kitap__alt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bosluk-2);
+    margin: 0;
+  }
+  .son-okunanlar {
+    margin-bottom: var(--bosluk-5);
+  }
+  .son-liste {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .son-liste :global(a) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: var(--bosluk-3);
+    text-decoration: none;
+    color: var(--renk-metin);
+  }
+  .son-liste :global(small) {
+    color: var(--renk-soluk);
+  }
+  .okuma-siteleri {
+    padding: var(--bosluk-5) var(--bosluk-4);
+    border-radius: 0.5rem;
+    margin-bottom: var(--bosluk-5);
+  }
+  .site-listesi {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    margin-bottom: var(--bosluk-4);
+  }
+  .site-listesi a {
+    font-weight: 600;
+  }
+  .site-listesi p {
+    margin: var(--bosluk-1) 0 0;
+    font-size: var(--boyut-1);
+  }
+  .kucuk {
+    font-size: var(--boyut-1);
+    margin: 0;
+  }
+</style>

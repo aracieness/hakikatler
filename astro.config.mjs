@@ -40,7 +40,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Önizleme derlemelerinde sitemap üretilse de robots/noindex ile kapalıdır.
-      filter: (sayfa) => !sayfa.includes('/404') && !bosBolumler.some((b) => new URL(sayfa).pathname === b),
+      filter: (sayfa) => !sayfa.includes('/404') && !sayfa.includes('/kutuphane/ara/') && !bosBolumler.some((b) => new URL(sayfa).pathname === b),
     }),
   ],
   vite: {
