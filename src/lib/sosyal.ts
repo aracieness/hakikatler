@@ -3,6 +3,9 @@
 // Pinterest ve Twitch profilleri henüz boş olduğu için eklenmedi.
 // Simge çizimleri: Simple Icons (CC0, simpleicons.org); 24x24 görüntü alanı.
 
+/** Herkese açık iletişim adresi (üst bilgide görünür, tıklayınca e-posta yazılır). */
+export const E_POSTA = 'tefekkurlab@gmail.com';
+
 export interface SosyalHesap {
   anahtar: string;
   ad: string;

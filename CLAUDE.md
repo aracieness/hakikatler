@@ -256,6 +256,9 @@ hakikatler/
   görüntüsü YOK; baş harfli rozet (`rozet` alanı). Erişilemeyen, boş veya park sayfası olan alan adları alınmadı.
   Kullanıcı kararı: Yeni Asya ile ilgili siteler (Yeni Asya, Yeni Asya Kitap, Köprü Dergisi) çıkarıldı; `konum`
   alanıyla Risale Oku en başta, Risale Haber en sonda sabit.
+- 2026-12-06: **Kesin kural (kullanıcı): FETÖ iltisaklı siteler/projeler hiçbir yere eklenmez** (site rehberi, teknoloji
+  rehberi, kütüphane bağlantıları, sosyal medya). risaleinur.com bu nedenle kullanıcı tarafından silindi — geri eklenmez.
+  Bir kaynağın durumu şüpheliyse eklemeden önce kullanıcıya sorulur.
 - 2026-12-04: **Hutbeler listesi Diyanet hutbe sayfası gibi tablo** (Tarih · Başlık · PDF · Word · Ses);
   dosyalar `public/uploads/hutbeler/` (`word_dosyasi`, `pdf_dosyasi` alanları). Birlikte hazırlanan Word hutbeler
   bu bilgisayarda ve Claude belgelerinde bulunamadı → kullanıcıdan dosyalar bekleniyor.
@@ -324,6 +327,10 @@ hakikatler/
   `src/assets/images/giris/*.svg` — **bizim çizdiğimiz sade illüstrasyonlar** (fotoğraf değil; palet renkleri; cami/kubbe yok).
   Kaydırma: parmak/ok/nokta/klavye; 7 sn'de bir kendiliğinden ilerler, fare/odakta durur, Durdur düğmesi var,
   "hareketi azalt" açıkken kendiliğinden ilerlemez. `body { overflow-x: clip }` (tam genişlik bantların taşmasına karşı).
+
+- 2026-12-11: **Üst bilgi sağı (kullanıcı kararı):** "Bize Ulaşın" ve "Giriş yap" düğmeleri kaldırıldı; yerine sosyal medya simgeleri
+  (`src/lib/sosyal.ts` → `SOSYAL`) ve tıklanınca e-posta açan **tefekkurlab@gmail.com** (`E_POSTA`). Dar ekranda markanın altına iner.
+  `/bize-ulasin/` sayfası ve altbilgideki bağlantısı duruyor; editör paneli `/admin/` adresinden açılır.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
