@@ -227,6 +227,49 @@ export function enUzunSeri(v: TakipVerisi): number {
   return enUzun;
 }
 
+export interface BuYilkiHedef {
+  tamHedef: number; // tam yılın hedefi (sayfa)
+  hedef: number; // bu yıl için hedef: hedef yıl içinde başladıysa kalan günlere oranlı
+  oranli: boolean; // hedef yıl içinde başladığı için küçültüldü mü
+  okunan: number; // bu yıl, hedefin başlangıcından bu yana okunan sayfa
+  kalan: number;
+  gunluk: number; // yıl sonuna kadar günde kaç sayfa
+  oran: number; // okunan / hedef
+}
+
+/**
+ * Bu yılın sayfa hedefi. Hedef yıl içinde başladıysa bütün yılın yükü kalan günlere bindirilmez:
+ * hedef, başlangıçtan yıl sonuna kalan gün oranında küçülür. Yıllık hedef yoksa null.
+ */
+export function buYilkiHedef(v: TakipVerisi, kitaplar: KitapTanimi[], bugun: Tarih): BuYilkiHedef | null {
+  const yh = v.profil.yillikHedef;
+  const kSayfa = kulliyatSayfasi(kitaplar);
+  if (!yh || yh <= 0 || kSayfa <= 0) return null;
+  const yil = bugun.slice(0, 4);
+  // iki gün dahil gün sayısı (yaz saati farkına karşı UTC)
+  const gunSayisi = (a: Tarih, b: Tarih) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
+  const yilBasi = `${yil}-01-01`;
+  const yilSonu = `${yil}-12-31`;
+  const b = v.profil.baslangic;
+  const oranli = Boolean(b && b > yilBasi && b <= yilSonu);
+  const ilkGun = oranli ? (b as Tarih) : yilBasi;
+  const tamHedef = Math.round(yh * kSayfa);
+  const hedef = Math.max(1, Math.round((yh * kSayfa * gunSayisi(ilkGun, yilSonu)) / gunSayisi(yilBasi, yilSonu)));
+  const okunan = canliKayitlar(v)
+    .filter((k) => k.tarih >= ilkGun && k.tarih <= bugun)
+    .reduce((t, k) => t + (k.sayfa || 0), 0);
+  const kalan = Math.max(0, hedef - okunan);
+  return {
+    tamHedef,
+    hedef,
+    oranli,
+    okunan,
+    kalan,
+    gunluk: Math.ceil(kalan / gunSayisi(bugun > ilkGun ? bugun : ilkGun, yilSonu)),
+    oran: okunan / hedef,
+  };
+}
+
 export interface Istatistik {
   bugun: number;
   hafta: number;
@@ -239,7 +282,7 @@ export interface Istatistik {
   tamamlananKulliyat: number;
   seri: number;
   enUzunSeri: number;
-  yillikOran: number | null; // bu yıl okunan sayfa / (yıllık hedef × külliyat sayfası)
+  yillikOran: number | null; // bu yılki hedefe göre (bkz. buYilkiHedef)
   omurlukOran: number | null; // tamamlanan / ömürlük toplam
 }
 
@@ -260,8 +303,6 @@ export function istatistik(v: TakipVerisi, kitaplar: KitapTanimi[], bugun: Tarih
   }
   const turlar = canliTurlar(v).length;
   const buTurBiten = kitaplar.filter((k) => v.kitaplar[k.id]?.tamamlandi).length;
-  const kSayfa = kulliyatSayfasi(kitaplar);
-  const yh = v.profil.yillikHedef;
   const oh = omurlukHedef(v, bugun);
   return {
     ...s,
@@ -270,7 +311,7 @@ export function istatistik(v: TakipVerisi, kitaplar: KitapTanimi[], bugun: Tarih
     tamamlananKulliyat: turlar,
     seri: gunlukSeri(v, bugun),
     enUzunSeri: enUzunSeri(v),
-    yillikOran: yh && yh > 0 && kSayfa > 0 ? s.yil / (yh * kSayfa) : null,
+    yillikOran: buYilkiHedef(v, kitaplar, bugun)?.oran ?? null,
     omurlukOran: oh && oh.omurlukToplam > 0 ? oh.tamamlanan / oh.omurlukToplam : null,
   };
 }

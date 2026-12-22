@@ -75,20 +75,20 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
         <input type="hidden" name="id" />
         <div class="ot-izgara">
           <label>Tarih <input type="date" name="tarih" required /></label>
+          <label>Süre (dakika) <input type="number" name="sure" min="0" inputmode="numeric" /></label>
           <label class="ot-genis">Eser
             <select name="kitap" required>
               {kitaplar.map((k) => <option value={k.id}>{k.ad}</option>)}
             </select>
           </label>
-          <label class="ot-genis">Bölüm <span class="soluk">(isteğe bağlı)</span>
+          <label class="ot-dar-tam"><span>Bölüm <span class="soluk">(isteğe bağlı)</span></span>
             <input type="text" name="bolum" list="ot-bolumler" maxlength="120" autocomplete="off" />
             <datalist id="ot-bolumler"></datalist>
           </label>
           <label>Başlangıç sayfası <input type="number" name="baslangic" min="1" inputmode="numeric" /></label>
           <label>Bitiş sayfası <input type="number" name="bitis" min="1" inputmode="numeric" /></label>
-          <label>Toplam sayfa <input type="number" name="sayfa" min="0" inputmode="numeric" required /></label>
-          <label>Süre (dakika) <input type="number" name="sure" min="0" inputmode="numeric" /></label>
-          <label class="ot-tam">Not <span class="soluk">(isteğe bağlı)</span>
+          <label class="ot-dar-tam">Toplam sayfa <input type="number" name="sayfa" min="0" inputmode="numeric" required /></label>
+          <label class="ot-tam"><span>Not <span class="soluk">(isteğe bağlı)</span></span>
             <textarea name="not" rows="2" maxlength="1000"></textarea>
           </label>
         </div>
@@ -121,7 +121,7 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
         <summary>Geçmiş bir turu elle ekle</summary>
         <form class="ot-satir-form" data-tur-formu>
           <label>Tamamlandığı tarih <input type="date" name="tarih" required /></label>
-          <label class="ot-genis">Not <span class="soluk">(isteğe bağlı)</span> <input type="text" name="not" maxlength="200" /></label>
+          <label class="ot-genis"><span>Not <span class="soluk">(isteğe bağlı)</span></span> <input type="text" name="not" maxlength="200" /></label>
           <button type="submit" class="buton">Turu ekle</button>
         </form>
       </details>
@@ -252,10 +252,15 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
     font-size: var(--boyut-1);
     font-weight: 500;
   }
-  .ot-genis, .ot-tam { grid-column: 1 / -1; }
+  /* Etiket iki satıra inse de kutular aynı hizada kalsın; tarih, liste ve sayı kutuları eş yükseklikte. */
+  .ot-izgara label { justify-content: flex-end; }
+  .ot-izgara input, .ot-izgara select { width: 100%; min-width: 0; height: 2.9rem; }
+  .ot-izgara input[type="date"] { padding-inline: 0.5rem; }
+  .ot-genis, .ot-tam, .ot-dar-tam { grid-column: 1 / -1; }
   @media (min-width: 48rem) {
     .ot-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .ot-genis { grid-column: span 2; }
+    .ot-dar-tam { grid-column: auto; }
   }
   .ot-ipucu { font-size: var(--boyut-0); margin: var(--bosluk-3) 0 0; }
   .ot-hata {
@@ -406,6 +411,11 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
     grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
     gap: var(--bosluk-3);
     margin: 0;
+  }
+  /* geniş ekranda son satırdaki kutular boşluk bırakmadan yayılır */
+  @media (min-width: 64rem) {
+    .ot-sayilar { display: flex; flex-wrap: wrap; }
+    .ot-sayilar :global(.ot-sayi) { flex: 1 1 11rem; }
   }
   .ot :global(.ot-sayi) {
     background: var(--renk-yuzey);

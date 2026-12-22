@@ -14,10 +14,10 @@ import {
   gecerliTarih,
   gunMetni,
   istatistik,
+  buYilkiHedef,
   kaldigiYeriGuncelle,
   kitapIlerlemesi,
   kitapListesi,
-  kulliyatSayfasi,
   metindenGun,
   mevcutYas,
   omurlukHedef,
@@ -130,20 +130,21 @@ export function baslat() {
     );
 
     const yil = $('[data-panel="yil"]');
-    const yh = veri.profil.yillikHedef;
-    if (yh && yh > 0) {
-      const hedefSayfa = Math.round(yh * kulliyatSayfasi(kl));
-      const son = new Date(metindenGun(g).getFullYear(), 11, 31);
-      const kalanGun = Math.round((son.getTime() - metindenGun(g).getTime()) / 864e5) + 1;
-      const kalanSayfa = Math.max(0, hedefSayfa - s.yil);
+    const yh = buYilkiHedef(veri, kl, g);
+    if (yh) {
       yil.replaceChildren(
-        p('ot-buyuk', `${sayi(s.yil)} sayfa`),
-        p('ot-kucuk', `hedef ${sayi(hedefSayfa)} sayfa (${sayi(yh)} külliyat)`),
-        ilerlemeCubugu(s.yillikOran ?? 0, 'Bu yılki hedef ilerlemesi'),
+        p('ot-buyuk', `${sayi(yh.okunan)} sayfa`),
         p(
           'ot-kucuk',
-          kalanSayfa > 0
-            ? `${yuzde(s.yillikOran ?? 0)} · yıl sonuna kadar günde ~${sayi(Math.ceil(kalanSayfa / kalanGun))} sayfa`
+          yh.oranli
+            ? `bu yıl kalan günlere düşen hedef ${sayi(yh.hedef)} sayfa (tam yıl: ${sayi(veri.profil.yillikHedef ?? 0)} külliyat)`
+            : `hedef ${sayi(yh.hedef)} sayfa (${sayi(veri.profil.yillikHedef ?? 0)} külliyat)`,
+        ),
+        ilerlemeCubugu(yh.oran, 'Bu yılki hedef ilerlemesi'),
+        p(
+          'ot-kucuk',
+          yh.kalan > 0
+            ? `${yuzde(yh.oran)} · yıl sonuna kadar günde ~${sayi(yh.gunluk)} sayfa`
             : 'Bu yılki hedefinize ulaştınız. Elhamdülillah.',
         ),
       );

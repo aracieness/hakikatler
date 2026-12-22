@@ -336,6 +336,7 @@ hakikatler/
   `bolumler.ts`; altbilgide de var). Panel (Ömürlük Hedefim, Bu Yılki Hedefim, Bugünkü Okumam, Okuma Çetelem), günlük kayıt
   (ekle/düzenle/sil), kitap bazlı takip, külliyat çetelesi (15 kitap bitince onaylı "turu çeteleye işle"; geçmiş tur elle),
   ömürlük hedef ((hedef yaş − başlangıç yaşı) × yıllık hedef; hedef yaş "varsayım"), istatistikler ve CSS çubuk grafikler.
+  Yıllık hedef yıl içinde başladıysa kalan güne oranlanır (`buYilkiHedef`), ertesi yıl tam hedefe döner.
   **Rekabet/karşılaştırma/rozet yok.** Hesaplar `src/lib/okuma-takip/hesap.ts` (saf), testler `tests/okuma-takip.test.mjs`
   (`npm test`, Node'un kendi test aracı). Sayfa betiği `src/scripts/okuma-takip.ts`; veri `depo` üzerinden (`tl-okuma-takip-v1`),
   kayıtlar `id` + `guncelleme` + `silindi` taşır, `birlestir()` eşitlemeye hazır. Yedek indir / yükle (birleştirir) / sil.

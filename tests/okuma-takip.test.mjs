@@ -6,6 +6,7 @@ import {
   bosVeri,
   omurlukHedef,
   istatistik,
+  buYilkiHedef,
   gunlukSeri,
   enUzunSeri,
   aylikGrafik,
@@ -118,6 +119,26 @@ test('istatistikler: bugün / hafta / ay / yıl / toplam / süre', () => {
   // yıllık oran: 45 / (1 × 150 sayfa)
   assert.equal(s.yillikOran, 45 / 150);
   assert.equal(s.omurlukOran, 0);
+});
+
+test('bu yılki hedef: tam yıl, yıl içinde başlama ve kenar durumlar', () => {
+  const v = bosVeri();
+  assert.equal(buYilkiHedef(v, KITAPLAR, '2026-12-22'), null);
+  // yıl başında/önceki yıl başlayan: tam hedef
+  v.profil = profil({ yillikHedef: 4, baslangic: '2025-06-01' });
+  assert.deepEqual([buYilkiHedef(v, KITAPLAR, '2026-12-22').hedef, buYilkiHedef(v, KITAPLAR, '2026-12-22').oranli], [600, false]);
+  // 22 Aralık'ta başlayan: 10/365'i; önceki kayıtlar sayılmaz
+  v.profil = profil({ yillikHedef: 4, baslangic: '2026-12-22' });
+  v.kayitlar = [kayit('2026-12-20', 500), kayit('2026-12-22', 6)];
+  const h = buYilkiHedef(v, KITAPLAR, '2026-12-22');
+  assert.deepEqual(h, { tamHedef: 600, hedef: 16, oranli: true, okunan: 6, kalan: 10, gunluk: 1, oran: 6 / 16 });
+  // gerçek külliyatta günlük yük ~65 sayfa
+  v.kayitlar = [];
+  assert.equal(buYilkiHedef(v, sayfalar.kitaplar, '2026-12-22').gunluk, 66);
+  // ertesi yıl tam hedefe döner
+  assert.equal(buYilkiHedef(v, KITAPLAR, '2027-01-01').hedef, 600);
+  // yılın son gününde sıfıra bölme yok
+  assert.equal(buYilkiHedef(v, KITAPLAR, '2026-12-31').gunluk, 16);
 });
 
 test('istatistikler: tamamlanan kitap ve külliyat', () => {
