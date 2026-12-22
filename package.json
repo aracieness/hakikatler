@@ -9,6 +9,7 @@
     "build": "astro check && astro build",
     "build:prod": "cross-env HAKIKATLER_ENV=production astro build",
     "preview": "astro preview",
+    "test": "node --test tests/",
     "astro": "astro",
     "kutuphane:aktar": "node scripts/kutuphane-aktar.mjs",
     "kutuphane:onizleme": "node scripts/kutuphane-aktar.mjs && astro build && pagefind --site dist && astro preview --port 4323"

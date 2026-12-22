@@ -1,0 +1,24 @@
+{
+  "baski": "RNK Neşriyat, Büyük Boy Eserler (2018)",
+  "kaynak": "risaleoku.com — \"Büyük Boy Eserler (2018)\" rafı, kitap kayıtlarındaki ilk ve son sayfa numaraları",
+  "kaynak_adresi": "https://risaleoku.com/",
+  "erisim_tarihi": "2026-12-11",
+  "not": "Yalnızca sayfa numaraları alındı; metin alınmadı. Sayfa sayısı = son sayfa − ilk sayfa + 1 (kapak/iç kapak sayfaları hariç). Başka baskı okuyan ziyaretçi sayıları kendisi değiştirebilir.",
+  "kitaplar": [
+    { "id": "sozler", "risaleoku": "rnk_sozler_2018", "ilk": 4, "son": 862 },
+    { "id": "mektubat", "risaleoku": "rnk_mektubat_2018", "ilk": 4, "son": 575 },
+    { "id": "lemalar", "risaleoku": "rnk_lemalar_2018", "ilk": 4, "son": 498 },
+    { "id": "sualar", "risaleoku": "rnk_sualar_2018", "ilk": 4, "son": 653 },
+    { "id": "mesnevi-i-nuriye", "risaleoku": "rnk_mesnevi_2018", "ilk": 4, "son": 271 },
+    { "id": "isaratul-icaz", "risaleoku": "rnk_isarat_2018", "ilk": 4, "son": 324 },
+    { "id": "tarihce-i-hayat", "risaleoku": "rnk_tarihce_2018", "ilk": 4, "son": 719 },
+    { "id": "barla-lahikasi", "risaleoku": "rnk_barla_2018", "ilk": 4, "son": 397 },
+    { "id": "kastamonu-lahikasi", "risaleoku": "rnk_kastamonu_2018", "ilk": 4, "son": 254 },
+    { "id": "emirdag-lahikasi-1", "risaleoku": "rnk_emirdag1_2018", "ilk": 4, "son": 302 },
+    { "id": "emirdag-lahikasi-2", "risaleoku": "rnk_emirdag2_2018", "ilk": 4, "son": 257 },
+    { "id": "sikke-i-tasdik-i-gaybi", "risaleoku": "rnk_sikke_2018", "ilk": 4, "son": 269 },
+    { "id": "asa-yi-musa", "risaleoku": "rnk_asamusa_2018", "ilk": 3, "son": 251 },
+    { "id": "muhakemat", "risaleoku": "rnk_muhakemat_2018", "ilk": 5, "son": 143 },
+    { "id": "iman-ve-kufur-muvazeneleri", "ad": "İman ve Küfür Muvazeneleri", "risaleoku": "rnk_imankufur_2018", "ilk": 4, "son": 208 }
+  ]
+}

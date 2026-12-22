@@ -1,0 +1,433 @@
+---
+// Okuma Takip: kişisel Risale-i Nur okuma muhasebesi.
+// Statik sayfa; bütün veri ziyaretçinin tarayıcısında tutulur (src/scripts/okuma-takip.ts).
+// Hesaplar: src/lib/okuma-takip/hesap.ts (testleri: tests/okuma-takip.test.mjs).
+// Sayfa sayıları: src/data/okuma-takip/sayfa-sayilari.json (RNK 2018, kaynak dosyada yazılı).
+import Temel from '../layouts/Temel.astro';
+import { OKUMA_TAKIP } from '../lib/bolumler';
+import { sabitSayfaLd } from '../lib/seo';
+import { KITAPLAR, ICINDEKILER } from '../lib/kutuphane';
+import sayfaVerisi from '../data/okuma-takip/sayfa-sayilari.json';
+
+// Takip listesi: kütüphanedeki eserler (kitaplar.json) + sayfa verisinde olan ek ciltler
+// (İman ve Küfür Muvazeneleri). "Küçük Kitaplar" tek cilt olmadığı için tura girmez.
+const adlar = new Map(KITAPLAR.map((k) => [k.id, k.ad]));
+const kitaplar = sayfaVerisi.kitaplar.map((k) => ({
+  id: k.id,
+  ad: adlar.get(k.id) ?? ('ad' in k ? k.ad : k.id),
+  ilk: k.ilk,
+  son: k.son,
+  bolumler: (ICINDEKILER[k.id]?.bolumler ?? []).map((b) => b.ad),
+}));
+const kaynak = { baski: sayfaVerisi.baski, adres: sayfaVerisi.kaynak_adresi, tarih: sayfaVerisi.erisim_tarihi };
+
+const baslik = OKUMA_TAKIP.ad;
+const aciklama = OKUMA_TAKIP.aciklama;
+const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.url.pathname });
+---
+
+<Temel baslik={baslik} aciklama={aciklama} jsonLd={jsonLd}>
+  <div class="ot" data-okuma-takip data-kitaplar={JSON.stringify(kitaplar)}>
+    <header class="ot-bas">
+      <p class="bolum-etiketi">Kişisel muhasebe</p>
+      <h1>Okuma Takip</h1>
+      <p class="ot-motto">
+        “Bir ömür, bir külliyat yolculuğu değil; ömür boyunca devam eden bir külliyat yolculuğu.”
+      </p>
+      <p class="ot-giris">
+        Burada yarış, sıralama ya da başkalarıyla karşılaştırma yoktur. Amaç; okumayı kaydetmek, istikrarı görmek ve
+        kendi okumanızın muhasebesini tutmaktır.
+      </p>
+      <p class="ot-bilgi" role="note">
+        <strong>Verileriniz yalnızca bu tarayıcıda saklanır</strong>; hiçbir yere gönderilmez. Başka cihaza taşımak veya
+        yedeklemek için <a href="#verilerim">Verilerim</a> bölümünden yedek dosyası indirebilirsiniz.
+      </p>
+      <noscript><p class="ot-bilgi">Okuma Takip için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+    </header>
+
+    <!-- Panel -->
+    <section aria-labelledby="panel-baslik" class="ot-bolum">
+      <h2 id="panel-baslik" class="gorunmez">Panel</h2>
+      <div class="ot-panel">
+        <article class="kart-yuzey ot-kart">
+          <h3>Ömürlük Hedefim</h3>
+          <div data-panel="omur"></div>
+        </article>
+        <article class="kart-yuzey ot-kart">
+          <h3>Bu Yılki Hedefim</h3>
+          <div data-panel="yil"></div>
+        </article>
+        <article class="kart-yuzey ot-kart">
+          <h3>Bugünkü Okumam</h3>
+          <div data-panel="bugun"></div>
+        </article>
+        <article class="kart-yuzey ot-kart">
+          <h3>Okuma Çetelem</h3>
+          <div data-panel="cetele"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Günlük kayıt -->
+    <section aria-labelledby="kayit-baslik" class="ot-bolum" id="gunluk">
+      <h2 id="kayit-baslik">Günlük kayıt</h2>
+      <form class="kart-yuzey ot-form" data-kayit-formu novalidate>
+        <input type="hidden" name="id" />
+        <div class="ot-izgara">
+          <label>Tarih <input type="date" name="tarih" required /></label>
+          <label class="ot-genis">Eser
+            <select name="kitap" required>
+              {kitaplar.map((k) => <option value={k.id}>{k.ad}</option>)}
+            </select>
+          </label>
+          <label class="ot-genis">Bölüm <span class="soluk">(isteğe bağlı)</span>
+            <input type="text" name="bolum" list="ot-bolumler" maxlength="120" autocomplete="off" />
+            <datalist id="ot-bolumler"></datalist>
+          </label>
+          <label>Başlangıç sayfası <input type="number" name="baslangic" min="1" inputmode="numeric" /></label>
+          <label>Bitiş sayfası <input type="number" name="bitis" min="1" inputmode="numeric" /></label>
+          <label>Toplam sayfa <input type="number" name="sayfa" min="0" inputmode="numeric" required /></label>
+          <label>Süre (dakika) <input type="number" name="sure" min="0" inputmode="numeric" /></label>
+          <label class="ot-tam">Not <span class="soluk">(isteğe bağlı)</span>
+            <textarea name="not" rows="2" maxlength="1000"></textarea>
+          </label>
+        </div>
+        <p class="ot-ipucu soluk">Başlangıç ve bitiş sayfasını yazarsanız toplam kendiliğinden hesaplanır ve kitabın kaldığınız yeri güncellenir.</p>
+        <p class="ot-hata" data-kayit-hata role="alert" hidden></p>
+        <div class="ot-dugmeler">
+          <button type="submit" class="buton" data-kayit-kaydet>Kaydı ekle</button>
+          <button type="button" class="buton buton--ikincil" data-kayit-vazgec hidden>Vazgeç</button>
+        </div>
+      </form>
+      <div class="ot-liste" data-kayit-listesi aria-live="polite"></div>
+    </section>
+
+    <!-- Kitaplar -->
+    <section aria-labelledby="kitap-baslik" class="ot-bolum" id="kitaplarim">
+      <h2 id="kitap-baslik">Kitaplarım</h2>
+      <p class="soluk">
+        Bu turdaki durumunuz. Sayfa sayıları <strong>{kaynak.baski}</strong> baskısına göredir
+        (<a href={kaynak.adres} target="_blank" rel="noopener noreferrer">risaleoku.com</a> verisi, {kaynak.tarih.split('-').reverse().join('.')}).
+        Başka baskı okuyorsanız her kitapta “Sayfa aralığı”nı değiştirebilirsiniz.
+      </p>
+      <div class="ot-kitaplar" data-kitap-listesi></div>
+    </section>
+
+    <!-- Çetele -->
+    <section aria-labelledby="cetele-baslik" class="ot-bolum" id="cetele">
+      <h2 id="cetele-baslik">Külliyat çetelesi</h2>
+      <div class="kart-yuzey ot-cetele" data-cetele></div>
+      <details class="ot-ac">
+        <summary>Geçmiş bir turu elle ekle</summary>
+        <form class="ot-satir-form" data-tur-formu>
+          <label>Tamamlandığı tarih <input type="date" name="tarih" required /></label>
+          <label class="ot-genis">Not <span class="soluk">(isteğe bağlı)</span> <input type="text" name="not" maxlength="200" /></label>
+          <button type="submit" class="buton">Turu ekle</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Ömürlük hedef -->
+    <section aria-labelledby="hedef-baslik" class="ot-bolum" id="hedef">
+      <h2 id="hedef-baslik">Ömürlük hedef</h2>
+      <p class="soluk">
+        Hedef yaş bir yaşam tahmini değildir; kendinize koyduğunuz bir varsayımdır. Ömürlük toplam,
+        (hedef yaş − hedefe başladığınız yaştaki yaşınız) × yıllık hedef olarak hesaplanır ve istediğiniz zaman değiştirilebilir.
+      </p>
+      <form class="kart-yuzey ot-form" data-hedef-formu novalidate>
+        <div class="ot-izgara">
+          <label>Yaşınız <input type="number" name="yas" min="5" max="120" inputmode="numeric" required /></label>
+          <label>Hedef yaş <input type="number" name="hedefYas" min="5" max="150" inputmode="numeric" required /></label>
+          <label>Yıllık külliyat hedefi <input type="number" name="yillikHedef" min="0.1" max="12" step="0.1" inputmode="decimal" required /></label>
+          <label>Hedefe başlama tarihi <input type="date" name="baslangic" required /></label>
+        </div>
+        <p class="ot-hata" data-hedef-hata role="alert" hidden></p>
+        <div class="ot-dugmeler"><button type="submit" class="buton">Hedefi kaydet</button></div>
+      </form>
+      <div data-hedef-sonuc></div>
+    </section>
+
+    <!-- İstatistikler -->
+    <section aria-labelledby="ist-baslik" class="ot-bolum" id="istatistikler">
+      <h2 id="ist-baslik">İstatistikler</h2>
+      <dl class="ot-sayilar" data-istatistik></dl>
+      <div class="ot-grafikler">
+        <figure class="kart-yuzey">
+          <figcaption>Son 12 ay (sayfa)</figcaption>
+          <div data-grafik="ay"></div>
+        </figure>
+        <figure class="kart-yuzey">
+          <figcaption>Yıllara göre (sayfa)</figcaption>
+          <div data-grafik="yil"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Verilerim -->
+    <section aria-labelledby="veri-baslik" class="ot-bolum" id="verilerim">
+      <h2 id="veri-baslik">Verilerim</h2>
+      <div class="kart-yuzey ot-veri">
+        <p>
+          Kayıtlarınız bu cihazdaki tarayıcının deposunda durur; tarayıcı verilerini silerseniz kaybolabilir. Ara sıra yedek
+          indirmeniz önerilir. Yedek dosyasını başka bir cihazda “Yedekten yükle” ile açarsanız kayıtlar birleştirilir.
+        </p>
+        <div class="ot-dugmeler">
+          <button type="button" class="buton" data-yedek-indir>Yedeği indir</button>
+          <label class="buton buton--ikincil ot-dosya">
+            Yedekten yükle
+            <input type="file" accept="application/json,.json" data-yedek-yukle class="gorunmez" />
+          </label>
+          <button type="button" class="buton buton--ikincil ot-tehlike" data-hepsini-sil>Tüm verilerimi sil</button>
+        </div>
+        <p class="ot-durum" data-veri-durum role="status"></p>
+      </div>
+    </section>
+  </div>
+</Temel>
+
+<script>
+  import { baslat } from '../scripts/okuma-takip';
+  baslat();
+</script>
+
+<style>
+  /* `hidden` özniteliği, display tanımlı sınıflarda da çalışsın. */
+  .ot :global([hidden]) { display: none !important; }
+  .ot {
+    max-width: var(--genislik-sayfa);
+    margin-inline: auto;
+    padding-bottom: var(--bosluk-6);
+  }
+  .ot-bas {
+    max-width: var(--genislik-metin);
+    padding-block: var(--bosluk-5) var(--bosluk-4);
+  }
+  .ot-bas h1 { margin-bottom: var(--bosluk-3); }
+  .ot-motto {
+    font-family: var(--yazi-serif);
+    font-style: italic;
+    font-size: var(--boyut-3);
+    color: var(--renk-marka);
+    border-left: 2px solid var(--renk-altin);
+    padding-left: var(--bosluk-3);
+    margin-bottom: var(--bosluk-4);
+  }
+  .ot-giris { color: var(--renk-metin); }
+  .ot-bilgi {
+    background: var(--renk-yuzey-yesil);
+    color: var(--renk-metin);
+    border-radius: var(--kose);
+    padding: var(--bosluk-3);
+    font-size: var(--boyut-1);
+  }
+  .ot-bolum { margin-top: var(--bosluk-5); scroll-margin-top: var(--bosluk-4); }
+  .ot-bolum > h2 { margin-bottom: var(--bosluk-3); }
+
+  /* panel */
+  .ot-panel {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 36rem) { .ot-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .ot-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ot-kart { padding: var(--bosluk-4); }
+  .ot-kart h3 {
+    font-size: var(--boyut-2);
+    color: var(--renk-marka);
+    margin-bottom: var(--bosluk-2);
+  }
+
+  /* formlar */
+  .ot-form { padding: var(--bosluk-4); }
+  .ot-izgara {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ot-izgara label, .ot-satir-form label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-1);
+    font-size: var(--boyut-1);
+    font-weight: 500;
+  }
+  .ot-genis, .ot-tam { grid-column: 1 / -1; }
+  @media (min-width: 48rem) {
+    .ot-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ot-genis { grid-column: span 2; }
+  }
+  .ot-ipucu { font-size: var(--boyut-0); margin: var(--bosluk-3) 0 0; }
+  .ot-hata {
+    color: var(--renk-demo);
+    background: var(--renk-demo-zemin);
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border-radius: var(--kose);
+    margin: var(--bosluk-3) 0 0;
+    font-size: var(--boyut-1);
+  }
+  .ot-dugmeler { display: flex; flex-wrap: wrap; gap: var(--bosluk-2); margin-top: var(--bosluk-3); }
+  .ot-dosya { cursor: pointer; }
+  .ot-dosya:focus-within { outline: 2px solid var(--renk-marka); outline-offset: 2px; }
+  .ot-tehlike { color: var(--renk-demo); border-color: currentColor; }
+  .ot-durum { margin: var(--bosluk-3) 0 0; font-size: var(--boyut-1); min-height: 1.5em; }
+  .ot-veri { padding: var(--bosluk-4); }
+  .ot-veri p:first-child { max-width: var(--genislik-metin); }
+  .ot-ac { margin-top: var(--bosluk-3); }
+  .ot-ac summary { cursor: pointer; color: var(--renk-marka); font-weight: 500; }
+  .ot-satir-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--bosluk-3);
+    margin-top: var(--bosluk-3);
+  }
+  .ot-satir-form .ot-genis { flex: 1 1 14rem; }
+
+  /* dinamik içerik (betikle oluşturulur) */
+  .ot :global(.ot-buyuk) {
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-4);
+    line-height: 1.15;
+    color: var(--renk-metin);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .ot :global(.ot-kucuk) { font-size: var(--boyut-1); color: var(--renk-soluk); margin: var(--bosluk-1) 0 0; }
+  .ot :global(.ot-iz) {
+    height: 0.5rem;
+    background: var(--renk-yuzey-yesil);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: var(--bosluk-2);
+  }
+  .ot :global(.ot-iz > span) { display: block; height: 100%; background: var(--renk-marka); border-radius: 999px; }
+  .ot :global(.ot-baglanti) { font-size: var(--boyut-1); }
+
+  .ot :global(.ot-kayit) {
+    display: grid;
+    gap: var(--bosluk-1) var(--bosluk-3);
+    grid-template-columns: 1fr auto;
+    padding: var(--bosluk-3) 0;
+    border-bottom: 1px solid var(--renk-cizgi);
+  }
+  .ot :global(.ot-kayit__ust) { font-weight: 600; }
+  .ot :global(.ot-kayit__alt) { font-size: var(--boyut-1); color: var(--renk-soluk); }
+  .ot :global(.ot-kayit__not) { grid-column: 1 / -1; font-size: var(--boyut-1); margin: 0; white-space: pre-line; }
+  .ot :global(.ot-kayit__islem) { display: flex; gap: var(--bosluk-2); align-items: start; }
+  .ot :global(.ot-kucuk-dugme) {
+    font: inherit;
+    font-size: var(--boyut-0);
+    background: none;
+    border: 1px solid var(--renk-cizgi);
+    color: var(--renk-marka);
+    border-radius: var(--kose);
+    padding: var(--bosluk-1) var(--bosluk-2);
+    cursor: pointer;
+    min-height: 2rem;
+  }
+  .ot :global(.ot-kucuk-dugme:hover) { border-color: var(--renk-marka-ikincil); }
+  .ot :global(.ot-kucuk-dugme--sil) { color: var(--renk-demo); }
+  .ot-liste { margin-top: var(--bosluk-3); }
+  .ot :global(.ot-bos) { color: var(--renk-soluk); font-style: italic; }
+
+  .ot-kitaplar {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .ot :global(.ot-kitap) { padding: var(--bosluk-3); }
+  .ot :global(.ot-kitap h3) { font-size: var(--boyut-2); margin: 0; }
+  .ot :global(.ot-kitap[data-bitti] h3::after) {
+    content: ' ✓';
+    color: var(--renk-marka);
+  }
+  .ot :global(.ot-kitap__alanlar) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bosluk-2);
+    margin-top: var(--bosluk-3);
+  }
+  .ot :global(.ot-kitap__alanlar label) { display: flex; flex-direction: column; gap: 2px; font-size: var(--boyut-0); font-weight: 500; }
+  .ot :global(.ot-kitap__alanlar input) { padding: var(--bosluk-1) var(--bosluk-2); width: 100%; min-width: 0; }
+  .ot :global(.ot-onay) { flex-direction: row !important; align-items: center; gap: var(--bosluk-2) !important; grid-column: 1 / -1; font-size: var(--boyut-1) !important; }
+  .ot :global(.ot-onay input) { width: 1.15rem; height: 1.15rem; }
+  .ot :global(.ot-kitap details) { margin-top: var(--bosluk-2); font-size: var(--boyut-0); }
+  .ot :global(.ot-kitap summary) { cursor: pointer; color: var(--renk-marka); }
+
+  .ot-cetele { padding: var(--bosluk-4); }
+  .ot :global(.ot-cetele__kutular) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: var(--bosluk-3) 0;
+  }
+  .ot :global(.ot-cetele__kutular li) {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1.5px solid var(--renk-marka-ikincil);
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    color: var(--renk-marka-uzeri);
+  }
+  .ot :global(.ot-cetele__kutular li[data-dolu]) { background: var(--renk-marka); border-color: var(--renk-marka); }
+  .ot :global(.ot-cetele__kutular li[data-onceki]) { background: var(--renk-marka-ikincil); border-color: var(--renk-marka-ikincil); }
+  .ot :global(.ot-tur-listesi) { list-style: none; padding: 0; margin: var(--bosluk-3) 0 0; }
+  .ot :global(.ot-tur-listesi li) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--bosluk-3);
+    padding: var(--bosluk-2) 0;
+    border-top: 1px solid var(--renk-cizgi);
+    font-size: var(--boyut-1);
+  }
+  .ot :global(.ot-tur-hazir) {
+    background: var(--renk-yuzey-yesil);
+    border-left: 3px solid var(--renk-altin);
+    padding: var(--bosluk-3);
+    margin-top: var(--bosluk-3);
+    border-radius: var(--kose);
+  }
+
+  .ot :global(.ot-hedef-sonuc) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--bosluk-3);
+    margin: var(--bosluk-3) 0 0;
+  }
+
+  .ot-sayilar, .ot :global(.ot-hedef-sonuc) { padding: 0; }
+  .ot-sayilar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--bosluk-3);
+    margin: 0;
+  }
+  .ot :global(.ot-sayi) {
+    background: var(--renk-yuzey);
+    border: 1px solid var(--renk-cizgi);
+    border-radius: var(--kose);
+    padding: var(--bosluk-3);
+    margin: 0;
+  }
+  .ot :global(.ot-sayi dt) { font-size: var(--boyut-0); color: var(--renk-soluk); }
+  .ot :global(.ot-sayi dd) {
+    margin: var(--bosluk-1) 0 0;
+    font-family: var(--yazi-serif);
+    font-size: var(--boyut-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .ot-grafikler {
+    display: grid;
+    gap: var(--bosluk-3);
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: var(--bosluk-4);
+  }
+  .ot-grafikler figure { margin: 0; padding: var(--bosluk-4); }
+  .ot-grafikler figcaption { font-weight: 600; color: var(--renk-marka); margin-bottom: var(--bosluk-3); }
+  .ot :global(.ot-grafik .cubuk-grafik li) { grid-template-columns: 4.5rem 1fr 3.5rem; }
+</style>

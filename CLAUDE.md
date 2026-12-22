@@ -332,6 +332,20 @@ hakikatler/
   (`src/lib/sosyal.ts` → `SOSYAL`) ve tıklanınca e-posta açan **tefekkurlab@gmail.com** (`E_POSTA`). Dar ekranda markanın altına iner.
   `/bize-ulasin/` sayfası ve altbilgideki bağlantısı duruyor; editör paneli `/admin/` adresinden açılır.
 
+- 2026-12-22: **Okuma Takip** (`/okuma-takip/`, kullanıcı isteği): menüde Medrese Bul'dan hemen sonra (`OKUMA_TAKIP` in
+  `bolumler.ts`; altbilgide de var). Panel (Ömürlük Hedefim, Bu Yılki Hedefim, Bugünkü Okumam, Okuma Çetelem), günlük kayıt
+  (ekle/düzenle/sil), kitap bazlı takip, külliyat çetelesi (15 kitap bitince onaylı "turu çeteleye işle"; geçmiş tur elle),
+  ömürlük hedef ((hedef yaş − başlangıç yaşı) × yıllık hedef; hedef yaş "varsayım"), istatistikler ve CSS çubuk grafikler.
+  **Rekabet/karşılaştırma/rozet yok.** Hesaplar `src/lib/okuma-takip/hesap.ts` (saf), testler `tests/okuma-takip.test.mjs`
+  (`npm test`, Node'un kendi test aracı). Sayfa betiği `src/scripts/okuma-takip.ts`; veri `depo` üzerinden (`tl-okuma-takip-v1`),
+  kayıtlar `id` + `guncelleme` + `silindi` taşır, `birlestir()` eşitlemeye hazır. Yedek indir / yükle (birleştirir) / sil.
+  **Sayfa sayıları:** `src/data/okuma-takip/sayfa-sayilari.json` = RNK Neşriyat Büyük Boy (2018), risaleoku.com katalog
+  verisindeki ilk/son sayfa (yalnız sayı, metin alınmadı; erişim 2026-12-11); toplam 5.938 sayfa; ziyaretçi kendi baskısına
+  göre değiştirebilir. Takip listesi 14 eser + İman ve Küfür Muvazeneleri (Küçük Kitaplar tek cilt olmadığı için dışarıda).
+  **Kullanıcı kararı: ziyaretçi üyeliği yapılacak** (önce Okuma Takip için). Öneri: Firebase Spark (ücretsiz, kartsız, AB
+  konumu) — `docs/okuma-takip-uyelik-plani.md`. Hesap açma, firebaseConfig'in depoya yazılması, KVKK metninin son hâli ve
+  push için kullanıcı onayı bekleniyor. Referans site okumatakip.com.tr yalnız bakılarak incelendi (`docs/okuma-takip-plan.md`).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

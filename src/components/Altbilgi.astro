@@ -1,5 +1,5 @@
 ---
-import { bolumListesi, MEDRESE_BUL } from '../lib/bolumler';
+import { bolumListesi, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
 import { t } from '../i18n/tr';
 import { SOSYAL } from '../lib/sosyal';
 const yil = new Date().getFullYear();
@@ -47,6 +47,7 @@ const yil = new Date().getFullYear();
       <ul>
         <li><a href="/kutuphane/">Kütüphane</a></li>
         <li><a href={MEDRESE_BUL.yol}>{MEDRESE_BUL.ad}</a></li>
+        <li><a href={OKUMA_TAKIP.yol}>{OKUMA_TAKIP.ad}</a></li>
         <li><a href="/bize-ulasin/">Bize Ulaşın</a></li>
         <li><a href="/hakkimizda/">{t('altbilgi.hakkimizda')}</a></li>
         <li><a href="/yayin-ilkeleri/">{t('altbilgi.ilkeler')}</a></li>

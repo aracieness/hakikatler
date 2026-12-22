@@ -3,7 +3,7 @@
 // (Haber ve Araştırma) dört bölümü toplar.
 // Mobil öncelikli: dar ekranda başlıklar yatay kaydırılır, geniş ekranda satırlara sığar.
 // Açılır panel, kaydırılan listenin DIŞINDA durur (kesilmesin diye) ve düğmenin altına hizalanır.
-import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU, MEDRESE_BUL } from '../lib/bolumler';
+import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
 import { t } from '../i18n/tr';
 import { SOSYAL, E_POSTA } from '../lib/sosyal';
 
@@ -62,6 +62,13 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
               <li>
                 <a href={MEDRESE_BUL.yol} aria-current={yol.startsWith(MEDRESE_BUL.yol) ? 'page' : undefined}>
                   {MEDRESE_BUL.ad}
+                </a>
+              </li>
+            )}
+            {b.anahtar === MEDRESE_BUL.sonra && (
+              <li>
+                <a href={OKUMA_TAKIP.yol} aria-current={yol.startsWith(OKUMA_TAKIP.yol) ? 'page' : undefined}>
+                  {OKUMA_TAKIP.ad}
                 </a>
               </li>
             )}

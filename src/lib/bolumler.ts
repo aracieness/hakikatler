@@ -37,6 +37,13 @@ export const MEDRESE_BUL = {
   sonra: 'teknoloji',
 } as const;
 
+/** Üst menüde "Medrese Bul"dan hemen sonra duran kişisel okuma takip sayfası (içerik bölümü değil). */
+export const OKUMA_TAKIP = {
+  yol: '/okuma-takip/',
+  ad: 'Okuma Takip',
+  aciklama: 'Risale-i Nur okumalarınızı kaydedin; ömürlük ve yıllık külliyat hedefinizi, çetelenizi ve istatistiklerinizi takip edin.',
+} as const;
+
 /** Üst menünün sonundaki açılır düğme. */
 export const MENU_GRUBU = { anahtar: 'haber-arastirma', ad: 'Haber ve Araştırma' } as const;
 
