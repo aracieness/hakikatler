@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-50.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Çünkü Sultan-ı kâinat birdir, her şeyin anahtarı onun yanında, her şeyin dizgini onun…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-50.pdf
 sira: 50
+konular:
+  - allahi-tanimak
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

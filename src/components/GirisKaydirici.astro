@@ -6,7 +6,7 @@
 // "Hareketi azalt" ayarı açık olan ziyaretçilerde kendiliğinden ilerleme hiç çalışmaz.
 import { getCollection } from 'astro:content';
 import { BOLUMLER, MEDRESE_BUL, MENU_GRUBU, anaMenuBolumleri, grupBolumleri } from '../lib/bolumler';
-import { YAZI_BOLUMLERI, yayindakiVecizeler, yayindakiYazilar, type YaziBolumu } from '../lib/icerik';
+import { YAZI_BOLUMLERI, doluBolumler, yayindakiVecizeler, yayindakiYazilar, type YaziBolumu } from '../lib/icerik';
 import { KITAPLAR } from '../lib/kutuphane';
 import { t } from '../i18n/tr';
 
@@ -85,6 +85,7 @@ const ICERIK: Record<string, { baslik: string; dugme: string; birim: string; gor
   },
 };
 
+const dolu = await doluBolumler(); // boş bölümlerin slaytı gösterilmez
 const slaytlar: Slayt[] = [
   {
     id: 'karsilama',
@@ -97,7 +98,7 @@ const slaytlar: Slayt[] = [
   },
 ];
 for (const b of anaMenuBolumleri()) {
-  const ic = ICERIK[b.anahtar];
+  const ic = dolu.has(b.anahtar) ? ICERIK[b.anahtar] : undefined;
   if (ic) {
     const n = sayilar[b.anahtar] ?? 0;
     slaytlar.push({
@@ -140,11 +141,13 @@ slaytlar.push(
   {
     id: MENU_GRUBU.anahtar,
     etiket: MENU_GRUBU.ad,
-    baslik: 'Haberler, akademik çalışmalar ve etkinlikler',
-    metin: 'Risale-i Nur üzerine haberler, duyurular, araştırmalar, tezler, makaleler ve sempozyumlar.',
+    baslik: dolu.has('haberler') ? 'Haberler, akademik çalışmalar ve etkinlikler' : 'Akademik çalışmalar ve etkinlikler',
+    metin: dolu.has('haberler')
+      ? 'Risale-i Nur üzerine haberler, araştırmalar, tezler, makaleler ve sempozyumlar.'
+      : 'Risale-i Nur üzerine tezler, makaleler, kitaplar ve sempozyumlar.',
     gorsel: haberArastirma,
     alt: 'Bir gazete sayfası, çizgi grafik ve büyüteç',
-    altBaglantilar: grupBolumleri().map((b) => ({ ad: b.ad, yol: `/${b.anahtar}/` })),
+    altBaglantilar: grupBolumleri().filter((b) => dolu.has(b.anahtar)).map((b) => ({ ad: b.ad, yol: `/${b.anahtar}/` })),
   },
 );
 ---

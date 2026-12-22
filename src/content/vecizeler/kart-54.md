@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-54.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İman, insanı insan eder. Belki insanı sultan eder. Öyle ise insanın vazife-i asliyesi,…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-54.pdf
 sira: 54
+konular:
+  - iman
+  - ibadet-ve-dua
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

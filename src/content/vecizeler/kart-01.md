@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-01.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bizler uzun bir seferdeyiz. Buradan kabre, kabirden haşre, haşirden ebed memleketine…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-01.pdf
 sira: 1
+konular:
+  - olum-ve-ahiret
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

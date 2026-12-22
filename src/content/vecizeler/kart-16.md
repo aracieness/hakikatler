@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-16.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Maahâzâ ebedî ömrün önündedir. O ömr-ü bâkide göreceğin rahat ve lezzet ancak bu fâni…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-16.pdf
 sira: 16
+konular:
+  - dunya-ve-omur
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

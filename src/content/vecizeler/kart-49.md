@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-49.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Kaderi tenkit eden, başını örse vurur, kırar. Rahmeti ittiham eden, rahmetten mahrum…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-49.pdf
 sira: 49
+konular:
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

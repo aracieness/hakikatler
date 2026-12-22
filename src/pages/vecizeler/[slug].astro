@@ -5,6 +5,7 @@ import Temel from '../../layouts/Temel.astro';
 import VecizeKart from '../../components/VecizeKart.astro';
 import { yayindakiVecizeler, type Vecize } from '../../lib/icerik';
 import { IZIN_ETIKETLERI, t } from '../../i18n/tr';
+import { KONULAR, konuAdresi } from '../../lib/vecize-konulari';
 import { KURULUS_ID, SITE_ID, kirintiLd, tamAdres } from '../../lib/seo';
 
 export async function getStaticPaths() {
@@ -56,6 +57,15 @@ const jsonLd = {
     <h1 class="gorunmez">Risale-i Nur'dan vecize: {data.metin}</h1>
     <p><a href="/vecizeler/" class="ust-baslik">Vecizeler</a></p>
     <VecizeKart vecize={vecize} baglantili={false} />
+    {
+      data.konular.length > 0 && (
+        <p class="etiketler konular">
+          {data.konular.map((k) => (
+            <a class="rozet" href={konuAdresi(k)}>{KONULAR[k].ad} vecizeleri</a>
+          ))}
+        </p>
+      )
+    }
     {data.aciklama && <p class="metin aciklama">{data.aciklama}</p>}
     <div class="metin"><Content /></div>
     {
@@ -83,6 +93,9 @@ const jsonLd = {
     display: flex;
     gap: var(--bosluk-2);
     flex-wrap: wrap;
+  }
+  .konular {
+    margin-top: var(--bosluk-4);
   }
   .izin {
     font-size: var(--boyut-0);

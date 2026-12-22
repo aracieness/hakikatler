@@ -18,8 +18,10 @@ const uretim = import.meta.env.HAKIKATLER_URETIM;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/simgeler/apple-180.png" />
     <meta name="generator" content={Astro.generator} />
     <Seo {...Astro.props} />
+    <slot name="head" />
   </head>
   <body>
     <a class="gorunmez atla" href="#icerik">{t('menu.atla')}</a>

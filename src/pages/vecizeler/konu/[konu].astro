@@ -1,0 +1,32 @@
+---
+// Konuya göre vecizeler (ör. /vecizeler/konu/olum-ve-ahiret/).
+import Temel from '../../../layouts/Temel.astro';
+import VecizeListesi from '../../../components/VecizeListesi.astro';
+import { yayindakiVecizeler, type Vecize } from '../../../lib/icerik';
+import { listeSayfasiLd } from '../../../lib/seo';
+import { KONU_ANAHTARLARI, KONULAR, konuAdresi, type KonuAnahtari } from '../../../lib/vecize-konulari';
+
+export async function getStaticPaths() {
+  const tumu = await yayindakiVecizeler();
+  return KONU_ANAHTARLARI.map((konu) => ({
+    params: { konu },
+    props: { konu, vecizeler: tumu.filter((v) => v.data.konular.includes(konu)) },
+  })).filter((s) => s.props.vecizeler.length > 0);
+}
+
+const { konu, vecizeler } = Astro.props as { konu: KonuAnahtari; vecizeler: Vecize[] };
+const { ad, aciklama } = KONULAR[konu];
+const baslik = `${ad} Vecizeleri`;
+const tamAciklama = `${aciklama} ${vecizeler.length} resimli vecize kartı.`;
+const jsonLd = listeSayfasiLd({
+  ad: baslik,
+  aciklama,
+  yol: konuAdresi(konu),
+  ust: [{ ad: 'Vecizeler', yol: '/vecizeler/' }],
+  ogeler: vecizeler.map((v) => ({ ad: v.data.metin, yol: `/vecizeler/${v.id}/` })),
+});
+---
+
+<Temel baslik={`${ad}: Risale-i Nur Vecizeleri`} aciklama={tamAciklama} jsonLd={jsonLd}>
+  <VecizeListesi baslik={baslik} aciklama={aciklama} vecizeler={vecizeler} konu={konu} />
+</Temel>

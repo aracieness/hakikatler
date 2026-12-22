@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-48.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “O Vâhid'dir, Ehad'dir, her şeye kādirdir. Hiçbir şey ona ağır gelmez. Bir baharı halk…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-48.pdf
 sira: 48
+konular:
+  - allahi-tanimak
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -30,6 +30,7 @@ export function listeSayfasiLd(o: {
   ad: string;
   aciklama: string;
   yol: string;
+  ust?: { ad: string; yol: string }[]; // konum zincirinde üstteki sayfalar
   ogeler: { ad: string; yol?: string; ek?: Record<string, unknown> }[];
 }) {
   return {
@@ -55,7 +56,7 @@ export function listeSayfasiLd(o: {
           })),
         },
       },
-      kirintiLd([{ ad: o.ad }]),
+      kirintiLd([...(o.ust ?? []), { ad: o.ad }]),
     ],
   };
 }

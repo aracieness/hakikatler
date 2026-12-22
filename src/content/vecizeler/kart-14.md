@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-14.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Arştan ferşe, yıldızlardan sineklere, meleklerden semeklere, seyyarattan zerrelere kadar…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-14.pdf
 sira: 14
+konular:
+  - allahi-tanimak
+  - ibadet-ve-dua
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

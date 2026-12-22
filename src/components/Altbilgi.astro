@@ -1,7 +1,9 @@
 ---
 import { bolumListesi, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
+import { doluBolumler } from '../lib/icerik';
 import { t } from '../i18n/tr';
 import { SOSYAL } from '../lib/sosyal';
+const dolu = await doluBolumler();
 const yil = new Date().getFullYear();
 ---
 
@@ -34,7 +36,7 @@ const yil = new Date().getFullYear();
       <p class="alt__baslik">Bölümler</p>
       <ul class="iki-sutun">
         {
-          bolumListesi().map((b) => (
+          bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => (
             <li>
               <a href={`/${b.anahtar}/`}>{b.ad}</a>
             </li>

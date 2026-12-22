@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-58.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bu zamanda en büyük tehlike olan zındıka ve dinsizlik ve maddiyyunluğa karşı yalnız ve…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-58.pdf
 sira: 58
+konular:
+  - kuran-ve-sunnet
+  - islamiyet-ve-hizmet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-17.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Kur'an'ın düsturları, kanunları, ezelden geldiğinden ebede gidecektir. Medeniyetin…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-17.pdf
 sira: 17
+konular:
+  - kuran-ve-sunnet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

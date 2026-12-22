@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-19.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Zaman ihtiyarlandıkça Kur'an gençleşiyor, Kabrin arkası için çalışınız, hakiki saadet ve…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-19.pdf
 sira: 19
+konular:
+  - olum-ve-ahiret
+  - kuran-ve-sunnet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-51.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Başını kaldır, kendini tanıttırmak isteyen faal ve kudretli bir zatın hârika işlerine…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-51.pdf
 sira: 51
+konular:
+  - allahi-tanimak
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

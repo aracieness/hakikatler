@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-12.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Evet kâinat, iman nuruyla matem-i umumî yeri olmaktan çıkıp mescid-i zikir ve şükür…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-12.pdf
 sira: 12
+konular:
+  - iman
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

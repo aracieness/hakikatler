@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Vecize } from '../lib/icerik';
+import WhatsappPaylas from './WhatsappPaylas.astro';
 import { t } from '../i18n/tr';
 
 interface Props {
@@ -30,15 +31,16 @@ const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.say
   <figcaption>
     {baglantili ? <a href={`/vecizeler/${vecize.id}/`}>{kaynakMetni}</a> : kaynakMetni}
   </figcaption>
-  {
-    pdf_dosyasi && (
-      <p class="vecize__indir">
+  <p class="vecize__indir">
+    <WhatsappPaylas metin={`“${metin}”\n— ${kaynakMetni}`} yol={`/vecizeler/${vecize.id}/`} kisa={baglantili} />
+    {
+      pdf_dosyasi && (
         <a class="buton buton--ikincil" href={pdf_dosyasi} download>
           PDF indir<span class="gorsel-gizli"> (kart, baskıya hazır)</span>
         </a>
-      </p>
-    )
-  }
+      )
+    }
+  </p>
 </figure>
 
 <style>
@@ -75,6 +77,9 @@ const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.say
     flex: 1;
   }
   .vecize__indir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
     margin: var(--bosluk-3) 0 0;
   }
   .gorsel-gizli {

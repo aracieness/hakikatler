@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-24.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Dünyanın lezzetini, zevkini, saadetini, rahatını isterseniz meşru dairedeki keyfe iktifa…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-24.pdf
 sira: 24
+konular:
+  - dunya-ve-omur
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

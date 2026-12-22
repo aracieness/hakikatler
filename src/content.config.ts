@@ -5,6 +5,7 @@
 import { defineCollection, reference, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { KONU_ANAHTARLARI } from './lib/vecize-konulari';
 
 const URETIM = process.env.HAKIKATLER_ENV === 'production';
 
@@ -277,6 +278,7 @@ const vecizeler = defineCollection({
       kart_alt_metin: z.string().optional(),
       pdf_dosyasi: z.string().startsWith('/uploads/', 'Dosya /uploads/ klasöründe olmalı').optional(),
       sira: z.number().int().positive().optional(), // listede gösterim sırası (küçük önce)
+      konular: z.array(z.enum(KONU_ANAHTARLARI)).default([]), // konu sayfaları (lib/vecize-konulari.ts)
       tarih: z.coerce.date(),
       etiketler: z.array(z.string()).default([]),
       durum: z.enum(DURUMLAR).default('taslak'),

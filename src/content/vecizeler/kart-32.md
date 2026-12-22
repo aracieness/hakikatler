@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-32.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “En hayırlı genç odur ki ihtiyar gibi ölümü düşünüp âhiretine çalışarak, gençlik…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-32.pdf
 sira: 32
+konular:
+  - olum-ve-ahiret
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-18.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Nefsini beğenen bedbahttır, nefsinin ayıbını gören bahtiyardır.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-18.pdf
 sira: 18
+konular:
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

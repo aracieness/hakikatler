@@ -4,6 +4,7 @@
 // Hesaplar: src/lib/okuma-takip/hesap.ts (testleri: tests/okuma-takip.test.mjs).
 // Sayfa sayıları: src/data/okuma-takip/sayfa-sayilari.json (RNK 2018, kaynak dosyada yazılı).
 import Temel from '../layouts/Temel.astro';
+import WhatsappPaylas from '../components/WhatsappPaylas.astro';
 import { OKUMA_TAKIP } from '../lib/bolumler';
 import { sabitSayfaLd } from '../lib/seo';
 import { KITAPLAR, ICINDEKILER } from '../lib/kutuphane';
@@ -27,6 +28,11 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
 ---
 
 <Temel baslik={baslik} aciklama={aciklama} jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <link rel="manifest" href="/okuma-takip.webmanifest" />
+    <meta name="theme-color" content="#315747" />
+    <meta name="apple-mobile-web-app-title" content="Okuma Takip" />
+  </Fragment>
   <div class="ot" data-okuma-takip data-kitaplar={JSON.stringify(kitaplar)}>
     <header class="ot-bas">
       <p class="bolum-etiketi">Kişisel muhasebe</p>
@@ -42,6 +48,19 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
         <strong>Verileriniz yalnızca bu tarayıcıda saklanır</strong>; hiçbir yere gönderilmez. Başka cihaza taşımak veya
         yedeklemek için <a href="#verilerim">Verilerim</a> bölümünden yedek dosyası indirebilirsiniz.
       </p>
+      <details class="ot-ac" data-uygulama>
+        <summary>Telefonunuza uygulama gibi ekleyin</summary>
+        <p class="ot-dugmeler" data-kur-alani hidden><button type="button" class="buton" data-kur>Ana ekrana ekle</button></p>
+        <ul class="ot-adimlar">
+          <li><strong>Android (Chrome):</strong> sağ üstteki ⋮ menüsünden “Ana ekrana ekle”yi seçin.</li>
+          <li>
+            <strong>iPhone (Safari):</strong> Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokunun. iPhone’da ana ekrandaki
+            uygulama ayrı bir kayıt defteri tutar; daha önce kayıt girdiyseniz önce <a href="#verilerim">yedeği indirin</a>,
+            sonra uygulamada “Yedekten yükle” deyin.
+          </li>
+        </ul>
+      </details>
+      <p class="ot-paylas"><WhatsappPaylas metin="Risale-i Nur okumalarımızı takip etmek için ücretsiz bir sayfa: Okuma Takip" yol={OKUMA_TAKIP.yol} /></p>
       <noscript><p class="ot-bilgi">Okuma Takip için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
     </header>
 
@@ -188,6 +207,23 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
 <script>
   import { baslat } from '../scripts/okuma-takip';
   baslat();
+
+  // Ana ekrana ekleme. Android/Chrome uygun gördüğünde düğme görünür; diğerlerinde yazılı adımlar kalır.
+  const kutu = document.querySelector<HTMLElement>('[data-uygulama]');
+  const alan = document.querySelector<HTMLElement>('[data-kur-alani]');
+  if (kutu && matchMedia('(display-mode: standalone)').matches) kutu.hidden = true; // zaten uygulama olarak açık
+  let istem: (Event & { prompt(): Promise<unknown> }) | null = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    istem = e as typeof istem;
+    if (alan) alan.hidden = false;
+  });
+  document.querySelector('[data-kur]')?.addEventListener('click', async () => {
+    await istem?.prompt();
+    istem = null; // istem yalnızca bir kez kullanılabilir
+    if (alan) alan.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => kutu && (kutu.hidden = true));
 </script>
 
 <style>
@@ -280,6 +316,9 @@ const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.u
   .ot-veri p:first-child { max-width: var(--genislik-metin); }
   .ot-ac { margin-top: var(--bosluk-3); }
   .ot-ac summary { cursor: pointer; color: var(--renk-marka); font-weight: 500; }
+  .ot-adimlar { margin: var(--bosluk-3) 0 0; padding-left: 1.2em; font-size: var(--boyut-1); }
+  .ot-adimlar li + li { margin-top: var(--bosluk-2); }
+  .ot-paylas { margin: var(--bosluk-3) 0 0; }
   .ot-satir-form {
     display: flex;
     flex-wrap: wrap;

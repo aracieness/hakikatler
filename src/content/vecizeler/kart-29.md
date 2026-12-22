@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-29.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Evet, hayat apartmanı yıkılıyor. Ömür tayyaresi şimşek gibi geçiyor. Zaman da sel…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-29.pdf
 sira: 29
+konular:
+  - dunya-ve-omur
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

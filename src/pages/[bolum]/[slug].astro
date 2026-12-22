@@ -5,6 +5,7 @@ import Temel from '../../layouts/Temel.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { YAZI_BOLUMLERI, yayindakiYazilar, yaziAdresi, type Yazi } from '../../lib/icerik';
 import { tarihYaz, tarihSaatYaz, isoEtkinlik } from '../../lib/tarih';
+import WhatsappPaylas from '../../components/WhatsappPaylas.astro';
 import { t, IZIN_ETIKETLERI } from '../../i18n/tr';
 
 export async function getStaticPaths() {
@@ -193,6 +194,8 @@ const jsonLd: Record<string, unknown> =
       )
     }
 
+    <p class="yazi__paylas"><WhatsappPaylas metin={yazi.collection === 'hutbeler' ? `Cuma hutbesi: ${data.baslik}` : data.baslik} yol={yaziAdresi(yazi)} /></p>
+
     <footer class="yazi__son">
       {
         data.kaynaklar.length > 0 && (
@@ -304,6 +307,9 @@ const jsonLd: Record<string, unknown> =
     overflow-wrap: anywhere;
   }
   .yazi__dosya {
+    margin-top: var(--bosluk-5);
+  }
+  .yazi__paylas {
     margin-top: var(--bosluk-5);
   }
   .yazi__son {

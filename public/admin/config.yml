@@ -240,6 +240,29 @@ collections:
         media_folder: /public/uploads/vecizeler
         public_folder: /uploads/vecizeler
         hint: Baskıya hazır kart PDF'i, en fazla 5 MB.
+      - label: Konular
+        name: konular
+        widget: select
+        multiple: true
+        required: false
+        hint: Vecize, seçilen konuların sayfasında da görünür.
+        options:
+          - label: "İman"
+            value: iman
+          - label: "Allah'ı Tanımak"
+            value: allahi-tanimak
+          - label: "Ölüm ve Âhiret"
+            value: olum-ve-ahiret
+          - label: "Dünya ve Ömür"
+            value: dunya-ve-omur
+          - label: "İbadet ve Dua"
+            value: ibadet-ve-dua
+          - label: "Kur'an ve Sünnet"
+            value: kuran-ve-sunnet
+          - label: "Ahlâk ve Nefis"
+            value: ahlak-ve-nefis
+          - label: "İslâmiyet ve Hizmet"
+            value: islamiyet-ve-hizmet
       - label: Tarih
         name: tarih
         widget: datetime

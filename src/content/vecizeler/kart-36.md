@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-36.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Elbette en bahtiyar odur ki: Dünya için âhireti unutmasın, âhiretini dünyaya feda…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-36.pdf
 sira: 36
+konular:
+  - olum-ve-ahiret
+  - dunya-ve-omur
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

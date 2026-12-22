@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-60.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bir bülbülü yaratan, bütün kuşları yaratan olabilir ve bir insanı halk eden ancak kâinatı…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-60.pdf
 sira: 60
+konular:
+  - allahi-tanimak
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

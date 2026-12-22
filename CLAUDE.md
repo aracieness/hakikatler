@@ -347,6 +347,16 @@ hakikatler/
   konumu) — `docs/okuma-takip-uyelik-plani.md`. Hesap açma, firebaseConfig'in depoya yazılması, KVKK metninin son hâli ve
   push için kullanıcı onayı bekleniyor. Referans site okumatakip.com.tr yalnız bakılarak incelendi (`docs/okuma-takip-plan.md`).
 
+- 2026-12-23: **Kullanıcı artırma turu** (kullanıcı onayı: "Evet, başla").
+  - **Günün vecizesi** (ana sayfa): bütün kartlar `<template>` içinde; tarayıcı Türkiye saatine göre günün sırasındakini gösterir.
+  - **WhatsApp'ta paylaş** (`components/WhatsappPaylas.astro`): yalın `wa.me` bağlantısı, dış betik yok. Vecize, hutbe/yazı, Okuma Takip.
+  - **Boş bölümler gizli:** `doluBolumler()` (`lib/icerik.ts`) — menü, ana sayfa, kaydırıcı, altbilgi ve Hakkımızda yalnız dolu
+    bölümleri gösterir; ilk içerik yayımlanınca bölüm kendiliğinden döner. "Yaklaşan etkinlikler" kutusu da etkinlik yoksa gizli.
+  - **Vecize konuları:** `konular` alanı + `lib/vecize-konulari.ts` (8 konu) → `/vecizeler/konu/<konu>/`. Yeni konu eklenirse
+    `public/admin/config.yml` listesi de güncellenir. Kartlarda sabır ve uhuvvet vecizesi olmadığı için bu konular açılmadı.
+  - **Okuma Takip ana ekrana eklenebilir:** `public/okuma-takip.webmanifest`, `public/simgeler/`. Çevrim dışı çalışma (service worker) yok.
+  - Bekleyen: Search Console doğrulama kodu ve Cloudflare Web Analytics kodu (kullanıcı hesap açınca; Cloudflare için CSP'ye izin eklenecek).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

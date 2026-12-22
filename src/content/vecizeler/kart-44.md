@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-44.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Lâyemut değilsin, başıboş değilsin, bir vazifen var. Gururu bırak, seni yaratanı düşün,…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-44.pdf
 sira: 44
+konular:
+  - olum-ve-ahiret
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

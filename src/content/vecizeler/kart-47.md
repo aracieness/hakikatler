@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-47.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İnsan, ipi boğazına sarılıp istediği yerde otlamak için başıboş bırakılmamıştır. Belki…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-47.pdf
 sira: 47
+konular:
+  - olum-ve-ahiret
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

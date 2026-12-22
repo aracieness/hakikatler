@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-53.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Dost istersen Allah yeter. Yârân istersen Kur'an yeter. Mal istersen kanaat yeter. Düşman…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-53.pdf
 sira: 53
+konular:
+  - ahlak-ve-nefis
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

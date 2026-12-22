@@ -1,0 +1,132 @@
+---
+// Vecizeler ana sayfası ve konu sayfalarının ortak gövdesi: başlık, konu seçimi, kartlar.
+import VecizeKart from './VecizeKart.astro';
+import Yakinda from './Yakinda.astro';
+import { yayindakiVecizeler, type Vecize } from '../lib/icerik';
+import { KONU_ANAHTARLARI, KONULAR, konuAdresi, type KonuAnahtari } from '../lib/vecize-konulari';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+  vecizeler: Vecize[];
+  konu?: KonuAnahtari;
+}
+const { baslik, aciklama, vecizeler, konu } = Astro.props;
+const tumu = await yayindakiVecizeler();
+const konular = KONU_ANAHTARLARI.map((k) => ({ k, n: tumu.filter((v) => v.data.konular.includes(k)).length })).filter((x) => x.n > 0);
+---
+
+<header class="bolum-basi">
+  <h1>{baslik}</h1>
+  <p class="soluk">{aciklama} Kartları görüntüleyebilir, baskıya hazır PDF olarak indirebilirsiniz.</p>
+</header>
+
+{
+  konular.length > 0 && (
+    <nav class="konular" aria-label="Vecize konuları">
+      <ul>
+        <li>
+          <a href="/vecizeler/" aria-current={konu ? undefined : 'page'}>Tümü ({tumu.length})</a>
+        </li>
+        {konular.map(({ k, n }) => (
+          <li>
+            <a href={konuAdresi(k)} aria-current={k === konu ? 'page' : undefined}>
+              {KONULAR[k].ad} ({n})
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+{
+  vecizeler.length === 0 ? (
+    <Yakinda />
+  ) : (
+    <div class="vecize-izgara">
+      {vecizeler.map((v) => (
+        <VecizeKart vecize={v} />
+      ))}
+    </div>
+  )
+}
+
+<script>
+  // Dar ekranda seçili konu görünür alana kaydırılır.
+  const liste = document.querySelector<HTMLElement>('.konular ul');
+  const secili = liste?.querySelector<HTMLElement>('[aria-current]');
+  if (liste && secili) liste.scrollLeft += secili.getBoundingClientRect().left - liste.getBoundingClientRect().left - 16;
+</script>
+
+<style>
+  .bolum-basi {
+    max-width: var(--genislik-metin);
+    margin-bottom: var(--bosluk-4);
+    padding-bottom: var(--bosluk-4);
+    border-bottom: 1px solid var(--renk-cizgi);
+    position: relative;
+  }
+  .bolum-basi::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 3rem;
+    height: 2px;
+    background: var(--renk-altin);
+  }
+  .bolum-basi p {
+    margin: 0;
+  }
+  .konular {
+    margin-bottom: var(--bosluk-5);
+  }
+  .konular ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk-2);
+  }
+  /* Telefonda tek satır, yana kaydırılır; kartlar aşağı itilmesin. */
+  @media (max-width: 47.99rem) {
+    .konular ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: 3px;
+      mask-image: linear-gradient(to right, #000 88%, transparent);
+    }
+    .konular li {
+      flex: 0 0 auto;
+    }
+  }
+  .konular a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--renk-cizgi);
+    border-radius: 999px;
+    background: var(--renk-yuzey);
+    color: var(--renk-marka);
+    font-size: var(--boyut-1);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .konular a:hover {
+    border-color: var(--renk-marka);
+  }
+  .konular a[aria-current='page'] {
+    background: var(--renk-marka);
+    border-color: var(--renk-marka);
+    color: var(--renk-marka-uzeri);
+  }
+  .vecize-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--bosluk-4);
+  }
+</style>

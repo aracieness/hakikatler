@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-09.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Cesed-i insan havaya, suya, gıdaya muhtaç olduğu gibi ruh-u insan da namaza muhtaç” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-09.pdf
 sira: 9
+konular:
+  - ibadet-ve-dua
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

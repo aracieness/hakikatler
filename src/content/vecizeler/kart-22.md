@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-22.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Elbette yer altına girmiş bir çekirdeğin hava âleminde bir ağaç olması gibi; yer altına…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-22.pdf
 sira: 22
+konular:
+  - olum-ve-ahiret
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-38.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bir adamın imanını kurtarmak, on adamı veli yapmaktan daha sevaplı bir hizmettir.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-38.pdf
 sira: 38
+konular:
+  - iman
+  - islamiyet-ve-hizmet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

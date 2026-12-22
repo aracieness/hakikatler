@@ -4,7 +4,7 @@ import Kart from '../components/Kart.astro';
 import VecizeKart from '../components/VecizeKart.astro';
 import GirisKaydirici from '../components/GirisKaydirici.astro';
 import { bolumListesi } from '../lib/bolumler';
-import { tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
+import { doluBolumler, tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
 import { t } from '../i18n/tr';
 import { KURULUS_ID, SITE_ID, SOSYAL_HESAPLAR } from '../lib/seo';
 
@@ -18,7 +18,9 @@ const yaklasanEtkinlikler = (await yayindakiYazilar('etkinlikler'))
   .sort((a, b) => a.data.baslangic.valueOf() - b.data.baslangic.valueOf())
   .slice(0, 3);
 
-const [gununVecizesi] = await yayindakiVecizeler();
+// Günün vecizesi: hepsi <template> içinde durur (görselleri yüklenmez); tarayıcı bugünün sırasındakini gösterir.
+const vecizeler = await yayindakiVecizeler();
+const dolu = await doluBolumler();
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -63,27 +65,42 @@ const jsonLd = {
 
     <aside class="vitrin__yan" aria-label="Öne çıkanlar">
       {
-        gununVecizesi && (
+        vecizeler.length > 0 && (
           <section>
-            <h2 class="bolum-etiketi">Vecize</h2>
-            <VecizeKart vecize={gununVecizesi} />
+            <h2 class="bolum-etiketi">Günün vecizesi</h2>
+            <div data-gunun-vecizesi>
+              <noscript><VecizeKart vecize={vecizeler[0]} /></noscript>
+              {vecizeler.map((v) => (
+                <template><VecizeKart vecize={v} /></template>
+              ))}
+            </div>
+            <script is:inline>
+              // Türkiye saatiyle (UTC+3) her gece yarısı sıradaki vecizeye geçer; herkes aynı gün aynı vecizeyi görür.
+              (() => {
+                const kutu = document.querySelector('[data-gunun-vecizesi]');
+                const liste = kutu.querySelectorAll('template');
+                const gun = Math.floor((Date.now() + 3 * 36e5) / 864e5);
+                kutu.replaceChildren(liste[gun % liste.length].content);
+              })();
+            </script>
+            <p class="tumu"><a href="/vecizeler/">Tüm vecizeler →</a></p>
           </section>
         )
       }
 
-      <section>
-        <h2 class="bolum-etiketi">Yaklaşan etkinlikler</h2>
-        <div class="etkinlik-listesi">
-          {
-            yaklasanEtkinlikler.length === 0 ? (
-              <p class="soluk">Yaklaşan etkinlik yok.</p>
-            ) : (
-              yaklasanEtkinlikler.map((e) => <Kart yazi={e} bolumuGoster={false} />)
-            )
-          }
-        </div>
-        <p class="tumu"><a href="/etkinlikler/">{t('liste.tumu')} →</a></p>
-      </section>
+      {
+        yaklasanEtkinlikler.length > 0 && (
+          <section>
+            <h2 class="bolum-etiketi">Yaklaşan etkinlikler</h2>
+            <div class="etkinlik-listesi">
+              {yaklasanEtkinlikler.map((e) => (
+                <Kart yazi={e} bolumuGoster={false} />
+              ))}
+            </div>
+            <p class="tumu"><a href="/etkinlikler/">{t('liste.tumu')} →</a></p>
+          </section>
+        )
+      }
     </aside>
   </div>
 
@@ -91,7 +108,7 @@ const jsonLd = {
     <h2 id="bolumler-baslik" class="bolum-etiketi">{t('menu.bolumler')}</h2>
     <ul>
       {
-        bolumListesi().map((b) => (
+        bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => (
           <li>
             <a href={`/${b.anahtar}/`} class="kart-yuzey">
               <strong>{b.ad}</strong>

@@ -1,0 +1,17 @@
+{
+  "id": "/okuma-takip/",
+  "name": "Okuma Takip — Tefekkür Lab",
+  "short_name": "Okuma Takip",
+  "description": "Risale-i Nur okumalarınızı kaydedin; hedefinizi ve çetelenizi takip edin.",
+  "lang": "tr",
+  "start_url": "/okuma-takip/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F1",
+  "theme_color": "#315747",
+  "icons": [
+    { "src": "/simgeler/simge-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/simgeler/simge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/simgeler/simge-maskeli-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

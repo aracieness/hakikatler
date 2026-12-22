@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-37.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Hakiki bir Müslüman, samimi bir mü'min hiçbir zaman anarşiye ve bozgunculuğa taraftar…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-37.pdf
 sira: 37
+konular:
+  - ahlak-ve-nefis
+  - islamiyet-ve-hizmet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

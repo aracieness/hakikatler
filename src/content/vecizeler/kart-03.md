@@ -6,6 +6,9 @@ kart_gorseli: ../../assets/images/vecizeler/kart-03.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Onu tanıyan ve itaat eden zindanda dahi olsa bahtiyardır.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-03.pdf
 sira: 3
+konular:
+  - iman
+  - allahi-tanimak
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

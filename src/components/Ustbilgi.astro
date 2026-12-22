@@ -4,12 +4,14 @@
 // Mobil öncelikli: dar ekranda başlıklar yatay kaydırılır, geniş ekranda satırlara sığar.
 // Açılır panel, kaydırılan listenin DIŞINDA durur (kesilmesin diye) ve düğmenin altına hizalanır.
 import { anaMenuBolumleri, grupBolumleri, MENU_GRUBU, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
+import { doluBolumler } from '../lib/icerik';
 import { t } from '../i18n/tr';
 import { SOSYAL, E_POSTA } from '../lib/sosyal';
 
 const yol = Astro.url.pathname;
 const aktif = (anahtar: string) => yol.startsWith(`/${anahtar}/`);
-const grup = grupBolumleri();
+const dolu = await doluBolumler(); // boş bölümler menüde görünmez
+const grup = grupBolumleri().filter((b) => dolu.has(b.anahtar));
 const grupAktif = grup.some((b) => aktif(b.anahtar));
 ---
 
@@ -51,7 +53,7 @@ const grupAktif = grup.some((b) => aktif(b.anahtar));
   <nav class="bolum-menu" aria-label={t('menu.bolumler')}>
     <ul class="kap">
       {
-        anaMenuBolumleri().map((b) => (
+        anaMenuBolumleri().filter((b) => dolu.has(b.anahtar)).map((b) => (
           <>
             <li>
               <a href={`/${b.anahtar}/`} aria-current={aktif(b.anahtar) ? 'page' : undefined}>

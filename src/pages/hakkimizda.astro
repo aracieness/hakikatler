@@ -2,6 +2,8 @@
 // NOT: İlk taslak metin. Proje sahibi tarafından gözden geçirilecek.
 import Sayfa from '../layouts/Sayfa.astro';
 import { bolumListesi } from '../lib/bolumler';
+import { doluBolumler } from '../lib/icerik';
+const dolu = await doluBolumler();
 ---
 
 <Sayfa
@@ -15,7 +17,7 @@ import { bolumListesi } from '../lib/bolumler';
   </p>
   <p>Platformda şu türde içerikler yer alır:</p>
   <ul>
-    {bolumListesi().map((b) => <li><a href={`/${b.anahtar}/`}>{b.ad}</a> — {b.aciklama}</li>)}
+    {bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => <li><a href={`/${b.anahtar}/`}>{b.ad}</a> — {b.aciklama}</li>)}
   </ul>
   <p>
     Tüm içerikler <a href="/yayin-ilkeleri/">yayın ilkelerimize</a> uygun olarak, kaynağı gösterilerek ve yayın hakkı

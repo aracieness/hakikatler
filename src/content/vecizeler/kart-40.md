@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-40.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İslâmiyet güneş gibidir, üflemekle sönmez. Gündüz gibidir, göz yummakla gece olmaz.…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-40.pdf
 sira: 40
+konular:
+  - islamiyet-ve-hizmet
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

@@ -6,6 +6,8 @@ kart_gorseli: ../../assets/images/vecizeler/kart-31.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Madem iman gibi hadsiz derecede kıymettar bir nimet bizde vardır; ihtiyarlık da hoştur,…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-31.pdf
 sira: 31
+konular:
+  - iman
 tarih: 2026-12-04
 durum: yayinda
 izin_durumu: alinti-kisa

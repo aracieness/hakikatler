@@ -42,5 +42,25 @@ export async function tumYazilar(): Promise<Yazi[]> {
   return parcalar.flat().sort((a, b) => b.data.tarih.valueOf() - a.data.tarih.valueOf());
 }
 
+/**
+ * İçinde yayında en az bir içerik olan bölümler. Menü, ana sayfa, altbilgi ve Hakkımızda yalnızca bunları
+ * gösterir; boş bölüme ilk içerik eklenince bölüm kendiliğinden geri gelir (adresi hep çalışır).
+ */
+export function doluBolumler(): Promise<Set<BolumAnahtari>> {
+  // Derlemede sonuç değişmez, bir kez hesaplanır; geliştirme sunucusunda içerik değişebildiği için her seferinde.
+  return import.meta.env.PROD ? (doluOnbellek ??= doluHesapla()) : doluHesapla();
+}
+let doluOnbellek: Promise<Set<BolumAnahtari>> | undefined;
+
+async function doluHesapla(): Promise<Set<BolumAnahtari>> {
+  const dolu = new Set<BolumAnahtari>();
+  for (const b of YAZI_BOLUMLERI) if ((await yayindakiYazilar(b)).length) dolu.add(b);
+  if ((await yayindakiVecizeler()).length) dolu.add('vecizeler');
+  // Bu iki bölüm, kendi yazısı olmasa da rehberiyle doludur.
+  if ((await getCollection('siteler', (s) => s.data.durum === 'yayinda')).length) dolu.add('medya');
+  if ((await getCollection('teknoloji-rehberi', (p) => p.data.durum === 'yayinda')).length) dolu.add('teknoloji');
+  return dolu;
+}
+
 export const yaziAdresi = (e: { collection: string; id: string }) => `/${e.collection}/${e.id}/`;
 export const bolumAdi = (anahtar: string) => BOLUMLER[anahtar as BolumAnahtari]?.tekil ?? anahtar;
