@@ -355,7 +355,8 @@ hakikatler/
   - **Vecize konuları:** `konular` alanı + `lib/vecize-konulari.ts` (8 konu) → `/vecizeler/konu/<konu>/`. Yeni konu eklenirse
     `public/admin/config.yml` listesi de güncellenir. Kartlarda sabır ve uhuvvet vecizesi olmadığı için bu konular açılmadı.
   - **Okuma Takip ana ekrana eklenebilir:** `public/okuma-takip.webmanifest`, `public/simgeler/`. Çevrim dışı çalışma (service worker) yok.
-  - Bekleyen: Search Console doğrulama kodu ve Cloudflare Web Analytics kodu (kullanıcı hesap açınca; Cloudflare için CSP'ye izin eklenecek).
+  - **Google Search Console:** doğrulama dosyası `public/google66587c86e7af6e1f.html` (silinirse doğrulama düşer).
+  - Bekleyen: Cloudflare Web Analytics kodu (kullanıcı hesap açınca; için CSP'ye izin eklenecek).
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
