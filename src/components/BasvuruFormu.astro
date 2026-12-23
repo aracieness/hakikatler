@@ -19,20 +19,22 @@ const { baslik = 'Başvuru formu', kaynak } = Astro.props;
 
 const GOOGLE_FORM = {
   /** docs.google.com/forms/d/e/<KİMLİK>/viewform adresindeki uzun kimlik */
-  kimlik: '',
+  kimlik: '1FAIpQLScwIAWIO3mQO8SmHQIlwAuaCQ-nQ__qi_JujmaJSpRV0W-Txw',
   /** Sitedeki alan → Google Formdaki soru numarası ("entry.123456789") */
   alanlar: {
-    ad_soyad: '',
-    cinsiyet: '',
-    telefon: '',
-    eposta: '',
-    il: '',
-    acik_adres: '',
-    onay: '',
+    ad_soyad: 'entry.795796481',
+    cinsiyet: 'entry.707102635',
+    telefon: 'entry.904125787',
+    eposta: 'entry.642916486',
+    il: 'entry.1914656045',
+    acik_adres: 'entry.325972697',
+    onay: 'entry.1074867511',
   },
 };
-/** KVKK veri sorumlusunun iletişim adresi (ör. e-posta). Site sahibinden bekleniyor. */
-const KVKK_ILETISIM = '';
+/** KVKK veri sorumlusunun iletişim adresi. */
+const KVKK_ILETISIM = E_POSTA;
+/** KVKK metninde veri sorumlusu olarak yazılan ad (kullanıcı kararı, 2026-12-23). */
+const VERI_SORUMLUSU = 'Risale';
 
 const ilListesi = [...iller.iller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
 const formAcik = GOOGLE_FORM.kimlik !== '' && Object.values(GOOGLE_FORM.alanlar).every((e) => e.startsWith('entry.'));
@@ -81,7 +83,7 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
             autocomplete="tel"
             inputmode="tel"
             placeholder="05xx xxx xx xx"
-            pattern="[0-9 ()+\-]{10,20}"
+            pattern="[0-9 \(\)+\-]{10,20}"
             required
           />
         </div>
@@ -125,8 +127,13 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
         </label>
         <label>
           <input type="checkbox" name="acik_riza" value="onayliyorum" required />
-          Ad, telefon, e-posta ve adres bilgilerimin, bana yakın medrese ve ders halkası sorumlularıyla iletişim
-          kurulması amacıyla bu kişilerle paylaşılmasına açık rıza veriyorum.
+          Ad soyad, cinsiyet, telefon, e-posta, il ve adres bilgilerimin, bana yakın medrese ve ders halkası sorumlularıyla iletişim
+          kurulması amacıyla bu kişilerle paylaşılmasına; bu başvurunun dinî inancıma ilişkin bilgi sayılabileceğini
+          bilerek açık rıza veriyorum.
+        </label>
+        <label>
+          <input type="checkbox" name="yurt_disi_riza" value="onayliyorum" required />
+          Bilgilerimin Google Formlar aracılığıyla yurt dışındaki sunucularda saklanmasına açık rıza veriyorum.
         </label>
       </div>
 
@@ -140,12 +147,16 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
     <details class="kvkk" id="kvkk">
       <summary>KVKK aydınlatma metni</summary>
       <p>
-        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu Tefekkür Lab'dır
-        (tefekkurlab.com).
+        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu: {VERI_SORUMLUSU}{' '}
+        (Tefekkür Lab, tefekkurlab.com).
       </p>
       <ul>
         <li>
           <strong>Toplanan veriler:</strong> ad soyad, cinsiyet, telefon, e-posta, il ve adres.
+        </li>
+        <li>
+          <strong>Özel nitelikli veri:</strong> Medrese veya ders halkası başvurusu, dinî inancınıza ilişkin bilgi
+          sayılabilir. Bu nedenle verileriniz yalnızca açık rızanızla işlenir.
         </li>
         <li>
           <strong>Amaç:</strong> Size yakın Risale-i Nur medresesi veya ders halkası sorumlularıyla iletişim
@@ -157,7 +168,7 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
         </li>
         <li>
           <strong>Saklama yeri:</strong> Başvurular Google Formlar hizmetiyle toplanır ve Google'ın sunucularında
-          (yurt dışında) saklanır. Formu göndererek bu aktarıma da açık rıza vermiş olursunuz.
+          (yurt dışında) saklanır. Bunun için formda ayrıca açık rızanız istenir.
         </li>
         <li>
           <strong>Saklama süresi:</strong> Yönlendirme tamamlandıktan sonra en geç 6 ay içinde silinir.
@@ -203,7 +214,7 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
       eposta: String(veri.get('eposta') ?? '').trim(),
       il: il?.selectedOptions[0]?.text ?? '',
       acik_adres: String(veri.get('acik_adres') ?? '').trim(),
-      onay: `KVKK aydınlatma metni okundu; açık rıza verildi. (Form: ${form.dataset.kaynak ?? ''})`,
+      onay: `KVKK aydınlatma metni okundu; paylaşım (dinî inanca ilişkin bilgi dâhil) ve yurt dışında saklama için açık rıza verildi. (Form: ${form.dataset.kaynak ?? ''})`,
     };
     const govde = new URLSearchParams();
     for (const [ad, entry] of Object.entries(alanlar)) govde.append(entry, degerler[ad] ?? '');

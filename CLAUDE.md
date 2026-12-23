@@ -363,6 +363,12 @@ hakikatler/
   veya doğrulanamayanlar (07, 09, 10) `bediuzzamana_ait: false` → yapılandırılmış veride ona atfedilmez. Yeni vecizede eser ve bölüm yazılır.
 - 2026-12-23: Çalışan iletişim yolu: **tefekkurlab@gmail.com** Hakkımızda, Yayın İlkeleri ve (form kapalıyken) form uyarısında da yer alır.
   Ana sayfa ve Hakkımızda listelerine Kütüphane, Okuma Takip, Medrese Bul eklendi.
+- 2026-12-23: Kullanıcı kararı: sitedeki slogan **"Araştırma · Yayın · Arşiv" kalır**; vecize kart görselleri (01, 55, 57) şimdilik düzeltilmez.
+- 2026-12-23: **Başvuru formu açıldı** (kullanıcı onayı): Google Formu "Tefekkür Lab Başvuru", tefekkurlab@gmail.com hesabında; kimlik ve
+  `entry` numaraları `BasvuruFormu.astro` içinde. Formdaki sorular silinip yeniden oluşturulursa numaralar değişir ve gönderim bozulur.
+  Sitedeki "Başvurunuz alındı" mesajı Google'ın kabul ettiğini kanıtlamaz (no-cors); denemede formun Yanıtlar sekmesine bakılır.
+  KVKK metninde veri sorumlusu adı "Risale" (kullanıcı kararı); dinî bilgi uyarısı ve yurt dışı saklama için ayrı rıza kutusu var.
+  Başvurular en geç 6 ayda **elle** silinir.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
