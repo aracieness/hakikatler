@@ -1,7 +1,9 @@
 ---
 metin: "O Vâhid'dir, Ehad'dir, her şeye kādirdir. Hiçbir şey ona ağır gelmez. Bir baharı halk etmek, bir çiçek kadar ona kolaydır. Cenneti halk etmek, bir bahar kadar ona rahattır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Yirminci Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-48.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “O Vâhid'dir, Ehad'dir, her şeye kādirdir. Hiçbir şey ona ağır gelmez. Bir baharı halk…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-48.pdf

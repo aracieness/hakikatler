@@ -1,7 +1,9 @@
 ---
 metin: "Evet, hayat apartmanı yıkılıyor. Ömür tayyaresi şimşek gibi geçiyor. Zaman da sel dolaplarını süratle çalıştırıyor."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mesnevî-i Nuriye"
+  bolum: "Hubab"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-29.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Evet, hayat apartmanı yıkılıyor. Ömür tayyaresi şimşek gibi geçiyor. Zaman da sel…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-29.pdf

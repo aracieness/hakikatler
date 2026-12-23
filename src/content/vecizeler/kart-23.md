@@ -1,7 +1,9 @@
 ---
 metin: "Sünnet-i seniyeye ittibaı kendine âdet eden, âdâtını ibadete çevirir, bütün ömrünü semeredar ve sevaptar yapabilir."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Lem'alar"
+  bolum: "On Birinci Lem'a"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-23.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Sünnet-i seniyeye ittibaı kendine âdet eden, âdâtını ibadete çevirir, bütün ömrünü…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-23.pdf

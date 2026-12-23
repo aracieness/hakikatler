@@ -1,7 +1,9 @@
 ---
 metin: "Kısa bir ömürde, az bir lezzet için ebedî, daimî hayatını ve saadet-i ebediyesini berbat etmek, ehl-i aklın kârı değil."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "On Altıncı Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-39.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Kısa bir ömürde, az bir lezzet için ebedî, daimî hayatını ve saadet-i ebediyesini berbat…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-39.pdf

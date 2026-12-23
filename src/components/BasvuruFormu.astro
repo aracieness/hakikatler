@@ -7,6 +7,7 @@
 // (gizli değildir; form zaten herkese açıktır). Seo.astro CSP'sinde connect-src docs.google.com içerir.
 // Kişisel veriler ASLA bu depoya (herkese açık) kaydedilmez.
 import iller from '../data/turkiye-iller.json';
+import { E_POSTA } from '../lib/sosyal';
 
 interface Props {
   /** Formun üstündeki başlık */
@@ -45,6 +46,7 @@ const gonderimAdresi = formAcik ? `https://docs.google.com/forms/d/e/${GOOGLE_FO
       !formAcik && (
         <p class="uyari" role="note">
           Başvuru formu hazırlık aşamasındadır; şu an gönderim kapalıdır ve bilgileriniz hiçbir yere iletilmez.
+          Bu sürede <a href={`mailto:${E_POSTA}`}>{E_POSTA}</a> adresine yazabilirsiniz.
         </p>
       )
     }

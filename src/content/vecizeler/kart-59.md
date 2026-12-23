@@ -1,7 +1,9 @@
 ---
 metin: "Ey nefis! Bil ki dünkü gün senin elinden çıktı. Yarın ise senin elinde senet yok ki ona mâliksin. Öyle ise hakiki ömrünü, bulunduğun gün bil."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Yirmi Birinci Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-59.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Ey nefis! Bil ki dünkü gün senin elinden çıktı. Yarın ise senin elinde senet yok ki ona…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-59.pdf

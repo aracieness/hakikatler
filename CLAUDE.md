@@ -358,6 +358,11 @@ hakikatler/
   - **Google Search Console:** doğrulama dosyası `public/google66587c86e7af6e1f.html` (silinirse doğrulama düşer).
   - **Ziyaretçi sayacı:** Cloudflare Web Analytics (`Temel.astro`, yalnız canlı derlemede; CSP izinleri `Seo.astro` + `_headers`).
     Alan adı Cloudflare'de "Domains" altında da duruyor ama **nameserver Turhost'ta kalır, değiştirilmez**.
+- 2026-12-23: **Vecizelerin kaynakları işlendi:** 55 kartın hepsinde eser + bölüm yazılı (yerel Diyanet asıl nüsha metninde arandı; sayfa no
+  kaynakta yok). Kısaltılmış/birleştirilmiş 7 kartta ve yazım farkı olan 55'te `aciklama` notu var. Bediüzzaman'ın kendi sözü olmayan
+  veya doğrulanamayanlar (07, 09, 10) `bediuzzamana_ait: false` → yapılandırılmış veride ona atfedilmez. Yeni vecizede eser ve bölüm yazılır.
+- 2026-12-23: Çalışan iletişim yolu: **tefekkurlab@gmail.com** Hakkımızda, Yayın İlkeleri ve (form kapalıyken) form uyarısında da yer alır.
+  Ana sayfa ve Hakkımızda listelerine Kütüphane, Okuma Takip, Medrese Bul eklendi.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 

@@ -1,7 +1,10 @@
 ---
 metin: "Nefsini beğenen bedbahttır, nefsinin ayıbını gören bahtiyardır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Yirmi Altıncı Mektup"
+  baski: "Diyanet asıl nüsha metni"
+aciklama: "Kartta cümle kısaltılmıştır. Asıl metin: “Evet, nefsini beğenen ve nefsine itimat eden, bedbahttır. Nefsinin ayıbını gören, bahtiyardır.”"
 kart_gorseli: ../../assets/images/vecizeler/kart-18.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Nefsini beğenen bedbahttır, nefsinin ayıbını gören bahtiyardır.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-18.pdf

@@ -34,7 +34,7 @@ const jsonLd = {
       text: data.metin,
       url: adres,
       inLanguage: 'tr',
-      creator: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' },
+      ...(data.bediuzzamana_ait ? { creator: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' } } : {}),
       isBasedOn: { '@type': 'Book', name: kaynakAdi, author: { '@type': 'Person', name: 'Bediüzzaman Said Nursî' } },
       ...(paylasimGorseli ? { image: tamAdres(paylasimGorseli) } : {}),
       ...(data.etiketler.length ? { keywords: data.etiketler.join(', ') } : {}),

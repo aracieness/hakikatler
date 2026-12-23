@@ -1,7 +1,9 @@
 ---
 metin: "Arştan ferşe, yıldızlardan sineklere, meleklerden semeklere, seyyarattan zerrelere kadar her şey Cenab-ı Hakk'a secde ve ibadet ve hamd ve tesbih eder."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Yirmi Dördüncü Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-14.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Arştan ferşe, yıldızlardan sineklere, meleklerden semeklere, seyyarattan zerrelere kadar…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-14.pdf

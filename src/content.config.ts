@@ -272,6 +272,8 @@ const vecizeler = defineCollection({
         sayfa: z.string().optional(),
         baski: z.string().optional(), // yayınevi / baskı yılı
       }),
+      // Külliyat'ta geçen ama Bediüzzaman'ın kendi sözü olmayan metinler (talebe müdafaası, konferans, fihrist) için false.
+      bediuzzamana_ait: z.boolean().default(true),
       aciklama: z.string().optional(),
       // Vecize kartı: ön yüz görseli (sitede gösterilir) + indirilebilir PDF
       kart_gorseli: image().optional(),

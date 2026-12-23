@@ -1,7 +1,9 @@
 ---
 metin: "Çünkü Sultan-ı kâinat birdir, her şeyin anahtarı onun yanında, her şeyin dizgini onun elindedir; her şey onun emriyle halledilir. Onu bulsan her matlubunu buldun; hadsiz minnetlerden, korkulardan kurtuldun."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Yirminci Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-50.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Çünkü Sultan-ı kâinat birdir, her şeyin anahtarı onun yanında, her şeyin dizgini onun…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-50.pdf

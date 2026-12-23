@@ -1,7 +1,9 @@
 ---
 metin: "İnsanın bu dünyaya gönderilmesinin hikmeti ve gayesi; Hâlık-ı kâinat'ı tanımak ve ona iman edip ibadet etmektir."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Şuâlar"
+  bolum: "Yedinci Şuâ"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-26.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İnsanın bu dünyaya gönderilmesinin hikmeti ve gayesi; Hâlık-ı kâinat'ı tanımak ve ona…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-26.pdf

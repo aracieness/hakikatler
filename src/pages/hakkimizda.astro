@@ -1,8 +1,9 @@
 ---
 // NOT: İlk taslak metin. Proje sahibi tarafından gözden geçirilecek.
 import Sayfa from '../layouts/Sayfa.astro';
-import { bolumListesi } from '../lib/bolumler';
+import { bolumListesi, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
 import { doluBolumler } from '../lib/icerik';
+import { E_POSTA } from '../lib/sosyal';
 const dolu = await doluBolumler();
 ---
 
@@ -19,8 +20,18 @@ const dolu = await doluBolumler();
   <ul>
     {bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => <li><a href={`/${b.anahtar}/`}>{b.ad}</a> — {b.aciklama}</li>)}
   </ul>
+  <p>Ayrıca şu araçları kullanabilirsiniz:</p>
+  <ul>
+    <li><a href="/kutuphane/">Kütüphane</a> — Risale-i Nur eserlerinin listesi, tanıtımları ve okuma siteleri.</li>
+    <li><a href={OKUMA_TAKIP.yol}>{OKUMA_TAKIP.ad}</a> — {OKUMA_TAKIP.aciklama}</li>
+    <li><a href={MEDRESE_BUL.yol}>{MEDRESE_BUL.ad}</a> — {MEDRESE_BUL.aciklama}</li>
+  </ul>
   <p>
     Tüm içerikler <a href="/yayin-ilkeleri/">yayın ilkelerimize</a> uygun olarak, kaynağı gösterilerek ve yayın hakkı
     gözetilerek yayımlanır.
+  </p>
+  <h2>İletişim</h2>
+  <p>
+    Öneri, düzeltme ve sorularınız için <a href={`mailto:${E_POSTA}`}>{E_POSTA}</a> adresine yazabilirsiniz.
   </p>
 </Sayfa>

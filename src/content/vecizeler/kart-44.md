@@ -1,7 +1,9 @@
 ---
 metin: "Lâyemut değilsin, başıboş değilsin, bir vazifen var. Gururu bırak, seni yaratanı düşün, kabre gideceğini bil, öyle hazırlan."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Lem'alar"
+  bolum: "Yirmi Beşinci Lem'a"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-44.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Lâyemut değilsin, başıboş değilsin, bir vazifen var. Gururu bırak, seni yaratanı düşün,…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-44.pdf

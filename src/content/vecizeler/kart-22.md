@@ -1,7 +1,9 @@
 ---
 metin: "Elbette yer altına girmiş bir çekirdeğin hava âleminde bir ağaç olması gibi; yer altına giren bir insan da âlem-i berzahta elbette bir hayat-ı bâkiye sümbülü verecektir."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Birinci Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-22.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Elbette yer altına girmiş bir çekirdeğin hava âleminde bir ağaç olması gibi; yer altına…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-22.pdf

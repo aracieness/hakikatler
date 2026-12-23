@@ -1,7 +1,9 @@
 ---
 metin: "Her şeyi maddede arayanların akılları gözlerindedir, göz ise maneviyatta kördür."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Hakikat Çekirdekleri"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-27.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Her şeyi maddede arayanların akılları gözlerindedir, göz ise maneviyatta kördür.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-27.pdf

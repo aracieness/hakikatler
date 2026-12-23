@@ -1,7 +1,9 @@
 ---
 metin: "Onu tanıyan ve itaat eden zindanda dahi olsa bahtiyardır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Şuâlar"
+  bolum: "On Birinci Şuâ"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-03.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Onu tanıyan ve itaat eden zindanda dahi olsa bahtiyardır.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-03.pdf

@@ -1,7 +1,9 @@
 ---
 metin: "Zalim izzetinde, mazlum zilletinde kalıp buradan göçüp gidiyorlar. Demek, bir mahkeme-i kübraya bırakılıyor."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Onuncu Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-06.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Zalim izzetinde, mazlum zilletinde kalıp buradan göçüp gidiyorlar. Demek, bir mahkeme-i…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-06.pdf

@@ -1,7 +1,9 @@
 ---
 metin: "Zekâtı vermeyenin herhalde elinden zekât kadar bir mal çıkacak, ya lüzumsuz yerlere verecektir ya bir musibet gelip alacaktır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Yirmi İkinci Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-33.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Zekâtı vermeyenin herhalde elinden zekât kadar bir mal çıkacak, ya lüzumsuz yerlere…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-33.pdf

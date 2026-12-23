@@ -1,7 +1,9 @@
 ---
 metin: "Başını kaldır, kendini tanıttırmak isteyen faal ve kudretli bir zatın hârika işlerine bak! Sen başıboş olmadığın gibi bu hâdiseler de başıboş olamazlar."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Şuâlar"
+  bolum: "Yedinci Şuâ"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-51.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Başını kaldır, kendini tanıttırmak isteyen faal ve kudretli bir zatın hârika işlerine…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-51.pdf

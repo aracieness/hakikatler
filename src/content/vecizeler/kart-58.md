@@ -1,7 +1,9 @@
 ---
 metin: "Bu zamanda en büyük tehlike olan zındıka ve dinsizlik ve maddiyyunluğa karşı yalnız ve yalnız tek bir çare var: O da Kur'an'ın hakikatlerine sarılmaktır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Emirdağ Lâhikası II"
+  baski: "Diyanet asıl nüsha metni"
+aciklama: "Kartta cümle kısaltılmıştır. Asıl metinde “zındıka ve dinsizlik ve anarşilik ve maddiyyunluğa karşı” geçer."
 kart_gorseli: ../../assets/images/vecizeler/kart-58.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bu zamanda en büyük tehlike olan zındıka ve dinsizlik ve maddiyyunluğa karşı yalnız ve…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-58.pdf

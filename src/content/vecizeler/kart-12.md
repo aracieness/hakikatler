@@ -1,7 +1,9 @@
 ---
 metin: "Evet kâinat, iman nuruyla matem-i umumî yeri olmaktan çıkıp mescid-i zikir ve şükür olmuştur. Birbirine düşman telakki edilen mevcudat, birbirine ahbap ve kardeş olmuşlardır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mesnevî-i Nuriye"
+  bolum: "Reşhalar"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-12.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Evet kâinat, iman nuruyla matem-i umumî yeri olmaktan çıkıp mescid-i zikir ve şükür…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-12.pdf

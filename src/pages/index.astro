@@ -3,7 +3,7 @@ import Temel from '../layouts/Temel.astro';
 import Kart from '../components/Kart.astro';
 import VecizeKart from '../components/VecizeKart.astro';
 import GirisKaydirici from '../components/GirisKaydirici.astro';
-import { bolumListesi } from '../lib/bolumler';
+import { bolumListesi, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
 import { doluBolumler, tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
 import { t } from '../i18n/tr';
 import { KURULUS_ID, SITE_ID, SOSYAL_HESAPLAR } from '../lib/seo';
@@ -21,6 +21,12 @@ const yaklasanEtkinlikler = (await yayindakiYazilar('etkinlikler'))
 // Günün vecizesi: hepsi <template> içinde durur (görselleri yüklenmez); tarayıcı bugünün sırasındakini gösterir.
 const vecizeler = await yayindakiVecizeler();
 const dolu = await doluBolumler();
+const kutular = [
+  ...bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => ({ yol: `/${b.anahtar}/`, ad: b.ad, aciklama: b.aciklama })),
+  { yol: '/kutuphane/', ad: 'Kütüphane', aciklama: 'Risale-i Nur eserlerinin listesi, tanıtımları ve okuma siteleri.' },
+  OKUMA_TAKIP,
+  MEDRESE_BUL,
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -108,9 +114,9 @@ const jsonLd = {
     <h2 id="bolumler-baslik" class="bolum-etiketi">{t('menu.bolumler')}</h2>
     <ul>
       {
-        bolumListesi().filter((b) => dolu.has(b.anahtar)).map((b) => (
+        kutular.map((b) => (
           <li>
-            <a href={`/${b.anahtar}/`} class="kart-yuzey">
+            <a href={b.yol} class="kart-yuzey">
               <strong>{b.ad}</strong>
               <span>{b.aciklama}</span>
             </a>

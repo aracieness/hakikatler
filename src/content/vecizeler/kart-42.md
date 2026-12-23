@@ -1,7 +1,9 @@
 ---
 metin: "Âhirette seni kurtaracak bir eserin olmadığı takdirde, fâni dünyada bıraktığın eserlere de kıymet verme."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mesnevî-i Nuriye"
+  bolum: "Habbe"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-42.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Âhirette seni kurtaracak bir eserin olmadığı takdirde, fâni dünyada bıraktığın eserlere…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-42.pdf

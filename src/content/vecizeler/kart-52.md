@@ -1,7 +1,9 @@
 ---
 metin: "Şöhret, insanın malı olmayanı dahi insana mal eder."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "Hakikat Çekirdekleri"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-52.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Şöhret, insanın malı olmayanı dahi insana mal eder.” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-52.pdf

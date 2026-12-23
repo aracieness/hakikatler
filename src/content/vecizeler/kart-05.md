@@ -1,7 +1,9 @@
 ---
 metin: "Bir köy muhtarsız olmaz. Bir iğne ustasız olmaz, sahipsiz olamaz. Bir harf kâtipsiz olamaz, biliyorsun. Nasıl oluyor ki nihayet derecede muntazam şu memleket hâkimsiz olur?"
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Onuncu Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-05.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bir köy muhtarsız olmaz. Bir iğne ustasız olmaz, sahipsiz olamaz. Bir harf kâtipsiz…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-05.pdf

@@ -1,7 +1,9 @@
 ---
 metin: "Baharı icad etmeyen, bir elmayı icad edemez. Zira o elma o tezgâhta dokunuyor. Bir elmayı icad eden, bir baharı icad edebilir."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Onuncu Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-30.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Baharı icad etmeyen, bir elmayı icad edemez. Zira o elma o tezgâhta dokunuyor. Bir elmayı…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-30.pdf

@@ -1,7 +1,9 @@
 ---
 metin: "Elbette en bahtiyar odur ki: Dünya için âhireti unutmasın, âhiretini dünyaya feda etmesin, hayat-ı ebediyesini hayat-ı dünyeviye için bozmasın, malayani şeylerle ömrünü telef etmesin,"
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mektubat"
+  bolum: "On Altıncı Mektup"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-36.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Elbette en bahtiyar odur ki: Dünya için âhireti unutmasın, âhiretini dünyaya feda…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-36.pdf

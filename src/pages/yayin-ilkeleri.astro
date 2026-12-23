@@ -2,6 +2,7 @@
 // NOT: Bu metin proje sahibinin belirlediği ilkelerden derlenmiş ilk taslaktır.
 // Canlıya geçmeden önce proje sahibi tarafından gözden geçirilmelidir.
 import Sayfa from '../layouts/Sayfa.astro';
+import { E_POSTA } from '../lib/sosyal';
 ---
 
 <Sayfa baslik="Yayın İlkeleri" aciklama="Tefekkür Lab'da hangi içeriklerin, hangi ölçütlerle yayımlandığı.">
@@ -21,7 +22,8 @@ import Sayfa from '../layouts/Sayfa.astro';
 
   <h2>Alıntılar ve vecizeler</h2>
   <ul>
-    <li>Alıntılar kısa tutulur ve her zaman eser, bölüm, sayfa ve baskı bilgisiyle verilir.</li>
+    <li>Alıntılar kısa tutulur ve her zaman eser, bölüm (veya sayfa) ve baskı bilgisiyle verilir.</li>
+    <li>Külliyat'ta yer alan ama Bediüzzaman'ın kendi sözü olmayan ifadeler ile kartta kısaltılan metinler ayrıca belirtilir.</li>
     <li>Eserlerin tamamı veya uzun bölümleri yayımlanmaz.</li>
   </ul>
 
@@ -42,7 +44,7 @@ import Sayfa from '../layouts/Sayfa.astro';
 
   <h2>Düzeltme ve itiraz</h2>
   <p>
-    Bir içerikle ilgili hata, telif veya izin itirazınızı iletişim kanallarımız üzerinden bildirebilirsiniz.
-    <!-- TODO (Aşama 6): iletişim adresi eklenecek -->
+    Bir içerikle ilgili hata, telif veya izin itirazınızı <a href={`mailto:${E_POSTA}`}>{E_POSTA}</a> adresine yazabilirsiniz. Lütfen
+    ilgili sayfanın bağlantısını da ekleyin.
   </p>
 </Sayfa>

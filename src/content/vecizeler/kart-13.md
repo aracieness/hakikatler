@@ -1,7 +1,9 @@
 ---
 metin: "Sünnet-i seniye, edeptir. Hiçbir meselesi yoktur ki altında bir nur, bir edep bulunmasın!"
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Lem'alar"
+  bolum: "On Birinci Lem'a"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-13.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Sünnet-i seniye, edeptir. Hiçbir meselesi yoktur ki altında bir nur, bir edep bulunmasın!” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-13.pdf

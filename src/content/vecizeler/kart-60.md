@@ -1,7 +1,9 @@
 ---
 metin: "Bir bülbülü yaratan, bütün kuşları yaratan olabilir ve bir insanı halk eden ancak kâinatı icad eden zattır."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Şuâlar"
+  bolum: "On Beşinci Şuâ"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-60.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bir bülbülü yaratan, bütün kuşları yaratan olabilir ve bir insanı halk eden ancak kâinatı…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-60.pdf

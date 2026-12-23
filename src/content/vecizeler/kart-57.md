@@ -1,7 +1,9 @@
 ---
 metin: "Çocuğun eli yetişemediği bir şeyi peder ve validesinden istediği gibi, abd de acz ve fakrıyla Rabb'ine iltica eder ve Hâlık'ından ister."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mesnevî-i Nuriye"
+  bolum: "Hubab"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-57.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Çocuğun eli yetişemediği bir şeyi peder ve validesinden istediği gibi, abd de acz ve…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-57.pdf

@@ -1,7 +1,8 @@
 ---
 metin: "İman hizmeti, iman hakaiki, bu kâinatta her şeyin fevkindedir; hiçbir şeye tabi ve âlet olamaz."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Kastamonu Lâhikası"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-04.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İman hizmeti, iman hakaiki, bu kâinatta her şeyin fevkindedir; hiçbir şeye tabi ve âlet…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-04.pdf

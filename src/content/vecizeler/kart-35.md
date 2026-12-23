@@ -1,7 +1,9 @@
 ---
 metin: "Demek oraya gidiliyor. Âhireti inkâr etmek, dünya ve mâfîhayı inkâr etmek demektir. Demek, ecel ve kabir insanı beklediği gibi cennet ve cehennem de insanı bekliyor ve gözlüyor."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Onuncu Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-35.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Demek oraya gidiliyor. Âhireti inkâr etmek, dünya ve mâfîhayı inkâr etmek demektir.…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-35.pdf

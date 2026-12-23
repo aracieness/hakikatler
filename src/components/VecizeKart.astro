@@ -10,9 +10,7 @@ interface Props {
 }
 const { vecize, baglantili = true } = Astro.props;
 const { metin, kaynak, demo, kart_gorseli, kart_alt_metin, pdf_dosyasi } = vecize.data;
-const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.sayfa}`, kaynak.baski]
-  .filter(Boolean)
-  .join(', ');
+const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.sayfa}`].filter(Boolean).join(', ');
 ---
 
 <figure class:list={['vecize kart-yuzey', { 'vecize--kartli': kart_gorseli }]}>
@@ -29,7 +27,7 @@ const kaynakMetni = [kaynak.eser, kaynak.bolum, kaynak.sayfa && `s. ${kaynak.say
     <p>{metin}</p>
   </blockquote>
   <figcaption>
-    {baglantili ? <a href={`/vecizeler/${vecize.id}/`}>{kaynakMetni}</a> : kaynakMetni}
+    {baglantili ? <a href={`/vecizeler/${vecize.id}/`}>{kaynakMetni}</a> : [kaynakMetni, kaynak.baski].filter(Boolean).join(' — ')}
   </figcaption>
   <p class="vecize__indir">
     <WhatsappPaylas metin={`“${metin}”\n— ${kaynakMetni}`} yol={`/vecizeler/${vecize.id}/`} kisa={baglantili} />

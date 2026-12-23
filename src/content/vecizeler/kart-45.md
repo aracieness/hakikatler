@@ -1,7 +1,9 @@
 ---
 metin: "Hazırlanınız; başka, daimî bir memlekete gideceksiniz. Öyle bir memleket ki bu memleket ona nisbeten bir zindan hükmündedir."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Sözler"
+  bolum: "Onuncu Söz"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-45.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Hazırlanınız; başka, daimî bir memlekete gideceksiniz. Öyle bir memleket ki bu memleket…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-45.pdf

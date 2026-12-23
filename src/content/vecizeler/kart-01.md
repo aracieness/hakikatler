@@ -1,7 +1,9 @@
 ---
 metin: "Bizler uzun bir seferdeyiz. Buradan kabre, kabirden haşre, haşirden ebed memleketine gitmek üzereyiz."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Mesnevî-i Nuriye"
+  bolum: "Onuncu Risale"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-01.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “Bizler uzun bir seferdeyiz. Buradan kabre, kabirden haşre, haşirden ebed memleketine…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-01.pdf

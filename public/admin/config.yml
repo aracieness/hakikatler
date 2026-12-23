@@ -217,6 +217,12 @@ collections:
             name: baski
             widget: string
             required: false
+      - label: Bediüzzaman'ın kendi sözü
+        name: bediuzzamana_ait
+        widget: boolean
+        default: true
+        required: false
+        hint: Söz bir talebenin yazısından, konferanstan veya fihristten alındıysa kapatın.
       - label: Açıklama
         name: aciklama
         widget: text

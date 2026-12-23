@@ -1,7 +1,8 @@
 ---
 metin: "İslâmiyet güneş gibidir, üflemekle sönmez. Gündüz gibidir, göz yummakla gece olmaz. Gözünü kapayan, yalnız kendine gece yapar."
 kaynak:
-  eser: "Risale-i Nur Külliyatı"
+  eser: "Münazarat"
+  baski: "Diyanet asıl nüsha metni"
 kart_gorseli: ../../assets/images/vecizeler/kart-40.jpg
 kart_alt_metin: "Vecize kartının ön yüzü: doğa fotoğrafı üzerinde “İslâmiyet güneş gibidir, üflemekle sönmez. Gündüz gibidir, göz yummakla gece olmaz.…” yazısı"
 pdf_dosyasi: /uploads/vecizeler/vecize-karti-40.pdf
