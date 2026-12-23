@@ -9,6 +9,8 @@ import { t } from '../i18n/tr';
 
 type Props = SeoProps;
 const uretim = import.meta.env.HAKIKATLER_URETIM;
+// Cloudflare Web Analytics site anahtarı: gizli değildir, her sayfanın kaynağında zaten görünür.
+const SAYAC = JSON.stringify({ token: 'd15481953fed4bc0bc47598223a80a14' });
 ---
 
 <!doctype html>
@@ -40,6 +42,8 @@ const uretim = import.meta.env.HAKIKATLER_URETIM;
         }
       });
     </script>
+    {/* Ziyaretçi sayacı (çerezsiz) — yalnız canlı sitede. Adresleri Seo.astro'daki CSP'de izinlidir. */}
+    {uretim && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={SAYAC} />}
   </body>
 </html>
 

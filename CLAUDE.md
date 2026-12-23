@@ -356,7 +356,8 @@ hakikatler/
     `public/admin/config.yml` listesi de güncellenir. Kartlarda sabır ve uhuvvet vecizesi olmadığı için bu konular açılmadı.
   - **Okuma Takip ana ekrana eklenebilir:** `public/okuma-takip.webmanifest`, `public/simgeler/`. Çevrim dışı çalışma (service worker) yok.
   - **Google Search Console:** doğrulama dosyası `public/google66587c86e7af6e1f.html` (silinirse doğrulama düşer).
-  - Bekleyen: Cloudflare Web Analytics kodu (kullanıcı hesap açınca; için CSP'ye izin eklenecek).
+  - **Ziyaretçi sayacı:** Cloudflare Web Analytics (`Temel.astro`, yalnız canlı derlemede; CSP izinleri `Seo.astro` + `_headers`).
+    Alan adı Cloudflare'de "Domains" altında da duruyor ama **nameserver Turhost'ta kalır, değiştirilmez**.
 
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
