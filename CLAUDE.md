@@ -370,6 +370,10 @@ hakikatler/
   KVKK metninde veri sorumlusu adı "Risale" (kullanıcı kararı); dinî bilgi uyarısı ve yurt dışı saklama için ayrı rıza kutusu var.
   Başvurular en geç 6 ayda **elle** silinir.
 
+- 2026-12-24: **13 hutbe eklendi** (3 Temmuz – 25 Eylül 2026 cumaları; kullanıcının verdiği hutbelerin konu ve tarihleriyle, bizim
+  üslubumuzla yeniden yazıldı). Risale bölümleri yerel Diyanet nüshasıyla birebir denetlendi; hadislerin Türkçesi bizim, bab numaraları
+  ayrıca doğrulanmadı. Yalnız Word; kaynak tablosu `taslaklar/hutbeler-13/` (git dışı).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)
