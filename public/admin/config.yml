@@ -922,6 +922,7 @@ collections:
           - { label: Açık metin ve veri deposu, value: acik-veri }
           - { label: Oyun, value: oyun }
           - { label: Proje platformu, value: platform }
+          - { label: Namaz vakti / ibadet aracı, value: ibadet-araci }
       - label: Kısa tanıtım
         name: aciklama
         widget: text

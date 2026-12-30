@@ -374,6 +374,10 @@ hakikatler/
   üslubumuzla yeniden yazıldı). Risale bölümleri yerel Diyanet nüshasıyla birebir denetlendi; hadislerin Türkçesi bizim, bab numaraları
   ayrıca doğrulanmadı. Yalnız Word; kaynak tablosu `taslaklar/hutbeler-13/` (git dışı).
 
+- 2026-12-30: **Teknoloji rehberine 13 çalışma eklendi** (kullanıcı onayı): Seher (yeni tür `ibadet-araci`; panel listesine de eklendi) ve 12 Risale-i Nur
+  çalışması. iPhone uygulamaları kurulup denenmedi, tanıtımları mağaza bilgisinden yazıldı. Yeni aday her zaman önce kullanıcı onayına sunulur.
+  Karar bekleyen: ArşivNur (yayın izni belirsiz) ve yayınevi/dernek uygulamaları (RNK, SÖZ, Hayrat, Kütüphane, Kopgit).
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

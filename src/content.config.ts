@@ -207,6 +207,7 @@ export const TEKNOLOJI_TURLERI = {
   'acik-veri': 'Açık metin ve veri depoları',
   oyun: 'Oyunlar',
   platform: 'Proje platformları',
+  'ibadet-araci': 'Namaz vakti ve ibadet araçları',
 } as const;
 
 // "Tüm Dijital Projeler" (teknoloji) bölümündeki proje rehberi (dış bağlantılar).

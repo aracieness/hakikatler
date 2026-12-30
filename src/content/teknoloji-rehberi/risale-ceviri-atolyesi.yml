@@ -1,0 +1,9 @@
+ad: "Risale Çeviri Atölyesi"
+adres: "https://github.com/ahendest/risale-translation-workshop"
+tur: yz-eklenti-model
+aciklama: "Türkçe veya Arapça İslâmî eserleri yapay zekâ yardımcılarıyla başka dillere çevirmek için açık kaynak bir çalışma düzeni. Dinî terimlerin karşılığında son kararı insan verir."
+lisans: "MIT"
+platform: "Windows, macOS, Linux"
+diller: [en]
+kontrol_tarihi: 2026-12-30
+durum: yayinda
