@@ -909,7 +909,12 @@ collections:
       - label: Adres (bağlantı)
         name: adres
         widget: string
-        hint: https:// ile başlayan tam adres. Ziyaretçi karta tıklayınca buraya gider.
+        hint: https:// ile başlayan tam adres. Projenin sitesi veya uygulaması varsa onu yazın; GitHub adresini aşağıdaki "Kaynak kodu adresi" alanına koyun.
+      - label: Android adresi
+        name: android_adresi
+        widget: string
+        required: false
+        hint: Yukarıdaki adres iPhone uygulamasıysa Google Play adresi. Yoksa boş bırakın.
       - label: Tür
         name: tur
         widget: select

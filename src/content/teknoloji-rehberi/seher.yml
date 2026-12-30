@@ -1,5 +1,6 @@
 ad: "Seher"
-adres: "https://github.com/alitekdemir/Seher"
+adres: "https://github.com/alitekdemir/Seher/releases/latest"
+kaynak_kod: "https://github.com/alitekdemir/Seher"
 tur: ibadet-araci
 aciklama: "Bilgisayar başında namaz vaktini kaçırmamak için küçük bir masaüstü hatırlatıcısı. Sıradaki vakte kalan süreyi ekranın kenarında gösterir, vakit girince sesle veya ezanla haber verir. Vakitleri kendisi hesaplar; aylık imsakiye ve dinî günler de içindedir. Ücretsiz ve reklamsızdır; yalnız Türkiye vakitlerini gösterir."
 lisans: "MIT"

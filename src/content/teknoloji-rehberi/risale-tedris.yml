@@ -1,8 +1,9 @@
 ad: "Risale Tedris"
-adres: "https://github.com/mustafa1u/risale-tedris"
+adres: "https://risaletedris.com/"
+kaynak_kod: "https://github.com/mustafa1u/risale-tedris"
 tur: takip-egitim
 aciklama: "Farklı sınıf seviyeleri için kısa okuma parçaları ve soru kâğıtları hazırlayan, eğitim amaçlı web uygulaması."
 platform: "Web"
 diller: [tr]
-kontrol_tarihi: 2026-12-04
+kontrol_tarihi: 2026-12-30
 durum: yayinda

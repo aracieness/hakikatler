@@ -1,8 +1,9 @@
 ad: "Nüve"
 adres: "https://apps.apple.com/tr/app/id6797523290"
+android_adresi: "https://play.google.com/store/apps/details?id=app.nuverisaleinur.app"
 tur: okuma-uygulamasi
 aciklama: "Külliyatı birden çok cihazda kaldığınız yerden okumayı sağlayan uygulama. Metin içi lügat, ek ve kökleri tanıyan arama, notlar, zihin haritası ve ezber kartları sunar."
-platform: "iPhone"
+platform: "iPhone, Android"
 diller: [tr]
 kontrol_tarihi: 2026-12-30
 durum: yayinda

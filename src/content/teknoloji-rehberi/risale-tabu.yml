@@ -1,8 +1,9 @@
 ad: "Risale Tabu"
-adres: "https://github.com/Ahmedsaid3/Risale_Tabu"
+adres: "https://play.google.com/store/apps/details?id=com.ahmedsaidgulsen.risaletabu"
+kaynak_kod: "https://github.com/Ahmedsaid3/Risale_Tabu"
 tur: oyun
 aciklama: "Risale-i Nur kelimeleriyle oynanan tabu oyunu. Geliştiricisine göre Google Play'de \"Risale Tabu\" adıyla yayımlanmış."
 platform: "Android"
 diller: [tr]
-kontrol_tarihi: 2026-12-04
+kontrol_tarihi: 2026-12-30
 durum: yayinda

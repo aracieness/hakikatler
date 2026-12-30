@@ -22,8 +22,17 @@ const gruplar = (Object.keys(TEKNOLOJI_TURLERI) as (keyof typeof TEKNOLOJI_TURLE
 const alanAdi = (url: string) => {
   const u = new URL(url);
   return u.hostname === 'github.com' || u.hostname === 'huggingface.co'
-    ? `${u.hostname.replace(/^www\./, '')}${u.pathname.replace(/\/$/, '')}`
+    ? `${u.hostname.replace(/^www\./, '')}${u.pathname.replace(/\/(releases\/latest)?$/, '')}`
     : u.hostname.replace(/^www\./, '');
+};
+// Karttaki ilk bağlantının yazısı: ziyaretçi tıklayınca nereye gideceğini bilsin.
+const baglantiYazisi = (url: string) => {
+  const u = new URL(url);
+  if (u.hostname === 'apps.apple.com') return "App Store'da aç";
+  if (u.hostname === 'play.google.com') return "Google Play'de aç";
+  if (u.hostname === 'huggingface.co') return "Hugging Face'te aç";
+  if (u.hostname === 'github.com') return u.pathname.includes('/releases') ? 'İndirme sayfası' : "GitHub'da aç";
+  return 'Siteyi aç';
 };
 const sonKontrol = projeler.reduce((s, x) => (x.data.kontrol_tarihi > s ? x.data.kontrol_tarihi : s), new Date(0));
 const acikKaynakSayisi = projeler.filter((p) => p.data.kaynak_kod || p.data.adres.startsWith('https://github.com/')).length;
@@ -72,13 +81,21 @@ const acikKaynakSayisi = projeler.filter((p) => p.data.kaynak_kod || p.data.adre
                       {p.data.platform && <span class="proje__soluk">{p.data.platform}</span>}
                       <span class="proje__soluk">{p.data.diller.map((d) => DILLER[d] ?? d).join(' · ')}</span>
                     </p>
-                    {kod && kod !== p.data.adres && (
-                      <p class="proje__kod">
-                        <a href={kod} target="_blank" rel="noopener noreferrer">
-                          Kaynak kodu<span class="gorsel-gizli">: {p.data.ad}</span> →
+                    <p class="proje__kod">
+                      <a class="proje__ana" href={p.data.adres} target="_blank" rel="noopener noreferrer">
+                        {baglantiYazisi(p.data.adres)}<span class="gorsel-gizli">: {p.data.ad}</span> →
+                      </a>
+                      {p.data.android_adresi && (
+                        <a class="proje__ana" href={p.data.android_adresi} target="_blank" rel="noopener noreferrer">
+                          Google Play'de aç<span class="gorsel-gizli">: {p.data.ad}</span> →
                         </a>
-                      </p>
-                    )}
+                      )}
+                      {kod && kod !== p.data.adres && (
+                        <a href={kod} target="_blank" rel="noopener noreferrer">
+                          GitHub: kaynak kodu<span class="gorsel-gizli"> ({p.data.ad})</span> →
+                        </a>
+                      )}
+                    </p>
                   </li>
                 );
               })}
@@ -196,8 +213,13 @@ const acikKaynakSayisi = projeler.filter((p) => p.data.kaynak_kod || p.data.adre
     color: var(--renk-soluk);
   }
   .proje__kod {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
     margin: var(--bosluk-2) 0 0;
     font-size: var(--boyut-0);
+  }
+  .proje__ana {
     font-weight: 600;
   }
   .proje__kod a {

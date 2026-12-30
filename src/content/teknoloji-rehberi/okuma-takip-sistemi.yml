@@ -1,8 +1,9 @@
 ad: "Risale-i Nur Okuma Takip Sistemi"
-adres: "https://github.com/BemreSTR/risale-okuma-takip"
+adres: "https://bemrestr.github.io/risale-okuma-takip/"
+kaynak_kod: "https://github.com/BemreSTR/risale-okuma-takip"
 tur: takip-egitim
 aciklama: "Günlük okumaları, kitap bazında ilerlemeyi ve hatimleri takip etmek için geliştirilmiş, grup ve takvim özellikli mobil uyumlu web uygulaması."
 platform: "Web"
 diller: [tr]
-kontrol_tarihi: 2026-12-04
+kontrol_tarihi: 2026-12-30
 durum: yayinda

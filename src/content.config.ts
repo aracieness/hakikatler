@@ -215,9 +215,11 @@ const teknolojiRehberi = defineCollection({
   loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/teknoloji-rehberi' }),
   schema: z.object({
     ad: z.string().min(2),
+    // Önce projenin kendi sitesi / uygulaması; GitHub adresi yalnızca başka adres yoksa (varsa kaynak_kod'a)
     adres: z.url('Projenin tam adresini https:// ile yazın'),
     aciklama: z.string().min(20, 'Kısa tanıtım en az 20 karakter olmalı').max(400),
     tur: z.enum(Object.keys(TEKNOLOJI_TURLERI) as [keyof typeof TEKNOLOJI_TURLERI, ...(keyof typeof TEKNOLOJI_TURLERI)[]]),
+    android_adresi: z.url().optional(), // ana adres iPhone uygulamasıysa Google Play adresi
     kaynak_kod: z.url().optional(), // açık kaynaksa GitHub vb. adresi
     lisans: z.string().optional(), // ör. MIT, CC0-1.0
     platform: z.string().optional(), // ör. "Web", "Android", "Claude / ChatGPT eklentisi"

@@ -1,8 +1,9 @@
 ad: "Risale Quiz"
 adres: "https://apps.apple.com/tr/app/id6807874969"
+android_adresi: "https://play.google.com/store/apps/details?id=com.erhan.risale.quiz"
 tur: takip-egitim
 aciklama: "Risale-i Nur bilgisini pekiştirmek için çoktan seçmeli sorular, vecize tamamlama ve kelime kartları sunan test uygulaması."
-platform: "iPhone"
+platform: "iPhone, Android"
 diller: [tr]
 kontrol_tarihi: 2026-12-30
 durum: yayinda

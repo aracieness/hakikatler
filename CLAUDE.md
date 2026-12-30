@@ -383,6 +383,9 @@ hakikatler/
   onay ister**; onaysız siteye eklemez, commit/push yapmaz. Diyanet dosyaları ve hazırlıklar `taslaklar/hutbeler/<tarih>/`, Kur'an-hadis verisi
   `kaynak-referans/hutbe-kaynak/` (ikisi de git dışı). Word'e hutbenin tarihi yazılır.
 
+- 2026-12-30: **Teknoloji rehberinde bağlantı sırası (kullanıcı kararı):** projenin kendi sitesi veya uygulaması varsa `adres` odur, GitHub adresi
+  `kaynak_kod` alanına yazılır ve ikinci sırada görünür. iPhone uygulamasının Android sürümü `android_adresi` alanındadır. Başka adresi yoksa GitHub kalır.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

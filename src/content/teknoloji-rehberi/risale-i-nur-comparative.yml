@@ -1,8 +1,9 @@
 ad: "Risale-i Nur (Comparative)"
 adres: "https://apps.apple.com/tr/app/id1502903479"
+android_adresi: "https://play.google.com/store/apps/details?id=com.burak.risaleinur"
 tur: okuma-uygulamasi
 aciklama: "Risale-i Nur'u Türkçe, İngilizce, Arapça, İspanyolca, Fransızca, Rusça ve Farsça dâhil 10 dilde karşılaştırmalı okumak için hazırlanmış uygulama."
-platform: "iPhone"
+platform: "iPhone, Android"
 diller: [tr, en, ar, es, fr]
 kontrol_tarihi: 2026-12-30
 durum: yayinda
