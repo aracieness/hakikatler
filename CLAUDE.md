@@ -378,6 +378,11 @@ hakikatler/
   çalışması. iPhone uygulamaları kurulup denenmedi, tanıtımları mağaza bilgisinden yazıldı. Yeni aday her zaman önce kullanıcı onayına sunulur.
   Karar bekleyen: ArşivNur (yayın izni belirsiz) ve yayınevi/dernek uygulamaları (RNK, SÖZ, Hayrat, Kütüphane, Kopgit).
 
+- 2026-12-30: **Haftalık hutbe düzeni** (kullanıcı isteği): araçlar ve kurallar `scripts/hutbe/` (önce `KILAVUZ.md` okunur). Zamanlanmış görev
+  `haftalik-hutbe` (bu bilgisayarda, perşembe ve cuma 09.00 ve 18.00): Diyanet listesine bakar, eksik hutbeyi aynı konuda Risale-i Nur'dan **hazırlar ve
+  onay ister**; onaysız siteye eklemez, commit/push yapmaz. Diyanet dosyaları ve hazırlıklar `taslaklar/hutbeler/<tarih>/`, Kur'an-hadis verisi
+  `kaynak-referans/hutbe-kaynak/` (ikisi de git dışı). Word'e hutbenin tarihi yazılır.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)
