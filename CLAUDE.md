@@ -386,6 +386,11 @@ hakikatler/
 - 2026-12-30: **Teknoloji rehberinde bağlantı sırası (kullanıcı kararı):** projenin kendi sitesi veya uygulaması varsa `adres` odur, GitHub adresi
   `kaynak_kod` alanına yazılır ve ikinci sırada görünür. iPhone uygulamasının Android sürümü `android_adresi` alanındadır. Başka adresi yoksa GitHub kalır.
 
+- 2027-01-01: **SEO/GEO ve duyuru turu.** Arama başlığı `bolumler.ts` → `seoBaslik`/`seoAciklama`; paylaşım görselleri `public/og/<bolum>-<ad>.jpg`
+  (`lib/og.ts`, dosya yoksa genel görsel); `/llms.txt`; site haritasında lastmod; yayından sonra `scripts/indexnow.mjs` (Bing/Yandex; Google katılmaz).
+  Duyuru ve reklam sistemi yerel `tefekkurlab-sosyal` klasöründe (`DUYURU-SISTEMI.md`): metin, görsel ve pano hazırlar, **paylaşmaz ve harcamaz**.
+  Yeni hutbe/yazı eklenince orada `site-gorselleri` komutu çalıştırılır. Reklamda din hedeflemesi, Gazze konusu ve Medrese Bul formu kullanılmaz.
+
 ## 10. Sonraki geliştirme adımları (aşamalar)
 
 - [x] **Aşama 0 — Plan:** mimari onaylandı. (Açık: tipografi/renk onayı, logo.)

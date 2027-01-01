@@ -24,6 +24,10 @@ export interface Bolum {
   ad: string; // menü ve başlıklarda
   tekil: string; // rozetlerde ("Haber", "Duyuru"…)
   aciklama: string;
+  /** Arama sonuçlarında görünen başlık (≤ 45 karakter; sayfadaki başlık değişmez). */
+  seoBaslik?: string;
+  /** Arama sonuçlarında görünen açıklama; yoksa `aciklama`. */
+  seoAciklama?: string;
   anaMenude: boolean;
   /** Doluysa üst menüde ayrı başlık olarak değil, bu gruptaki açılır düğmenin içinde görünür. */
   grup?: 'haber-arastirma';
@@ -51,6 +55,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   hutbeler: {
     anahtar: 'hutbeler',
     ad: 'Hutbeler',
+    seoBaslik: 'Cuma Hutbeleri (Word İndir)',
     tekil: 'Hutbe',
     aciklama: 'Risale-i Nur iktibaslarıyla hazırlanmış Cuma hutbeleri; Word dosyası olarak indirilebilir.',
     anaMenude: true,
@@ -82,6 +87,8 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   akademik: {
     anahtar: 'akademik',
     ad: 'Akademik',
+    seoBaslik: 'Risale-i Nur Üzerine Akademik Çalışmalar',
+    seoAciklama: 'Risale-i Nur ve Bediüzzaman Said Nursî üzerine tez, makale ve kitap incelemeleri; künyeleri ve kaynak bağlantılarıyla.',
     tekil: 'Akademik Çalışma',
     aciklama: 'Tezler, makaleler, bildiriler ve diğer akademik çalışmalar.',
     anaMenude: true,
@@ -90,6 +97,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   teknoloji: {
     anahtar: 'teknoloji',
     ad: 'Tüm Dijital Projeler',
+    seoBaslik: 'Risale-i Nur Uygulamaları ve Yapay Zekâ',
     tekil: 'Dijital Proje',
     aciklama: 'Risale-i Nur üzerine yapay zekâ, yazılım ve dijital projeler; uygulamalar, araçlar ve çalışmalar.',
     anaMenude: true,
@@ -97,6 +105,8 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   etkinlikler: {
     anahtar: 'etkinlikler',
     ad: 'Etkinlikler',
+    seoBaslik: 'Risale-i Nur Sempozyum ve Etkinlikleri',
+    seoAciklama: 'Risale-i Nur ve Bediüzzaman Said Nursî üzerine düzenlenen sempozyum, konferans ve panellerin tarih, yer ve kaynak bilgileri.',
     tekil: 'Etkinlik',
     aciklama: 'Konferanslar, sempozyumlar, paneller ve diğer etkinlikler.',
     anaMenude: true,
@@ -105,6 +115,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   vecizeler: {
     anahtar: 'vecizeler',
     ad: 'Vecizeler',
+    seoBaslik: 'Risale-i Nur Vecizeleri: Resimli Kartlar',
     tekil: 'Vecize',
     aciklama: "Risale-i Nur Külliyatı'ndan resimli vecize kartları; kaynağı gösterilmiş kısa alıntılar.",
     anaMenude: true,
@@ -112,6 +123,7 @@ export const BOLUMLER: Record<BolumAnahtari, Bolum> = {
   medya: {
     anahtar: 'medya',
     ad: 'Medya',
+    seoBaslik: 'Risale-i Nur Siteleri Rehberi',
     tekil: 'Medya',
     aciklama: 'Risale-i Nur ile ilgili internet siteleri rehberi; görseller, infografikler ve videolar.',
     anaMenude: false,

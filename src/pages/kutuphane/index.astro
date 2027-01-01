@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import Temel from '../../layouts/Temel.astro';
 import { listeSayfasiLd } from '../../lib/seo';
+import { ogGorseli } from '../../lib/og';
 import { KITAPLAR, KITAP_GRUPLARI, ICINDEKILER, OKUMA_ACIK, kitapAdresi, kitapVerisi } from '../../lib/kutuphane';
 
 const okumaSiteleri = (
@@ -31,7 +32,8 @@ const jsonLd = listeSayfasiLd({
 ---
 
 <Temel
-  baslik="Kütüphane"
+  baslik="Risale-i Nur Külliyatı Kitapları"
+  gorsel={ogGorseli('bolum-kutuphane')}
   aciklama={ACIKLAMA}
   jsonLd={jsonLd}
 >

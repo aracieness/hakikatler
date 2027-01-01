@@ -7,7 +7,7 @@ name: Yayın
 on:
   push:
     branches: [main]
-  workflow_dispatch: # GitHub'daki "Run workflow" düğmesiyle elle de çalıştırılabilir
+  workflow_dispatch: # GitHub'daki "Run workflow" düğmesiyle elle de çalıştırılabilir (tüm sayfalar arama motorlarına bildirilir)
 
 permissions:
   contents: read
@@ -49,3 +49,19 @@ jobs:
     steps:
       - id: yayin
         uses: actions/deploy-pages@v4
+
+  # Yayından sonra yeni/değişen sayfaları Bing, Yandex vb. arama motorlarına bildirir. Hata verse de site etkilenmez.
+  bildir:
+    needs: yayinla
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: sleep 20 && node scripts/indexnow.mjs ${{ github.event_name == 'workflow_dispatch' && '--hepsi' || '' }}

@@ -44,10 +44,11 @@ const vecizeler = [
   },
 ];
 import { sabitSayfaLd } from '../lib/seo';
+import { ogGorseli } from '../lib/og';
 const jsonLd = sabitSayfaLd({ tur: 'ContactPage', ad: MEDRESE_BUL.ad, aciklama: MEDRESE_BUL.aciklama, yol: '/medrese-bul/' });
 ---
 
-<Temel baslik={MEDRESE_BUL.ad} aciklama={MEDRESE_BUL.aciklama} jsonLd={jsonLd}>
+<Temel baslik="Risale-i Nur Dersi ve Medrese Bul" gorsel={ogGorseli('bolum-medrese-bul')} aciklama={MEDRESE_BUL.aciklama} jsonLd={jsonLd}>
   <header class="bolum-basi">
     <h1>{MEDRESE_BUL.ad}</h1>
     <p class="soluk">

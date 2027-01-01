@@ -7,6 +7,7 @@ import Temel from '../layouts/Temel.astro';
 import WhatsappPaylas from '../components/WhatsappPaylas.astro';
 import { OKUMA_TAKIP } from '../lib/bolumler';
 import { sabitSayfaLd } from '../lib/seo';
+import { ogGorseli } from '../lib/og';
 import { KITAPLAR, ICINDEKILER } from '../lib/kutuphane';
 import sayfaVerisi from '../data/okuma-takip/sayfa-sayilari.json';
 
@@ -27,7 +28,7 @@ const aciklama = OKUMA_TAKIP.aciklama;
 const jsonLd = sabitSayfaLd({ tur: 'WebPage', ad: baslik, aciklama, yol: Astro.url.pathname });
 ---
 
-<Temel baslik={baslik} aciklama={aciklama} jsonLd={jsonLd}>
+<Temel baslik="Risale-i Nur Okuma Takip" gorsel={ogGorseli('bolum-okuma-takip')} aciklama={aciklama} jsonLd={jsonLd}>
   <Fragment slot="head">
     <link rel="manifest" href="/okuma-takip.webmanifest" />
     <meta name="theme-color" content="#315747" />

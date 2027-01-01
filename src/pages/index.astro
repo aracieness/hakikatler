@@ -6,7 +6,7 @@ import GirisKaydirici from '../components/GirisKaydirici.astro';
 import { bolumListesi, MEDRESE_BUL, OKUMA_TAKIP } from '../lib/bolumler';
 import { doluBolumler, tumYazilar, yayindakiVecizeler, yayindakiYazilar } from '../lib/icerik';
 import { t } from '../i18n/tr';
-import { KURULUS_ID, SITE_ID, SOSYAL_HESAPLAR } from '../lib/seo';
+import { KURULUS_ID, kurulusLd, SITE_ID } from '../lib/seo';
 
 const yazilar = (await tumYazilar()).filter((y) => y.collection !== 'etkinlikler');
 const [manset, ...digerleri] = yazilar;
@@ -42,13 +42,9 @@ const jsonLd = {
       publisher: { '@id': KURULUS_ID },
     },
     {
-      '@type': 'Organization',
-      '@id': KURULUS_ID,
-      name: t('site.ad'),
-      url: Astro.site?.toString(),
+      ...kurulusLd(),
       description: t('site.aciklama'),
       knowsAbout: ['Risale-i Nur', 'Bediüzzaman Said Nursî', 'Yapay zekâ', 'Dijital beşerî bilimler'],
-      ...(SOSYAL_HESAPLAR.length ? { sameAs: SOSYAL_HESAPLAR } : {}),
     },
   ],
 };

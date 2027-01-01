@@ -4,6 +4,7 @@ import VecizeListesi from '../../components/VecizeListesi.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { yayindakiVecizeler } from '../../lib/icerik';
 import { listeSayfasiLd } from '../../lib/seo';
+import { ogGorseli } from '../../lib/og';
 
 const bilgi = BOLUMLER.vecizeler;
 const vecizeler = await yayindakiVecizeler();
@@ -15,6 +16,6 @@ const jsonLd = listeSayfasiLd({
 });
 ---
 
-<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={vecizeler.length === 0} jsonLd={jsonLd}>
+<Temel baslik={bilgi.seoBaslik ?? bilgi.ad} aciklama={bilgi.aciklama} gorsel={ogGorseli('bolum-vecizeler')} dizinlenmesin={vecizeler.length === 0} jsonLd={jsonLd}>
   <VecizeListesi baslik={bilgi.ad} aciklama={bilgi.aciklama} vecizeler={vecizeler} />
 </Temel>

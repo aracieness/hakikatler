@@ -4,6 +4,7 @@ import Kart from '../../components/Kart.astro';
 import { BOLUMLER } from '../../lib/bolumler';
 import { YAZI_BOLUMLERI, yayindakiYazilar, yaziAdresi, type YaziBolumu } from '../../lib/icerik';
 import { listeSayfasiLd } from '../../lib/seo';
+import { ogGorseli } from '../../lib/og';
 import Yakinda from '../../components/Yakinda.astro';
 import SiteRehberi from '../../components/SiteRehberi.astro';
 import HutbeListesi from '../../components/HutbeListesi.astro';
@@ -42,7 +43,7 @@ const jsonLd = ogeler.length
   : undefined;
 ---
 
-<Temel baslik={bilgi.ad} aciklama={bilgi.aciklama} dizinlenmesin={yazilar.length === 0 && !rehberVar} jsonLd={jsonLd}>
+<Temel baslik={bilgi.seoBaslik ?? bilgi.ad} aciklama={bilgi.seoAciklama ?? bilgi.aciklama} gorsel={ogGorseli(`bolum-${bolum}`)} dizinlenmesin={yazilar.length === 0 && !rehberVar} jsonLd={jsonLd}>
   <header class="bolum-basi">
     <h1>{bilgi.ad}</h1>
     <p class="soluk">{bilgi.aciklama}</p>

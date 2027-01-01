@@ -59,6 +59,7 @@ const CSP =
 <meta property="og:description" content={aciklamaKisa} />
 <meta property="og:url" content={kanonik} />
 <meta property="og:image" content={gorselUrl} />
+{/^\/og[/-]/.test(gorsel) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
 {gorselAlt && <meta property="og:image:alt" content={gorselAlt} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content={gorselUrl} />

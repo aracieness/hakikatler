@@ -7,6 +7,8 @@ import { YAZI_BOLUMLERI, yayindakiYazilar, yaziAdresi, type Yazi } from '../../l
 import { tarihYaz, tarihSaatYaz, isoEtkinlik } from '../../lib/tarih';
 import WhatsappPaylas from '../../components/WhatsappPaylas.astro';
 import { t, IZIN_ETIKETLERI } from '../../i18n/tr';
+import { kirintiLd, kurulusLd } from '../../lib/seo';
+import { ogGorseli } from '../../lib/og';
 
 export async function getStaticPaths() {
   const yollar = [];
@@ -80,10 +82,10 @@ const ldTuru =
         ? 'Event'
         : 'Article';
 const adres = new URL(yaziAdresi(yazi), Astro.site).toString();
-const jsonLd: Record<string, unknown> =
+const paylasimGorseli = ogGorseli(`${yazi.collection}-${yazi.id}`);
+const yaziLd: Record<string, unknown> =
   ldTuru === 'Event'
     ? {
-        '@context': 'https://schema.org',
         '@type': 'Event',
         name: data.baslik,
         description: data.ozet,
@@ -99,17 +101,18 @@ const jsonLd: Record<string, unknown> =
         url: adres,
       }
     : {
-        '@context': 'https://schema.org',
         '@type': ldTuru,
         headline: data.baslik,
         description: data.ozet,
         datePublished: data.tarih.toISOString(),
         dateModified: (data.guncelleme_tarihi ?? data.tarih).toISOString(),
-        author: yazarAdlari.map((ad) => ({ '@type': 'Person', name: ad })),
-        publisher: { '@type': 'Organization', name: 'Tefekkür Lab', url: Astro.site?.toString() },
+        author: yazarlar.map((y) => (y.id === 'tefekkurlab-editorlugu' ? kurulusLd() : { '@type': 'Person', name: y.data.ad })),
+        publisher: kurulusLd(),
         mainEntityOfPage: adres,
         inLanguage: data.dil,
-        ...(data.kapak_gorseli ? { image: new URL(data.kapak_gorseli.src, Astro.site).toString() } : {}),
+        ...(data.kapak_gorseli || paylasimGorseli
+          ? { image: new URL(data.kapak_gorseli?.src ?? paylasimGorseli!, Astro.site).toString() }
+          : {}),
         ...(data.etiketler?.length ? { keywords: data.etiketler.join(', ') } : {}),
         // Hutbeler: tür ve indirilebilir Word dosyası
         ...(yazi.collection === 'hutbeler'
@@ -127,6 +130,10 @@ const jsonLd: Record<string, unknown> =
             }
           : {}),
       };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [yaziLd, kirintiLd([{ ad: bolum.ad, yol: `/${yazi.collection}/` }, { ad: data.baslik }])],
+};
 ---
 
 <Temel
@@ -135,7 +142,7 @@ const jsonLd: Record<string, unknown> =
   tur="article"
   yayinTarihi={data.tarih}
   guncellemeTarihi={data.guncelleme_tarihi}
-  gorsel={data.kapak_gorseli?.src}
+  gorsel={data.kapak_gorseli?.src ?? paylasimGorseli}
   jsonLd={jsonLd}
 >
   <article class="yazi">
