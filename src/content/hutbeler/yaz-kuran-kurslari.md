@@ -11,6 +11,9 @@ word_dosyasi: /uploads/hutbeler/yaz-kuran-kurslari.docx
 kaynaklar:
   - baslik: "Kur'ân-ı Kerîm, Tahrîm 66/6; İbrâhîm 14/40"
   - baslik: "Buhârî, Fedâilü'l-Kur'ân, 21 (5027)"
+  - baslik: "Emirdağ Lâhikası I"
+    yazar: "Bediüzzaman Said Nursî"
+    yayinevi: "Diyanet İşleri Başkanlığı (asıl nüsha metni)"
   - baslik: "Lem'alar, Yirmi Dördüncü Lem'a"
     yazar: "Bediüzzaman Said Nursî"
     yayinevi: "Diyanet İşleri Başkanlığı (asıl nüsha metni)"
